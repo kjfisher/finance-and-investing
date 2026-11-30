@@ -72,9 +72,16 @@ ol.plan .min{font:500 13px var(--mono);color:var(--uc);text-align:right;font-var
 .ans b{color:var(--uc)}
 .strip{display:grid;gap:8px}
 .days{display:grid;grid-template-columns:repeat(45,minmax(0,1fr));gap:3px}
-.days button{height:30px;border:0;border-radius:4px;background:color-mix(in srgb, var(--c) 30%, var(--panel));cursor:pointer;padding:0;font:500 10px var(--mono);color:var(--ink)}
-.days button[aria-current="true"]{background:var(--c);color:var(--bg);outline:2px solid var(--ink);outline-offset:1px}
-.days button.today{box-shadow:inset 0 -3px 0 var(--ink)}
+.days button{height:30px;border:0;border-radius:4px;background:var(--c);cursor:pointer;padding:0;font:700 11px var(--mono);color:var(--bg);opacity:.78}
+.days button:hover{opacity:1}
+.days button.past{opacity:.38}
+.days button.test{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 4px,transparent 4px 8px)}
+.days button[aria-current="true"]{opacity:1;outline:3px solid var(--ink);outline-offset:1px;transform:scaleY(1.15)}
+.days button.today{box-shadow:inset 0 -4px 0 var(--ink)}
+.band{display:grid;grid-template-columns:repeat(45,minmax(0,1fr));gap:3px}
+.band span{font:600 11px var(--mono);letter-spacing:.02em;color:var(--ink);background:color-mix(in srgb,var(--c) 22%,transparent);border-top:3px solid var(--c);border-radius:4px 4px 0 0;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+@media (max-width:700px){.band{display:none}}
+.legend .tk i{background:repeating-linear-gradient(45deg,var(--muted) 0 2px,transparent 2px 4px)}
 @media (max-width:700px){.days{grid-template-columns:repeat(15,minmax(0,1fr))}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:-1px}
@@ -113,6 +120,7 @@ ol.plan .min{font:500 13px var(--mono);color:var(--uc);text-align:right;font-var
   <div class="board" id="board"></div>
   <div class="strip">
     <div class="label">Semester at a glance · 45 class days</div>
+    <div class="band" id="band" aria-hidden="true"></div>
     <div class="days" id="days"></div>
     <div class="legend" id="legend"></div>
   </div>
@@ -174,7 +182,7 @@ function render(){
   const xb=document.getElementById("xBtn"); if(xb) xb.onclick=()=>{xOpen=!xOpen; render();};
   document.getElementById("prev").disabled=cur===0;
   document.getElementById("next").disabled=cur===ROWS.length-1;
-  document.querySelectorAll("#days button").forEach((x,i)=>{x.setAttribute("aria-current",i===cur?"true":"false");x.classList.toggle("today",i===tIdx&&toDate(ROWS[i][blk]).getTime()===now.getTime());
+  document.querySelectorAll("#days button").forEach((x,i)=>{x.setAttribute("aria-current",i===cur?"true":"false");x.classList.toggle("today",i===tIdx&&toDate(ROWS[i][blk]).getTime()===now.getTime());x.classList.toggle("past",toDate(ROWS[i][blk])<now);
     x.title=`Day ${i+1} · ${ROWS[i][blk]} · ${ROWS[i].lesson}`;});
   document.getElementById("bA").setAttribute("aria-pressed",blk==="a");
   document.getElementById("bB").setAttribute("aria-pressed",blk==="b");
@@ -182,9 +190,14 @@ function render(){
 }
 function go(i){const n=Math.max(0,Math.min(ROWS.length-1,i)); if(n!==cur){bOpen=false;xOpen=false;} cur=n; render();}
 const days=document.getElementById("days");
-ROWS.forEach((r,i)=>{const x=document.createElement("button");x.textContent=r.day;x.style.setProperty("--c",`var(--${r.unit})`);x.setAttribute("aria-label",`Day ${r.day}: ${r.lesson}`);x.onclick=()=>go(i);days.appendChild(x);});
+const UN={};ROWS.forEach(r=>{UN[r.unit]=r.unitName});
+const SHORT={u1:"Overview",u2:"The Markets",u3:"Companies",u4:"Funds",mid:"Mid",u5:"Bonds",u6:"Theory",ev:"Defense",u7:"Derivatives",u8:"Crypto",fp:"Portfolio Story",fin:"Final"};
+const isTest=r=>/Quiz|Midterm Exam|Portfolio defense/i.test(r.due||"");
+{const bd=[];ROWS.forEach((r,i)=>{if(!bd.length||bd[bd.length-1].u!==r.unit)bd.push({u:r.unit,s:i+1,e:i+2});else bd[bd.length-1].e=i+2;});
+ document.getElementById("band").innerHTML=bd.map(b=>`<span style="--c:var(--${b.u});grid-column:${b.s} / ${b.e}" title="${esc(UN[b.u])}">${esc(SHORT[b.u]||UL[b.u])}</span>`).join("");}
+ROWS.forEach((r,i)=>{const x=document.createElement("button");x.textContent=r.day;if(isTest(r))x.classList.add("test");x.style.setProperty("--c",`var(--${r.unit})`);x.setAttribute("aria-label",`Day ${r.day}: ${r.lesson}`);x.onclick=()=>go(i);days.appendChild(x);});
 const seen=[];ROWS.forEach(r=>{if(!seen.includes(r.unit))seen.push(r.unit)});
-document.getElementById("legend").innerHTML=seen.map(u=>`<span style="--c:var(--${u})"><i></i>${UL[u]}</span>`).join("");
+document.getElementById("legend").innerHTML=seen.map(u=>`<span style="--c:var(--${u})"><i></i>${esc(UN[u])}</span>`).join("")+`<span class="tk"><i></i>Quiz / exam day</span>`;
 document.getElementById("prev").onclick=()=>go(cur-1);
 document.getElementById("next").onclick=()=>go(cur+1);
 document.getElementById("today").onclick=()=>go(todayIndex());
