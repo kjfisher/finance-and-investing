@@ -15,13 +15,13 @@ body.fmh-on .fmc-btn{left:calc(max(14px,env(safe-area-inset-left,0px)) + 148px)!
 @media print{.fmh-btn{display:none}}`;
   document.head.appendChild(st);
   var a = document.createElement('a');
-  a.className = 'fmh-btn'; a.href = '/'; a.setAttribute('aria-label', 'Back to the Arcade home page');
-  var label = '<span aria-hidden="true">🏠</span> Arcade', timer = null;
+  a.className = 'fmh-btn'; a.href = '/'; a.setAttribute('aria-label', 'Back to the course home page');
+  var label = '<span aria-hidden="true">🏠</span> Home', timer = null;
   a.innerHTML = label;
   a.addEventListener('click', function (e) {
     if (a.classList.contains('ask')) return; /* second tap: follow the link */
-    e.preventDefault(); a.classList.add('ask'); a.innerHTML = 'Leave game?'; a.setAttribute('aria-label', 'Tap again to leave the game and go to the Arcade');
-    clearTimeout(timer); timer = setTimeout(function () { a.classList.remove('ask'); a.innerHTML = label; a.setAttribute('aria-label', 'Back to the Arcade home page'); }, 3000);
+    e.preventDefault(); a.classList.add('ask'); a.innerHTML = 'Leave game?'; a.setAttribute('aria-label', 'Tap again to leave the game and go to the home page');
+    clearTimeout(timer); timer = setTimeout(function () { a.classList.remove('ask'); a.innerHTML = label; a.setAttribute('aria-label', 'Back to the course home page'); }, 3000);
   });
   document.body.appendChild(a); document.body.classList.add('fmh-on');
 })();
