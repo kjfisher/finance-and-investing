@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Target Match · F&amp;I</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"><style>:root{--bg:#F1F4F8;--panel:#FFFFFF;--ink:#131C2B;--muted:#5A6577;--line:#D7DEE8;--bar:#1D4E89;--barInk:#F4F6FA;--gold:#E3A008;--good:#1F7A4D;--bad:#B33A2B;--back:#1D4E89;--backInk:#F4F6FA;--chip:#E6ECF4;
+ --u1:#2F7D46;--u2:#0E7490;--u3:#5A6A1E;--u4:#6B2E5E;--u5:#A64B24;--u6:#6B4FB0;--u7:#9C3420;--u8:#2E6B5E;
+ --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E131B;--panel:#161D28;--ink:#E7ECF3;--muted:#98A3B4;--line:#2A3442;--bar:#0A1020;--barInk:#E7ECF4;--gold:#F2B83A;--good:#4FBF83;--bad:#F07A68;--back:#2B4170;--backInk:#E7ECF4;--chip:#1F2938;
+ --u1:#6CCB8A;--u2:#5FC6DE;--u3:#C2D27A;--u4:#D98BC9;--u5:#F09A72;--u6:#B9A2F0;--u7:#F08A73;--u8:#7FD1BD;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E131B;--panel:#161D28;--ink:#E7ECF3;--muted:#98A3B4;--line:#2A3442;--bar:#0A1020;--barInk:#E7ECF4;--gold:#F2B83A;--good:#4FBF83;--bad:#F07A68;--back:#2B4170;--backInk:#E7ECF4;--chip:#1F2938;
+ --u1:#6CCB8A;--u2:#5FC6DE;--u3:#C2D27A;--u4:#D98BC9;--u5:#F09A72;--u6:#B9A2F0;--u7:#F08A73;--u8:#7FD1BD;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+header{background:var(--bar);color:var(--barInk);padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(22px,3.4vw,34px)}
+header h1 span{color:var(--gold)}
+.stat{font-family:var(--mono);font-size:14px;display:flex;gap:16px;align-items:center}
+.stat b{color:var(--gold)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px var(--body);padding:11px 18px;border-radius:12px;cursor:pointer}
+.btn.go{background:var(--gold);border-color:var(--gold);color:#1A1406}
+header .btn{background:transparent;color:var(--barInk);border-color:rgba(255,255,255,.35);padding:8px 14px;font-size:14px}
+.btn:focus-visible,.card:focus-visible,.opt:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.intro{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
+.intro h2{margin:0;font-family:var(--display);font-size:clamp(24px,3.4vw,36px);text-wrap:balance}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.mode{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;background:var(--chip);align-content:start}
+.mode h3{margin:0;font-family:var(--display);font-size:22px}
+.mode p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+select{font:600 15px var(--body);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:100%;min-width:0}
+.mode{min-width:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.card{position:relative;min-height:132px;border-radius:14px;border:0;cursor:pointer;perspective:800px;background:transparent;padding:0;font:inherit;color:inherit}
+.inner{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.card.up .inner,.card.done .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;padding:12px;text-align:center}
+.back{background:var(--back);color:var(--backInk);font-family:var(--display);font-weight:800;font-size:26px}
+.back small{display:block;font:500 11px var(--mono);letter-spacing:.12em;opacity:.75}
+.front{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--c);transform:rotateY(180deg);font-weight:600;font-size:14px;line-height:1.3}
+.front .num{font:500 12px var(--mono);color:var(--muted);display:block;margin-bottom:4px}
+.front.t{font-size:16px}
+.card.done .front{border-color:var(--good);border-top-color:var(--c);background:color-mix(in srgb,var(--good) 10%,var(--panel))}
+.card.miss .front{border-color:var(--bad);border-top-color:var(--c)}
+.scen{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:16px}
+.scen .q{font-family:var(--display);font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.25;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding:14px 16px;font:600 17px var(--body);cursor:pointer;display:grid;gap:2px}
+.opt small{font:500 12px var(--mono);color:var(--muted)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--panel))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.fb{border-radius:12px;padding:12px 14px;background:var(--chip);font-size:16px}
+.fb b{font-family:var(--display)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.end{text-align:center;justify-items:center}
+.big{font-family:var(--display);font-weight:800;font-size:56px;color:var(--gold);line-height:1}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;text-align:left;width:100%}
+.list div{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;font-size:14px}
+.list b{display:block;font-size:15px}
+.uh{font-family:var(--display);font-size:20px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}}
+</style></head><body><style>
+.snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .snav{--sn-bg:#05080D}}
+:root[data-theme="dark"] .snav{--sn-bg:#05080D}
+.snav ul{list-style:none;margin:0 auto;padding:0 max(10px,env(safe-area-inset-left,0px));max-width:1120px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snav ul::-webkit-scrollbar{display:none}
+.snav li{flex:0 0 auto}
+@media (max-width:860px){.snav ul{padding-right:48px;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}}
+.snav a{display:block;padding:11px 10px;color:inherit;text-decoration:none;font:600 14px "Inter",system-ui,sans-serif;white-space:nowrap;border-bottom:3px solid transparent;opacity:.85}
+.snav a:hover{opacity:1;border-bottom-color:rgba(255,255,255,.35)}
+.snav a[aria-current="page"]{opacity:1;border-bottom-color:var(--sn-hi);color:#fff}
+.snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
+.snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#131C2B;padding:8px 12px;border-radius:0 0 8px 0}
+.snav .skip:focus{left:0}
+</style><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/" aria-current="page">My Targets</a></li><li><a href="/warm-ups/">Warm-Ups</a></li><li><a href="/exit-tickets/">Exit Tickets</a></li><li><a href="/">Arcade</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><header><h1>40 Targets: <span>Target Match</span></h1><div class="stat" id="stat"></div></header><main id="app"></main><script>const T=[["1.1", "Why invest", "Explain why people invest and tell real assets from financial assets.", 1], ["1.2", "Compounding", "Use compounding and the Rule of 72 to estimate growth.", 1], ["1.3", "Real return", "Find real return from a nominal return and inflation.", 1], ["1.4", "The financial system", "Explain how money moves through intermediaries and markets, and rank asset classes by risk.", 1], ["1.5", "Reading the economy", "Read GDP, CPI, unemployment and the Fed funds rate and place the economy in the business cycle.", 1], ["2.1", "How a trade happens", "Explain exchanges, tickers, bid, ask and spread.", 2], ["2.2", "Order types & risk", "Choose a market, limit or stop order and explain the risks of margin and short selling.", 2], ["2.3", "Reading a quote", "Read a stock quote, calculate market cap and sort companies by size and sector.", 2], ["2.4", "Indexes", "Explain what the Dow, S&P 500 and Nasdaq measure.", 2], ["2.5", "Market history", "Use bulls, bears and bubbles to calculate losses and recoveries and explain staying invested.", 2], ["3.1", "Great companies", "Judge a company's business model and moat, and tell fundamental from technical analysis.", 3], ["3.2", "Income statement", "Read an income statement and calculate profit margin and EPS.", 3], ["3.3", "Balance sheet", "Read a balance sheet and calculate equity, debt-to-equity and the current ratio.", 3], ["3.4", "Cash flow + 10-K", "Explain free cash flow and find each statement in a 10-K.", 3], ["3.5", "Valuation", "Use P/E, P/S, PEG and dividend yield to judge a stock's price.", 3], ["4.1", "Mutual funds + fees", "Explain mutual funds and calculate NAV and expense-ratio fees.", 4], ["4.2", "Index funds + ETFs", "Compare active and passive funds, index funds and ETFs, and the long-run cost of fees.", 4], ["4.3", "Retirement accounts", "Compare 401(k)s and IRAs, Roth vs. Traditional, and calculate an employer match.", 4], ["4.4", "Investment taxes", "Tell short-term from long-term capital gains and explain how dividends are taxed.", 4], ["4.5", "3-fund portfolio", "Build a 3-fund portfolio and explain how a target-date fund changes.", 4], ["5.1", "How a bond works", "Explain issuer, face value, coupon and maturity, and calculate coupon payments.", 5], ["5.2", "Bond issuers", "Compare Treasury, TIPS, municipal and corporate bonds by safety, taxes and yield.", 5], ["5.3", "Prices and rates", "Explain why bond prices move opposite interest rates and calculate current yield.", 5], ["5.4", "Ratings + yield curve", "Use credit ratings and the yield curve to judge risk.", 5], ["5.5", "Bonds in a portfolio", "Compare bond funds with single bonds and justify a stock/bond mix.", 5], ["6.1", "Risk and return", "Explain expected return, standard deviation and the risk premium.", 6], ["6.2", "Kinds of risk + beta", "Tell systematic from unsystematic risk and use beta to predict a move.", 6], ["6.3", "Diversification + MPT", "Use correlation, diversification and MPT to lower risk, and explain efficient markets.", 6], ["6.4", "Behavioral finance", "Name behavioral biases in real decisions and suggest a fix.", 6], ["6.5", "Allocation + rebalancing", "Set an asset allocation, rebalance it and write an investment policy statement.", 6], ["7.1", "Calls and puts", "Explain calls and puts: strike, premium and expiration.", 7], ["7.2", "Option payoffs", "Calculate profit on an option at expiration.", 7], ["7.3", "Option strategies", "Explain covered calls and protective puts.", 7], ["7.4", "Futures + hedging", "Explain how futures hedge risk and how leverage magnifies gains and losses.", 7], ["7.5", "Helpful or harmful", "Judge when derivatives help and when they cause harm (GameStop, 2008).", 7], ["8.1", "Blockchain + Bitcoin", "Explain how a blockchain records transactions and how Bitcoin works.", 8], ["8.2", "Crypto risk + scams", "Judge crypto's risk and spot scam red flags.", 8], ["8.3", "How much crypto?", "Recommend how much crypto belongs in a portfolio and defend it.", 8], ["8.4", "Real estate + REITs", "Compare a rental property with a REIT using cash flow, leverage and liquidity.", 8], ["8.5", "Commodities, collectibles, startups", "Judge commodities, collectibles and startup investing, and calculate a valuation from an investment and stake.", 8]];const S=[["1.1", "Priya sorts her family's house, car, savings bonds and stock shares into real assets and financial assets."], ["1.2", "Omar estimates that his $5,000 will double in about 9 years at 8% a year (72 ÷ 8)."], ["1.3", "Lucia's savings earn 4%, but prices rose 3% this year, so she figures she really gained about 1%."], ["1.4", "Ben explains how a bank moves savers' money to borrowers, then ranks savings, bonds and stocks from least to most risky."], ["1.5", "Unemployment is rising and GDP has shrunk for two quarters in a row. Hana says the economy is in a contraction."], ["2.1", "The bid is $49.95 and the ask is $50.00. Theo notes that the spread is 5 cents."], ["2.2", "Mira will buy a stock only if it drops to $40, so she places a limit order at $40."], ["2.3", "A company has 2 billion shares trading at $25. Kofi calculates its market cap: $50 billion."], ["2.4", "The Dow rose today but the S&P 500 fell. Elena explains that one tracks 30 big companies and the other about 500."], ["2.5", "A stock falls 50%. Sam explains that it now needs a 100% gain just to get back to even."], ["3.1", "Ari says a coffee chain's loyal customers and famous brand are a moat that keeps competitors away."], ["3.2", "A company had $200 million in revenue and $30 million in net income. Jade calculates a 15% profit margin."], ["3.3", "A company has $500 million in assets and $300 million in liabilities. Leo finds $200 million of shareholders' equity."], ["3.4", "Rae opens a company's 10-K to check whether its operating cash flow covers its capital spending."], ["3.5", "A stock trades at $60 and earns $3 per share. Malik calculates a P/E of 20."], ["4.1", "A fund has a 0.50% expense ratio. Zoe figures she'll pay about $50 a year on $10,000."], ["4.2", "Instead of paying a manager to pick stocks, Owen buys a low-cost S&P 500 index ETF."], ["4.3", "Tessa's employer matches 100% up to 4% of pay, so she puts in 4% of her $50,000 salary to get the full $2,000 match."], ["4.4", "Felix waits until he has owned a stock for more than a year before selling, so the gain is taxed at the lower long-term rate."], ["4.5", "Gia splits her money among a U.S. stock index fund, an international stock index fund and a bond index fund."], ["5.1", "A $1,000 bond with a 5% coupon pays Ivy $50 a year until it matures."], ["5.2", "Noor is in a high tax bracket, so she picks a municipal bond, whose interest is usually free from federal income tax."], ["5.3", "Interest rates rise from 3% to 5%, and Cal's older 3% bond now sells for less than its face value."], ["5.4", "Short-term Treasury rates climb above long-term rates. Dana notes that the yield curve has inverted."], ["5.5", "Henry, 60, moves part of his portfolio from stocks into a bond fund to lower his risk before he retires."], ["6.1", "Two funds have the same expected return, but one has a much higher standard deviation. Asha picks the steadier fund."], ["6.2", "A stock has a beta of 1.5. When the market falls 10%, Ravi expects the stock to fall about 15%."], ["6.3", "Lena adds a fund that moves differently from her stocks (low correlation) to make her portfolio's swings smaller."], ["6.4", "Marco refuses to sell a losing stock until it gets back to the price he paid. His friend names the bias and suggests a rule."], ["6.5", "Stocks rose, so Bea's 70/30 mix drifted to 80/20. She sells some stocks and buys bonds to get back to 70/30."], ["7.1", "Jon pays a $2 premium for the right to buy a stock at $50 any time before it expires in June."], ["7.2", "Jon's $50 call cost $2. The stock ends at $58, so he figures his profit is $6 a share."], ["7.3", "Kira owns 100 shares and buys a put so a big drop in the stock can't wipe out her gains."], ["7.4", "A wheat farmer sells futures in the spring to lock in a price for her fall harvest."], ["7.5", "Max compares a farmer hedging with futures to traders making huge borrowed bets before 2008, and explains when derivatives help and when they hurt."], ["8.1", "Ella explains that each new block links to the one before it, so changing an old transaction would break the chain."], ["8.2", "A stranger online promises a \"guaranteed 30% a month\" on a new coin. Sol calls it a scam red flag."], ["8.3", "Pia keeps crypto to 5% of her portfolio so a crash couldn't wreck her long-term plan."], ["8.4", "Wes compares buying a rental house with buying a REIT that he can sell any day the market is open."], ["8.5", "An investor pays $500,000 for 10% of a startup. Abby figures the startup is valued at $5 million."]];const UN={"1": "Financial Markets Overview", "2": "The Markets", "3": "Analyzing Companies", "4": "Investing in Funds", "5": "Bonds", "6": "Investment Theory & Portfolio Building", "7": "Derivatives", "8": "Crypto & Alternative Investments"};
+const app=document.getElementById("app"),stat=document.getElementById("stat");
+const BY={};T.forEach(t=>BY[t[0]]=t);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let best={};try{best=JSON.parse(localStorage.getItem("fi-target-match-best")||"{}")}catch(e){}
+function saveBest(k,v,lower){const o=best[k];if(o==null||(lower?v<o:v>o)){best[k]=v;try{localStorage.setItem("fi-target-match-best",JSON.stringify(best))}catch(e){}return true}return false}
+const menuBtn=()=>{const q=document.getElementById("q");if(q)q.onclick=home};
+const tcard=t=>`<div style="--c:var(--u${t[3]})"><b>${t[0]} ${esc(t[1])}</b>I can ${esc(t[2].charAt(0).toLowerCase()+t[2].slice(1))}</div>`;
+function home(){
+ stat.innerHTML="";
+ const bm=k=>best[k]??"–";
+ app.innerHTML=`<section class="intro"><div class="eyebrow">Finance &amp; Investing · Final Exam · Learning targets</div>
+ <h2>40 targets, 8 units. Know what each one asks you to do.</h2>
+ <p style="margin:0;color:var(--muted)">Every target has an "I can" goal. Match them from memory, then spot which target a real investing decision is using.</p>
+ <div class="modes">
+  <div class="mode"><h3>Memory Match</h3><p>Flip two cards. Match each target to its "I can" goal.</p>
+   <label class="eyebrow" for="unit">Which targets?</label>
+   <select id="unit"><option value="mix">Mixed: all units</option>${Object.entries(UN).map(([u,n])=>`<option value="${u}">Unit ${u}: ${esc(n)} (5 pairs)</option>`).join("")}</select>
+   <div class="row" id="mixBtns"><button class="btn go" data-m="6">6 pairs</button><button class="btn" data-m="9">9 pairs</button><button class="btn" data-m="18">18 pairs</button></div>
+   <div class="row" id="unitBtn" hidden><button class="btn go" id="playUnit">Play this unit</button></div>
+   <div class="eyebrow">Fewest flips · 6: ${bm("m6")} · 9: ${bm("m9")} · 18: ${bm("m18")}</div></div>
+  <div class="mode"><h3>Which Target?</h3><p>Read a real investing decision. Pick the target it shows.</p>
+   <div class="row"><button class="btn go" data-w="12">12 decisions</button><button class="btn" data-w="40">All 40</button></div>
+   <div class="eyebrow">Best · 12: ${bm("w12")} · 40: ${bm("w40")}</div></div>
+  <div class="mode"><h3>Study List</h3><p>All 40 targets by unit, on one page.</p><div class="row"><button class="btn" id="study">Open the list</button></div>
+   <p style="font-size:14px">Want to rate yourself? <a href="/targets/">My Targets</a></p></div>
+ </div></section>`;
+ const sel=document.getElementById("unit");
+ sel.onchange=()=>{const mix=sel.value==="mix";document.getElementById("mixBtns").hidden=!mix;document.getElementById("unitBtn").hidden=mix};
+ document.getElementById("playUnit").onclick=()=>memory(5,+sel.value);
+ app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>memory(+b.dataset.m,0));
+ app.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>which(+b.dataset.w));
+ document.getElementById("study").onclick=study;
+}
+function study(){
+ stat.innerHTML=`<button class="btn" id="q">Menu</button>`;menuBtn();
+ app.innerHTML=`<section class="intro"><h2>The 40 F&amp;I targets</h2>${Object.entries(UN).map(([u,n])=>`<h3 class="uh">Unit ${u}: ${esc(n)}</h3><div class="list">${T.filter(t=>t[3]==+u).map(tcard).join("")}</div>`).join("")}</section>`;
+}
+function memory(n,unit){
+ const pool=unit?T.filter(t=>t[3]===unit):T;
+ const pick=shuffle(pool).slice(0,n);
+ const cards=shuffle(pick.flatMap(t=>[{id:t[0],kind:"t",t},{id:t[0],kind:"r",t}]));
+ let open=[],flips=0,matched=0,lock=false;
+ const draw=()=>{stat.innerHTML=`<span>Pairs <b>${matched}/${n}</b></span><span>Flips <b>${flips}</b></span><button class="btn" id="q">Menu</button>`;menuBtn()};
+ app.innerHTML=`<div class="grid" id="g"></div>`;const g=document.getElementById("g");
+ cards.forEach(c=>{const b=document.createElement("button");b.className="card";b.setAttribute("aria-label","Face-down card");
+  b.innerHTML=`<div class="inner"><div class="face back"><div><small>F&amp;I TARGETS</small>?</div></div><div class="face front ${c.kind}" style="--c:var(--u${c.t[3]})">${c.kind==="t"?`<div><span class="num">TARGET ${c.t[0]}</span>${esc(c.t[1])}</div>`:`<div><span class="num">I CAN…</span>${esc(c.t[2])}</div>`}</div></div>`;
+  b.onclick=()=>{if(lock||b.classList.contains("up")||b.classList.contains("done"))return;b.classList.add("up");b.setAttribute("aria-label",c.kind==="t"?`Target ${c.t[0]}: ${c.t[1]}`:`I can: ${c.t[2]}`);open.push([b,c]);
+   if(open.length===2){flips++;const [[b1,c1],[b2,c2]]=open;open=[];
+    if(c1.id===c2.id&&c1.kind!==c2.kind){matched++;b1.classList.add("done");b2.classList.add("done");draw();if(matched===n)setTimeout(()=>doneMem(n,unit,flips),500)}
+    else{lock=true;b1.classList.add("miss");b2.classList.add("miss");draw();setTimeout(()=>{[b1,b2].forEach(x=>{x.classList.remove("up","miss");x.setAttribute("aria-label","Face-down card")});lock=false},1100)}}};
+  g.appendChild(b)});
+ draw();
+}
+function doneMem(n,unit,flips){const nb=unit?false:saveBest("m"+n,flips,true);
+ app.innerHTML=`<section class="intro end"><div class="eyebrow">Memory Match · ${unit?`Unit ${unit}`:`${n} pairs`}</div><div class="big">${flips} flips</div><p>Perfect is ${n} flips.${nb?" New best!":""}</p>
+ <div class="row"><button class="btn go" id="a">Play again</button><button class="btn" id="b">Try Which Target?</button><button class="btn" id="c">Menu</button></div></section>`;
+ document.getElementById("a").onclick=()=>memory(n,unit);document.getElementById("b").onclick=()=>which(12);document.getElementById("c").onclick=home}
+function which(n){
+ const qs=shuffle(S).slice(0,n);let i=0,score=0,missed=[];
+ const show=()=>{const [tid,txt]=qs[i];const right=BY[tid];
+  const same=shuffle(T.filter(t=>t[0]!==tid&&t[3]===right[3])).slice(0,2),other=shuffle(T.filter(t=>t[3]!==right[3])).slice(0,1);
+  const opts=shuffle([right,...same,...other]);
+  stat.innerHTML=`<span>Decision <b>${i+1}/${n}</b></span><span>Score <b>${score}</b></span><button class="btn" id="q">Menu</button>`;menuBtn();
+  app.innerHTML=`<section class="scen"><div class="bar"><i style="width:${i/n*100}%"></i></div><div class="eyebrow">Which target is this?</div><div class="q">${esc(txt)}</div>
+  <div class="opts">${opts.map(t=>`<button class="opt" data-id="${t[0]}"><small>TARGET ${t[0]}</small>${esc(t[1])}</button>`).join("")}</div><div id="fb"></div></section>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(app.querySelector(".opt.right"))return;const ok=b.dataset.id===tid;
+   app.querySelectorAll(".opt").forEach(x=>{if(x.dataset.id===tid)x.classList.add("right");x.disabled=true});
+   if(ok)score++;else{b.classList.add("wrong");missed.push(tid)}
+   document.getElementById("fb").innerHTML=`<div class="fb"><b>${ok?"Yes!":"Not quite."}</b> ${right[0]} ${esc(right[1])}: I can ${esc(right[2].charAt(0).toLowerCase()+right[2].slice(1))}</div><div class="row" style="margin-top:12px"><button class="btn go" id="nx">${i+1<n?"Next decision":"See results"}</button></div>`;
+   stat.querySelector("span:nth-child(2) b").textContent=score;
+   const nx=document.getElementById("nx");nx.focus();nx.onclick=()=>{i++;i<n?show():doneWhich(n,score,missed)}})};
+ show();
+}
+function doneWhich(n,score,missed){const nb=saveBest("w"+n,score,false);const u=[...new Set(missed)].sort();
+ app.innerHTML=`<section class="intro end"><div class="eyebrow">Which Target? · ${n} decisions</div><div class="big">${score}/${n}</div><p>${nb?"New best! ":""}${u.length?"Review these targets:":"You knew every target."}</p>
+ ${u.length?`<div class="list">${u.map(id=>tcard(BY[id])).join("")}</div>`:""}
+ <div class="row"><button class="btn go" id="a">Play again</button><button class="btn" id="b">Memory Match</button><button class="btn" id="c">Menu</button></div></section>`;
+ document.getElementById("a").onclick=()=>which(n);document.getElementById("b").onclick=()=>memory(9,0);document.getElementById("c").onclick=home}
+home();
+</script></body></html>
