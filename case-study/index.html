@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: case header, a 6-step stepper (Preview → Read → Calculate → Explain → Your Call → Submit), one step visible at a time. */
+/* Layout: case header, a 6-step stepper (Preview → Read → Calculate → Explain → Make the Call → Submit), one step visible at a time. */
 :root{
   --bg:#f4f4f2; --surface:#ffffff; --sunk:#ebebe7; --ink:#191a17; --muted:#5e605a; --line:#dadad4;
   --accent:#23407e; --accent-ink:#fff; --accent-soft:#e1e7f5;
@@ -166,17 +166,19 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){re
 let S=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 S.marks=S.marks||{};S.math=S.math||{};S.short=S.short||{};S.cer=S.cer||{};S.self=S.self||{};S.look=S.look||{};S.gi=S.gi||{};
-const STEPS=[["Preview","How it works"],["Read","Read & mark"],["Calculate","Calculate"],["Explain","Explain"],["Your Call","Your Call"],["Submit","Check & submit"]];
+const STEPS=[["Preview","How it works"],["Read","Read & mark"],["Calculate","Calculate"],["Explain","Explain"],["Make the Call","Make the Call"],["Submit","Check & submit"]];
 
-/* shared teaching example for writing a Your Call (a different scenario, so nobody copies it) */
-const EX={prompt:"Your cousin wants to put 30% of her savings into one hot tech stock. Good idea?",
- claim:[["1","No. She should keep any single stock to about 5% and put the rest in a low-cost index fund.","Clear position that answers the question."],["0.5","It's kind of risky.","Leans one way, but never says what she should do."],["0","Tech is the future.","Doesn't answer the question."]],
- evidence:[["1","Enron employees had 62% of their 401(k) plan in company stock, and it fell from $90.75 to under $1. In 2024, 65% of professional fund managers trailed the S&P 500.","Two specific, accurate facts with numbers."],["0.5","Some stocks crash a lot.","True, but vague: no case, no number."],["0","I think tech stocks will keep going up.","An opinion, not evidence."]],
- reasoning:[["1","One company can collapse, which is unsystematic risk. Diversification across hundreds of companies in an index fund removes that risk while keeping the market's long-run return, so 30% in one stock is too much.","Explains WHY the evidence supports the claim and uses 2 word-bank words."],["0.5","So she should diversify.","Right idea, but doesn't explain why."],["0","Because Enron went down.","Just repeats the evidence."]]};
+/* shared teaching example for writing a Make the Call (a different scenario, so nobody copies it) */
+const K=["claim","calc","evidence","advice"], KL={claim:"Claim",calc:"Calculate",evidence:"Evidence",advice:"Advice"};
+const EX={prompt:"Your cousin wants to put 30% of her $10,000 savings into one hot tech stock. Good idea?",
+ claim:[["1","Partly. Owning some tech is smart, but 30% in one stock is too much risk.","A clear verdict that names what's smart AND what's not."],["0.5","It's kind of risky.","Leans one way, but never says what's smart and what's not."],["0","Tech is the future.","Doesn't answer the question."]],
+ calc:[["1","30% of $10,000 = $3,000. If the stock fell 90%, she'd lose $3,000 × 0.90 = $2,700 of her savings.","A number with work and a label that proves the claim."],["0.5","$3,000","Right number, but no work and no label."],["0","A lot of money.","No number."]],
+ evidence:[["1","That means one company going bad could wipe out over a quarter of her savings. Enron employees had 62% of their 401(k) plan in company stock, and it fell from $90.75 to under $1.","What the number means + one more accurate fact."],["0.5","Some stocks crash a lot.","True, but vague: no case, no number."],["0","I think tech stocks will keep going up.","An opinion, not evidence."]],
+ advice:[["1","Keep that stock to about 5% ($500) and put the other $2,500 in a low-cost index fund. Diversification removes the unsystematic risk of one company.","A specific step with numbers + 2 word-bank words."],["0.5","She should diversify.","Right idea, but not a specific step."],["0","Because Enron went down.","Repeats evidence; no next step."]]};
 const GRADEIT=[
  {box:"Evidence",a:"Bitcoin is really volatile and lots of people lost money.",s:"0.5",why:"It's true, but it's vague: no number or specific fact from the case."},
- {box:"Claim",a:"I would put about 3% in bitcoin, held in a low-fee bitcoin ETF, and none in gold, because my main money should be in index funds.",s:"1",why:"Clear amount, clear way to hold it, one sentence."},
- {box:"Reasoning",a:"Bitcoin fell from $126,080 to $61,500.",s:"0",why:"That's evidence, not reasoning. Reasoning explains why it matters for the claim, using word-bank words."}];
+ {box:"Claim",a:"I would put about 3% in bitcoin, held in a low-fee bitcoin ETF, and none in gold. The upside is big growth, but the risk is a 50% drop.",s:"1",why:"Clear amount, clear way to hold it, and it names an upside AND a risk."},
+ {box:"Advice",a:"Bitcoin fell from $126,080 to $61,500.",s:"0",why:"That's a fact from the case, not a next step. Advice says what you would do (which fund, how much) and uses 2 word-bank words."}];
 
 function shell(C){
   document.title=C.title+" · F&I Case Study";
@@ -206,7 +208,7 @@ function isDone(j){
   if(j===1)return Object.keys(S.marks).length>=4;
   if(j===2)return C.math.every(q=>q.parts.every((_,k)=>(S.math[q.id+"-"+k]||{}).done));
   if(j===3)return C.short.every(q=>words(S.short[q.id]||"")>=q.min);
-  if(j===4)return ["claim","evidence","reasoning"].every(k=>words(S.cer[k]||"")>=6);
+  if(j===4)return K.every(k=>words(S.cer[k]||"")>=(k==="calc"?2:6));
   return !!S.submitted;
 }
 
@@ -214,17 +216,17 @@ function isDone(j){
 function preview(p){
   S.previewed=true;save();
   p.innerHTML=`<h2>How a case study works</h2>
-   <div class="why"><b>Why case studies?</b>Investors read real stories, pull out the facts that matter, do the math, and make a decision they can defend. That's exactly what you'll practice here, and what the Your Call on every quiz, the midterm and the final asks you to do.</div>
+   <div class="why"><b>Why case studies?</b>Investors read real stories, pull out the facts that matter, do the math, and make a decision they can defend. That's exactly what you'll practice here, and what the 4 Make the Call boxes ask you to do.</div>
    <div class="moves">
     <div class="move"><div><b>Preview the questions first.</b><p>Know what you're hunting for before you read. Good readers read with a purpose.</p></div></div>
     <div class="move"><div><b>Read and mark.</b><p>Tap sentences to highlight them. Marking the arguments and the numbers now saves you time later, and your highlights become your evidence.</p></div></div>
     <div class="move"><div><b>Calculate and show your steps.</b><p>Write the formula, plug in numbers from the case, then check that your answer makes sense.</p></div></div>
     <div class="move"><div><b>Explain in full sentences.</b><p>Answer every part of the question and use the case's numbers.</p></div></div>
-    <div class="move"><div><b>Make your call (CER).</b><p><b>Claim</b> a clear position, back it with <b>Evidence</b> (facts and numbers from the case), and explain your <b>Reasoning</b> using course vocabulary.</p></div></div>
+    <div class="move"><div><b>Make the Call.</b><p><b>Claim</b> a clear position, <b>Calculate</b> the number that proves it, explain what it means with <b>Evidence</b> from the case, and give <b>Advice</b>: a specific next step using course vocabulary.</p></div></div>
    </div>
    <p class="lbl">This case's questions, so you know what to look for</p>
-   <ol style="margin:0;padding-left:22px;font-size:16.5px">${C.math.map(q=>`<li>${q.q}</li>`).join("")}${C.short.map(q=>`<li>${q.q}</li>`).join("")}<li><b>Your Call:</b> ${C.cer.ask}</li></ol>
-   <div class="callout mid"><b>Before you read:</b> Question 1 needs prices from 2020 and 2026. Question 2 needs Strategy's numbers. The Your Call needs both people's arguments. Watch for them.</div>`;
+   <ol style="margin:0;padding-left:22px;font-size:16.5px">${C.math.map(q=>`<li>${q.q}</li>`).join("")}${C.short.map(q=>`<li>${q.q}</li>`).join("")}<li><b>Make the Call:</b> ${C.cer.ask}</li></ol>
+   <div class="callout mid"><b>Before you read:</b> Question 1 needs prices from 2020 and 2026. Question 2 needs Strategy's numbers. Make the Call needs both people's arguments. Watch for them.</div>`;
 }
 
 /* ---------- 2. READ & MARK ---------- */
@@ -292,34 +294,35 @@ function explain(p){
 function marked(){return Object.entries(S.marks).map(([k,v])=>{const [pi,si]=k.split("-").map(Number);return {k,v,t:C.paras[pi].s[si]}}).sort((a,b)=>a.k.localeCompare(b.k,undefined,{numeric:true}))}
 function yourcall(p){
   const R=C.rubric,c=C.cer;
-  p.innerHTML=`<h2>Your Call: claim, evidence, reasoning</h2>
-   <div class="why"><b>How you'll be scored (3 points)</b>Each part is worth 0, 0.5 or 1. The same CER shows up on every quiz (3 points), the midterm (4) and the final (5).</div>
+  p.innerHTML=`<h2>Make the Call: claim, calculate, evidence, advice</h2>
+   <div class="why"><b>How you'll be scored (4 points)</b>Each box is worth 0, 0.5 or 1. These are the same 4 boxes as the printed F&I case studies.</div>
    <div class="scroll"><table class="rub"><thead><tr><th></th><th>1 point</th><th>0.5 point</th><th>0 points</th></tr></thead><tbody>
-    ${["claim","evidence","reasoning"].map(k=>`<tr><td>${k[0].toUpperCase()+k.slice(1)}</td><td>${R[k]["1"]}</td><td>${R[k]["0.5"]}</td><td>${R[k]["0"]}</td></tr>`).join("")}</tbody></table></div>
+    ${K.map(k=>`<tr><td>${KL[k]}</td><td>${R[k]["1"]}</td><td>${R[k]["0.5"]}</td><td>${R[k]["0"]}</td></tr>`).join("")}</tbody></table></div>
    <details class="ex"><summary>See an example scored by the teacher (a different question)</summary>
     <p style="margin:4px 0 8px"><b>Practice question:</b> ${EX.prompt}</p>
-    ${["claim","evidence","reasoning"].map(k=>`<p class="lbl" style="margin-top:8px">${k}</p>${EX[k].map(r=>`<div class="exrow"><b class="s">${r[0]}</b><div>${esc(r[1])}<span class="w">${r[2]}</span></div></div>`).join("")}`).join("")}
+    ${K.map(k=>`<p class="lbl" style="margin-top:8px">${KL[k]}</p>${EX[k].map(r=>`<div class="exrow"><b class="s">${r[0]}</b><div>${esc(r[1])}<span class="w">${r[2]}</span></div></div>`).join("")}`).join("")}
    </details>
    <details class="ex"><summary>Practice: grade 3 answers like the teacher</summary><div id="gi"></div></details>
    <p class="lbl">The question</p><div class="prompt">“${esc(c.quote)}”</div><p style="margin:8px 0 0">${c.ask}</p>
-   <p class="lbl">Word bank (use at least 2 in your reasoning)</p><div class="wb" id="wb">${c.words.map(w=>`<span class="wbw" data-w="${esc(w)}">${esc(w)}</span>`).join("")}</div>
-   ${["claim","evidence","reasoning"].map(k=>`<div class="cerbox"><h3><label for="cer-${k}">${k[0].toUpperCase()+k.slice(1)}</label><small>${c[k].prompt}</small></h3>
+   <p class="lbl">Word bank (use at least 2 in your Advice)</p><div class="wb" id="wb">${c.words.map(w=>`<span class="wbw" data-w="${esc(w)}">${esc(w)}</span>`).join("")}</div>
+   ${K.map(k=>`<div class="cerbox"><h3><label for="cer-${k}">${KL[k]}</label><small>${c[k].prompt}</small></h3>
      ${S.sup?`<p class="frame">Frame: “${esc(c[k].frame)}”</p>`:""}
      ${k==="evidence"?`<div class="tray" id="tray">${marked().length?marked().map(m=>`<button class="chip ${m.v}" data-t="${esc(m.t)}">+ ${esc(m.t.length>90?m.t.slice(0,88)+"…":m.t)}</button>`).join(""):`<span class="note" style="margin:0">Your highlighted sentences show up here. Tap one to add it, then put it in your own words.</span>`}</div>`:""}
-     <textarea id="cer-${k}" style="min-height:${k==="claim"?80:120}px">${esc(S.cer[k]||"")}</textarea><div class="checks" id="ck-${k}"></div></div>`).join("")}`;
-  ["claim","evidence","reasoning"].forEach(k=>{const t=$("#cer-"+k);t.oninput=()=>{S.cer[k]=t.value;save();live()}});
+     <textarea id="cer-${k}" style="min-height:${k==="claim"?80:110}px">${esc(S.cer[k]||"")}</textarea><div class="checks" id="ck-${k}"></div></div>`).join("")}`;
+  K.forEach(k=>{const t=$("#cer-"+k);t.oninput=()=>{S.cer[k]=t.value;save();live()}});
   $$("#tray .chip").forEach(b=>b.onclick=()=>{const t=$("#cer-evidence");t.value=(t.value.trim()?t.value.trim()+" ":"")+"In the case, "+b.dataset.t.charAt(0).toLowerCase()+b.dataset.t.slice(1);S.cer.evidence=t.value;save();live();t.focus()});
   live();gradeIt();
 }
 function live(){
-  const cl=S.cer.claim||"",ev=S.cer.evidence||"",re=S.cer.reasoning||"";
-  const used=C.cer.words.filter(w=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"s?\\b","i").test(re));
+  const cl=S.cer.claim||"",ca=S.cer.calc||"",ev=S.cer.evidence||"",ad=S.cer.advice||"";
+  const used=C.cer.words.filter(w=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"s?\\b","i").test(ad));
   $$("#wb .wbw").forEach(x=>x.classList.toggle("used",used.includes(x.dataset.w)));
   const nums=(ev.match(/\$?\d[\d,.]*\s?%?/g)||[]).length;
   const set=(k,list)=>{$("#ck-"+k).innerHTML=list.map(([t,on])=>`<span class="chk ${on?"on":""}">${t}</span>`).join("")};
-  set("claim",[["Takes a position",/\d|\bnone\b|\bno\b|\bnothing\b|\b0\b|\bzero\b/i.test(cl)],["Says how you'd hold it",/etf|fund|wallet|exchange|account|none|no\b|nothing/i.test(cl)],["One sentence",(cl.match(/[.!?](\s|$)/g)||[]).length<=1&&words(cl)>=6]]);
-  set("evidence",[["Uses numbers from the case",nums>=2],["2 facts",(ev.match(/[.!?](\s|$)/g)||[]).length>=2||nums>=3],["Put in your own words",!marked().some(m=>ev.includes(m.t))]]);
-  set("reasoning",[[`Word-bank words: ${used.length}/2`,used.length>=2],["Explains why (because, so, this means)",/because|so |this means|which means|therefore|since/i.test(re)],["At least 2 sentences",(re.match(/[.!?](\s|$)/g)||[]).length>=2]]);
+  set("claim",[["Takes a position",/\d|\bnone\b|\bno\b|\bnothing\b|\b0\b|\bzero\b/i.test(cl)],["Says how you'd hold it",/etf|fund|wallet|exchange|account|none|no\b|nothing/i.test(cl)],["Names an upside AND a risk",/risk|but|however|although|downside/i.test(cl)]]);
+  set("calc",[["Has a number",/\d/.test(ca)],["Shows the work",/[=×*÷\/+−]|\d\s?-\s?\d|\bx\b/i.test(ca)],["Labels it (%, $, per year…)",/%|\$|per |a year|total|billion|million/i.test(ca)]]);
+  set("evidence",[["Says what the number means",/mean|show|so |this |that /i.test(ev)],["One more fact from the case",nums>=1],["Put in your own words",!marked().some(m=>ev.includes(m.t))]]);
+  set("advice",[[`Word-bank words: ${used.length}/2`,used.length>=2],["A specific step (which fund, how much, how often)",/\d|\$|%|etf|fund|month|year|week/i.test(ad)]]);
 }
 function gradeIt(){
   const el=$("#gi");if(!el)return;
@@ -332,41 +335,44 @@ function fbGi(i){const g=GRADEIT[i],ok=S.gi[i]===g.s;return `<div class="callout
 function mathScore(){let got=0,tot=0;C.math.forEach(q=>q.parts.forEach((_,k)=>{tot+=1;got+=(S.math[q.id+"-"+k]||{}).pts||0}));return {got,tot}}
 function answersText(){
   const m=C.math.map((q,i)=>`${i+1}. `+q.parts.map((pt,k)=>{const st=S.math[q.id+"-"+k]||{};return `${pt.label.replace(/\$$/,"")} ${st.v||"(blank)"} ${pt.post} [${st.done?st.pts+" pt":"not checked"}]`}).join("; "));
-  return {m,q4:S.short.q4||"",claim:S.cer.claim||"",evidence:S.cer.evidence||"",reasoning:S.cer.reasoning||""};
+  return {m,q4:S.short.q4||"",claim:S.cer.claim||"",calc:S.cer.calc||"",evidence:S.cer.evidence||"",advice:S.cer.advice||""};
 }
 function submit(p){
   const ms=mathScore(),A=answersText(),cfg=window.CASE_CONFIG||{},ready=cfg.formUrl&&cfg.entries&&cfg.entries.case;
   const missing=[];C.math.forEach((q,i)=>q.parts.forEach((_,k)=>{if(!(S.math[q.id+"-"+k]||{}).done)missing.push("Question "+(i+1))}));
   C.short.forEach((q,i)=>{if(words(S.short[q.id]||"")<5)missing.push("Question "+(C.math.length+i+1))});
-  ["claim","evidence","reasoning"].forEach(k=>{if(words(S.cer[k]||"")<4)missing.push(k[0].toUpperCase()+k.slice(1))});
+  K.forEach(k=>{if(words(S.cer[k]||"")<(k==="calc"?1:4))missing.push(KL[k])});
   const uniq=[...new Set(missing)];
   p.innerHTML=`<h2>Check and submit</h2>
-   <div class="why"><b>Best practice</b>Reread your answers once before you submit. Score your own Your Call honestly; comparing your score with your teacher's is one of the fastest ways to get better.</div>
+   <div class="why"><b>Best practice</b>Reread your answers once before you submit. Score your own Make the Call honestly; comparing your score with your teacher's is one of the fastest ways to get better.</div>
    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:end"><div><p class="lbl" style="margin-top:0">Math (checked)</p><div class="scorebig num">${ms.got}/${ms.tot}</div></div>
     <div><label class="lbl" for="blk" style="display:block;margin-top:0">Block</label><select id="blk">${["","1","3","5","7"].map(b=>`<option value="${b}" ${S.block===b?"selected":""}>${b?"Block "+b:"Choose…"}</option>`).join("")}</select></div></div>
    ${uniq.length?`<div class="callout mid"><b>Not finished yet:</b> ${uniq.join(", ")}. You can still submit, but finish these first if you can.</div>`:`<div class="callout good"><b>Everything is answered.</b></div>`}
    <p class="lbl">Your answers</p><div class="sum">
     ${A.m.map(x=>`<div class="sumrow"><b>Math</b><div>${esc(x)}</div></div>`).join("")}
     <div class="sumrow"><b>Question ${C.math.length+1}</b><div>${A.q4?esc(A.q4):'<span class="empty">blank</span>'}</div></div>
-    ${["claim","evidence","reasoning"].map(k=>`<div class="sumrow"><b>${k[0].toUpperCase()+k.slice(1)}</b><div>${A[k]?esc(A[k]):'<span class="empty">blank</span>'}</div></div>`).join("")}
+    ${K.map(k=>`<div class="sumrow"><b>${KL[k]}</b><div>${A[k]?esc(A[k]):'<span class="empty">blank</span>'}</div></div>`).join("")}
    </div>
-   <p class="lbl">Score your own Your Call</p>
-   ${["claim","evidence","reasoning"].map(k=>`<div class="self"><span><b>${k[0].toUpperCase()+k.slice(1)}:</b> ${C.rubric[k]["1"]}</span><span class="opts">${["1","0.5","0"].map(s=>`<button class="btn sm" data-self="${k}" data-s="${s}" aria-pressed="${S.self[k]===s}">${s}</button>`).join("")}</span></div>`).join("")}
+   <p class="lbl">Score your own Make the Call</p>
+   ${K.map(k=>`<div class="self"><span><b>${KL[k]}:</b> ${C.rubric[k]["1"]}</span><span class="opts">${["1","0.5","0"].map(s=>`<button class="btn sm" data-self="${k}" data-s="${s}" aria-pressed="${S.self[k]===s}">${s}</button>`).join("")}</span></div>`).join("")}
    <div class="btnrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
     ${ready?`<button class="btn primary" id="go-submit">Submit to my teacher</button>`:""}
     <button class="btn ${ready?"":"primary"}" id="go-copy">Copy my answers</button></div>
    <div id="sub-msg">${ready?`<p class="note">Submit opens a Google Form with your answers filled in. Sign in with your D214 account if asked, then tap <b>Submit</b> at the bottom of the form.</p>`:`<p class="note">Copy your answers, then paste them into the Schoology assignment for this case.</p>`}${S.submitted?`<div class="callout good">You opened the submit form on ${new Date(S.submitted).toLocaleString()}. Make sure you tapped Submit in the form.</div>`:""}</div>`;
   $("#blk").onchange=e=>{S.block=e.target.value;save()};
   $$("[data-self]").forEach(b=>b.onclick=()=>{S.self[b.dataset.self]=b.dataset.s;save();submit(p);addNav(5)});
-  const text=()=>`F&I Case: ${C.title}\nBlock: ${S.block||"?"}\nMath (auto-checked): ${ms.got}/${ms.tot}\n\n${A.m.join("\n")}\n\n${C.math.length+1}. ${A.q4}\n\nCLAIM: ${A.claim}\nEVIDENCE: ${A.evidence}\nREASONING: ${A.reasoning}\n\nSelf-score: claim ${S.self.claim||"-"}, evidence ${S.self.evidence||"-"}, reasoning ${S.self.reasoning||"-"}`;
+  const text=()=>`F&I Case: ${C.title}\nBlock: ${S.block||"?"}\nMath (auto-checked): ${ms.got}/${ms.tot}\n\n${A.m.join("\n")}\n\n${C.math.length+1}. ${A.q4}\n\nCLAIM: ${A.claim}\nCALCULATE: ${A.calc}\nEVIDENCE: ${A.evidence}\nADVICE: ${A.advice}\n\nSelf-score: claim ${S.self.claim||"-"}, calculate ${S.self.calc||"-"}, evidence ${S.self.evidence||"-"}, advice ${S.self.advice||"-"}`;
   $("#go-copy").onclick=async()=>{const t=text();try{await navigator.clipboard.writeText(t);$("#sub-msg").innerHTML=`<div class="callout good"><b>Copied.</b> Paste it into the Schoology assignment.</div>`}catch(e){$("#sub-msg").innerHTML=`<p class="note">Select all of this, copy it, then paste into Schoology:</p><textarea readonly style="min-height:220px">${esc(t)}</textarea>`}};
   if(ready)$("#go-submit").onclick=()=>{
     if(!S.block){$("#sub-msg").innerHTML=`<div class="callout bad">Choose your block first.</div>`;return}
     const e=cfg.entries,u=new URL(cfg.formUrl);u.searchParams.set("usp","pp_url");
     const put=(k,v)=>{if(e[k])u.searchParams.set(e[k],v)};
     put("case",C.id);put("block",S.block);A.m.forEach((x,i)=>put("q"+(i+1),x));put("q"+(C.math.length+1),A.q4);
-    put("claim",A.claim);put("evidence",A.evidence);put("reasoning",A.reasoning);put("math",ms.got+"/"+ms.tot);
-    put("self",`${S.self.claim||"-"} / ${S.self.evidence||"-"} / ${S.self.reasoning||"-"}`);
+    put("claim",A.claim);put("math",ms.got+"/"+ms.tot);
+    /* Forms made before Make the Call only have Claim/Evidence/Reasoning fields: Calculate goes into Evidence, Advice into Reasoning. */
+    if(e.calc){put("calc",A.calc);put("evidence",A.evidence)}else put("evidence",`CALCULATE: ${A.calc} | EVIDENCE: ${A.evidence}`);
+    if(e.advice)put("advice",A.advice);else put("reasoning",`ADVICE: ${A.advice}`);
+    put("self",`${S.self.claim||"-"} / ${S.self.calc||"-"} / ${S.self.evidence||"-"} / ${S.self.advice||"-"}`);
     S.submitted=Date.now();save();window.open(u.toString(),"_blank","noopener");submit(p);addNav(5);
     try{const P=JSON.parse(localStorage.getItem("fi-passport"))||{s:{}};P.s["case-"+C.id]={n:1,best:ms.got,of:ms.tot,t:Date.now()};localStorage.setItem("fi-passport",JSON.stringify(P))}catch(_){}
   };

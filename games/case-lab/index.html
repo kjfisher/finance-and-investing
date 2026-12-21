@@ -127,7 +127,7 @@ svg .lbl2{fill:var(--ink);font-weight:700}
   <header class="file">
     <div class="eyebrow">Finance &amp; Investing · D214 · Units 1–8</div>
     <h1>Case Lab</h1>
-    <p>Step inside the eight unit case studies. Every simulator uses the real numbers from the case you read in class. Change one thing and watch what happens, then answer the "Your call" question with evidence.</p>
+    <p>Step inside the eight unit case studies. Every simulator uses the real numbers from the case you read in class. Change one thing and watch what happens, then Make the Call: a claim, a number that proves it, evidence and advice.</p>
   </header>
 
   <nav class="folders" id="folders" aria-label="Choose a case"></nav>
@@ -374,7 +374,7 @@ function open(id,scroll){
   el.innerHTML=`<div class="case-head"><div><div class="meta"><span class="tagc u">UNIT ${c.u}</span><span class="tagc">${c.yrs}</span><span class="tagc">Targets ${c.tg}</span><span class="tagc">Day ${c.day} case</span></div><h2 style="margin-top:8px">${c.title}</h2></div>
     <div class="links"><a class="lk" href="${c.pdf}" target="_blank" rel="noopener">Case (PDF) ↗</a><a class="lk" href="/lessons/day-${c.day}/">Day ${c.day} lesson</a></div></div>
     <p class="lede">${c.lede}</p><div id="sim"></div>
-    <div class="take"><div class="box"><p class="lbl">The big idea</p><p>${c.big}</p></div><div class="box"><p class="lbl">Your call (3 points)</p><p>${c.call}</p><p class="note">Claim → evidence (numbers from the case) → reasoning.</p></div></div>
+    <div class="take"><div class="box"><p class="lbl">The big idea</p><p>${c.big}</p></div><div class="box"><p class="lbl">Make the Call (4 points)</p><p>${c.call}</p><p class="note">Claim → Calculate (a number that proves it) → Evidence (what it means + one more fact) → Advice (a specific next step).</p></div></div>
     <p class="src">Sources: ${c.src}</p>`;
   c.render($("#sim"));
   const seen=new Set(store.get("seen",[]));seen.add(c.id);store.set("seen",[...seen]);passport();
