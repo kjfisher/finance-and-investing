@@ -112,4 +112,5 @@ if(now>new Date(keys[keys.length-1]+"T00:00:00")&&now-new Date(keys[keys.length-
 var c=CW[pick];document.getElementById("cwbox").innerHTML='<section class="cw" style="--uc:var(--u'+c[4]+')"><span class="lbl">'+label+' · week of '+new Date(pick+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})+'</span><h2>'+c[0]+'</h2><p class="intro">'+c[1]+'</p><div class="btns"><a class="btn go" style="--uc:var(--u'+c[4]+')" href="'+c[2]+'">Case (PDF)</a><a class="btn" href="'+c[3]+'">Supported</a><a class="btn" href="#schedule">Full schedule</a></div></section>';
 var tr=document.querySelector('tr[data-wk="'+pick+'"]');if(tr)tr.className="now";
 var h=location.hash;if(/^#u[1-8]$/.test(h)){var el=document.querySelector(h);if(el)el.scrollIntoView()}})();
-</script></body></html>
+</script><script src="/translate.js" defer></script>
+</body></html>

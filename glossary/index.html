@@ -145,4 +145,5 @@ document.getElementById("mCards").onclick=()=>{st.mode="cards";save();newDeck();
 let tm;Q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=Q.value;newDeck();draw()},120)};
 const h=location.hash.slice(1);if(/^u[1-8]$/.test(h)){st.u=h;F.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.u===h))}
 newDeck();draw();
-</script></body></html>
+</script><script src="/translate.js" defer></script>
+</body></html>

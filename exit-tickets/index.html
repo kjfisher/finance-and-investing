@@ -138,4 +138,5 @@ function render(){
   main.innerHTML=`<div class="list">${DATA.filter(x=>filter==="all"||x.u===filter).map(x=>`<a class="li" style="--uc:var(--${x.u})" href="#d${x.d}"><b>Day ${x.d}: ${esc(x.l)}</b><span>${x.p.length+(x.sp?1:0)} question${x.p.length+(x.sp?1:0)>1?"s":""}</span></a>`).join("")}</div>`;
 }
 addEventListener("hashchange",render); render();
-</script></body></html>
+</script><script src="/translate.js" defer></script>
+</body></html>
