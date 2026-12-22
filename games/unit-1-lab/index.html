@@ -153,24 +153,24 @@ svg .lbl{fill:var(--ink);font-weight:700}
 
   <!-- 2 EARLY VS LATE -->
   <section class="panel" id="p-race" role="tabpanel" aria-labelledby="tab-race" hidden>
-    <div class="panel-head"><div><h2>Early vs. Late</h2><p>Emma starts investing at 16 and stops. Leo waits, then invests every year until 65. Same yearly amount, same return. Who ends up with more?</p></div></div>
+    <div class="panel-head"><div><h2>Early vs. Late</h2><p>Catalina R. starts investing at 16 and stops. Anthony F. waits, then invests every year until 65. Same yearly amount, same return. Who ends up with more?</p></div></div>
     <div class="grid">
       <div class="box">
         <div class="ctl"><label for="r-amt">Each saver invests per year <span class="num" id="rv-amt"></span></label><input type="range" id="r-amt" min="500" max="6000" step="100" value="2000"></div>
         <div class="ctl"><label for="r-rate">Yearly return <span class="num" id="rv-rate"></span></label><input type="range" id="r-rate" min="2" max="12" step="0.5" value="8"></div>
-        <div class="ctl"><label for="r-estop">Emma invests from 16 until age <span class="num" id="rv-estop"></span></label><input type="range" id="r-estop" min="17" max="40" step="1" value="25"></div>
-        <div class="ctl"><label for="r-lstart">Leo starts at age <span class="num" id="rv-lstart"></span></label><input type="range" id="r-lstart" min="18" max="50" step="1" value="26"></div>
+        <div class="ctl"><label for="r-estop">Catalina R. invests from 16 until age <span class="num" id="rv-estop"></span></label><input type="range" id="r-estop" min="17" max="40" step="1" value="25"></div>
+        <div class="ctl"><label for="r-lstart">Anthony F. starts at age <span class="num" id="rv-lstart"></span></label><input type="range" id="r-lstart" min="18" max="50" step="1" value="26"></div>
         <p class="note">Both keep their money invested until 65. Deposits happen once a year.</p>
       </div>
       <div class="box">
         <div class="readouts">
-          <div class="ro"><span>Emma put in</span><b id="rr-ed"></b></div>
-          <div class="ro"><span>Leo put in</span><b id="rr-ld"></b></div>
-          <div class="ro hl" id="rr-ebox"><span>Emma at 65</span><b id="rr-e"></b></div>
-          <div class="ro" id="rr-lbox"><span>Leo at 65</span><b id="rr-l"></b></div>
+          <div class="ro"><span>Catalina R. put in</span><b id="rr-ed"></b></div>
+          <div class="ro"><span>Anthony F. put in</span><b id="rr-ld"></b></div>
+          <div class="ro hl" id="rr-ebox"><span>Catalina R. at 65</span><b id="rr-e"></b></div>
+          <div class="ro" id="rr-lbox"><span>Anthony F. at 65</span><b id="rr-l"></b></div>
         </div>
-        <svg class="chart" id="r-chart" viewBox="0 0 600 260" role="img" aria-label="Balances of Emma and Leo by age" style="margin-top:10px"></svg>
-        <div class="legend"><span><i style="background:var(--accent)"></i>Emma (starts at 16)</span><span><i style="background:var(--cool)"></i>Leo</span></div>
+        <svg class="chart" id="r-chart" viewBox="0 0 600 260" role="img" aria-label="Balances of Catalina R. and Anthony F. by age" style="margin-top:10px"></svg>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Catalina R. (starts at 16)</span><span><i style="background:var(--cool)"></i>Anthony F.</span></div>
         <div class="callout" id="r-msg"></div>
       </div>
     </div>
@@ -290,7 +290,7 @@ function drawRace(){
   $("#rr-ed").textContent=money(ed);$("#rr-ld").textContent=money(ld);$("#rr-e").textContent=money(eb,0);$("#rr-l").textContent=money(lb,0);
   const ew=eb>=lb;$("#rr-ebox").className="ro"+(ew?" hl":"");$("#rr-lbox").className="ro"+(ew?"":" hl");
   const ey=es-16+1,ly=65-ls+1;
-  $("#r-msg").innerHTML=ew?`<b>Emma wins by ${money(eb-lb,0)}</b> even though she invested for only ${ey} years and Leo invested for ${ly}. Her money had more years to compound.`:`<b>Leo wins by ${money(lb-eb,0)}</b> this time. He put in ${money(ld-ed)} more than Emma. Try moving Leo's start later or Emma's stop age up and watch how fast time beats extra deposits.`;
+  $("#r-msg").innerHTML=ew?`<b>Catalina R. wins by ${money(eb-lb,0)}</b> even though she invested for only ${ey} years and Anthony F. invested for ${ly}. Her money had more years to compound.`:`<b>Anthony F. wins by ${money(lb-eb,0)}</b> this time. He put in ${money(ld-ed)} more than Catalina R. Try moving Anthony F.'s start later or Catalina R.'s stop age up and watch how fast time beats extra deposits.`;
   const W=600,H=260,L=58,R=12,T=12,Bm=34,yM=niceMax(Math.max(eb,lb));
   const X=a=>L+(a-16)/49*(W-L-R),Y=v=>T+(1-v/yM)*(H-T-Bm);
   const path=arr=>arr.map((v,i)=>(i?"L":"M")+X(ages[i]).toFixed(1)+" "+Y(v).toFixed(1)).join("");
@@ -368,7 +368,7 @@ function numQ(tag,prompt,correct,wrongs,fmt,ex){
 /* ---------- 4 system sort ---------- */
 const RF=[["Farmland in central Illinois","R","Land is a physical thing that produces crops."],["A share of Nike stock","F","A share is a claim on Nike's future profits, so it is a financial asset."],["A gold bar","R","Gold is a physical commodity, a real asset."],["A U.S. Treasury bond","F","A bond is a claim on future interest and repayment from the government."],["A delivery company's warehouse","R","A building that is used to produce something is a real asset."],["$500 in a checking account","F","A bank deposit is a claim on money the bank holds for you."],["A share of an S&P 500 index fund","F","A fund share is a claim on the stocks the fund owns."],["A rental house","R","A house is a physical thing that produces rent."],["A tractor on a family farm","R","Equipment that produces something is a real asset."],["A corporate bond from Ford","F","A bond is a financial claim: Ford owes you interest and your money back."]];
 const PS=[["Hyperloop Foods sells new shares to the public for the first time in an IPO.","P","An IPO is a primary-market sale. The company gets the money."],["You buy 3 shares of Apple from another investor on a trading app.","S","You're buying from another investor, so Apple gets nothing. That's the secondary market."],["The city of Elk Grove Village sells brand-new bonds to pay for a new bridge.","P","The issuer sells new securities and receives the money: primary market."],["Your aunt sells her Treasury bond to a stranger through her broker.","S","An existing bond changes hands between investors: secondary market."],["A pension fund buys Microsoft shares on the Nasdaq.","S","Exchanges like the Nasdaq and NYSE are secondary markets where investors trade with each other."],["A startup sells new stock to venture investors to raise money for its app.","P","New shares sold by the company itself are a primary-market sale."]];
-const IM=[["Maya deposits her paycheck. The bank lends that money to a family buying a house.","Bank","A bank takes deposits from savers and lends them to borrowers."],["Jordan uses an app to buy shares of Tesla from other investors.","Broker","A broker connects buyers and sellers of securities and carries out their trades."],["Thousands of people pool their money so a professional can buy 500 different stocks for them.","Mutual fund","A mutual fund pools many investors' money into one basket of investments."],["Families pay monthly premiums; the company invests the money and pays claims after accidents.","Insurance company","An insurer collects premiums, invests them, and pays out when something bad happens."],["A small business borrows $40,000 for a food truck using money other customers deposited.","Bank","Banks turn savers' deposits into loans for borrowers."],["A teacher's retirement money is spread across hundreds of bonds by a professional manager.","Mutual fund","A fund pools money and a manager picks the investments."]];
+const IM=[["Somaya D. deposits her paycheck. The bank lends that money to a family buying a house.","Bank","A bank takes deposits from savers and lends them to borrowers."],["Abdulaziz F. uses an app to buy shares of Tesla from other investors.","Broker","A broker connects buyers and sellers of securities and carries out their trades."],["Thousands of people pool their money so a professional can buy 500 different stocks for them.","Mutual fund","A mutual fund pools many investors' money into one basket of investments."],["Families pay monthly premiums; the company invests the money and pays claims after accidents.","Insurance company","An insurer collects premiums, invests them, and pays out when something bad happens."],["A small business borrows $40,000 for a food truck using money other customers deposited.","Bank","Banks turn savers' deposits into loans for borrowers."],["A teacher's retirement money is spread across hundreds of bonds by a professional manager.","Mutual fund","A fund pools money and a manager picks the investments."]];
 const sorter=quiz({id:"so",panel:"#p-sort",body:"#so-body",bar:"#so-bar",count:"#so-count",make:()=>{
   const a=shuffle(RF).slice(0,4).map(([t,k,ex])=>sQ("1.1 Real or financial?",`<b>${t}</b>: real asset or financial asset?`,k==="R"?"Real asset":"Financial asset",[k==="R"?"Financial asset":"Real asset"],ex));
   const b=shuffle(PS).slice(0,3).map(([t,k,ex])=>sQ("1.4 Primary or secondary market?",t,k==="P"?"Primary market":"Secondary market",[k==="P"?"Secondary market":"Primary market"],ex));

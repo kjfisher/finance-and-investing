@@ -150,13 +150,13 @@ function passport(){try{const P=JSON.parse(localStorage.getItem("fi-passport"))|
 const CASES=[
 /* ---------------- UNIT 1 ---------------- */
 {id:"inflation",u:1,title:"Cash and the 2021–2023 Inflation Spike",yrs:"2020–2023",tg:"1.3 · 1.5",day:2,pdf:"/units/unit-1/case-study.pdf",
- lede:"Sam saved $10,000 and parked it in an insured savings account. He never lost a dollar. Then prices rose 17.8% in three years.",
- call:"Sam says: “From now on, I'll keep all of my money in savings.” Is that a good plan for all of his money? Use two numbers from this simulator.",
+ lede:"Karlo C. saved $10,000 and parked it in an insured savings account. He never lost a dollar. Then prices rose 17.8% in three years.",
+ call:"Karlo C. says: “From now on, I'll keep all of my money in savings.” Is that a good plan for all of his money? Use two numbers from this simulator.",
  big:"A savings account protects your dollars, not your buying power. Money you won't need for years has to earn more than inflation.",
  src:"Bureau of Labor Statistics (CPI); national average savings rates, as given in the class case.",
  render(el){
   el.innerHTML=`<div class="sim"><div class="box">
-   <div class="ctl"><label for="i-r">Sam's savings rate per year <span class="num" id="iv-r"></span></label><input type="range" id="i-r" min="0" max="8" step="0.1" value="0.2"></div>
+   <div class="ctl"><label for="i-r">Karlo C.'s savings rate per year <span class="num" id="iv-r"></span></label><input type="range" id="i-r" min="0" max="8" step="0.1" value="0.2"></div>
    <div class="btnrow"><button class="btn" id="i-real">Use the real rates (≈0.2%/yr)</button><button class="btn" id="i-even">Find the break-even rate</button></div>
    <p class="note">The case's real savings rates were 0.06%, 0.30% and 0.46%, about $60 total on $10,000.</p></div>
    <div class="box w"><div class="readouts three"><div class="ro"><span>Balance, Dec 2023</span><b id="i-bal"></b></div><div class="ro" id="i-bpbox"><span>Buying power (2020 $)</span><b id="i-bp"></b></div><div class="ro" id="i-rrbox"><span>Real return, 3 yrs</span><b id="i-rr"></b></div></div>
@@ -170,7 +170,7 @@ const CASES=[
    $("#i-bpbox").className="ro "+(bp<10000?"bad":"good");$("#i-rrbox").className="ro "+(rr<0?"bad":"good");
    $("#i-bars").innerHTML=bar("Dollars",bal,13000,css("--muted"),money(bal,0))+bar("Buying power",bp,13000,`var(--c)`,money(bp,0));
    $("#i-msg").className="callout "+(bp<10000?"bad":"good");
-   $("#i-msg").innerHTML=bp<10000?`Sam keeps every dollar but loses <b class="num">${money(10000-bp,0)}</b> of buying power. ${real?"That's the case's answer: about $1,457.":""}`:`At ${pct(rate,1)} a year Sam's money keeps up with prices. He'd need about <b>5.6%</b> a year just to break even, far above any savings account in 2021–2023.`};
+   $("#i-msg").innerHTML=bp<10000?`Karlo C. keeps every dollar but loses <b class="num">${money(10000-bp,0)}</b> of buying power. ${real?"That's the case's answer: about $1,457.":""}`:`At ${pct(rate,1)} a year Karlo C.'s money keeps up with prices. He'd need about <b>5.6%</b> a year just to break even, far above any savings account in 2021–2023.`};
   r.oninput=draw;$("#i-real").onclick=()=>{r.value=0.2;draw()};$("#i-even").onclick=()=>{r.value=5.6;draw()};draw();
  }},
 /* ---------------- UNIT 2 ---------------- */
