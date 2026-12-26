@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//D214 Finance and Investing//Due dates//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:F&I due dates · Blocks 5 & 7
+X-WR-CALNAME:F&I due dates · Blocks 5 & 6
 X-WR-TIMEZONE:America/Chicago
 BEGIN:VEVENT
 UID:3665732a5dccb0ddfcfa75903cd83cd2@214-finance-and-investing
