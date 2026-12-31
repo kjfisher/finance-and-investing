@@ -27,7 +27,7 @@ main{padding:20px 0 40px}
 .stat b{font:700 clamp(18px,2.4vw,24px) var(--mono)}.stat.a b{color:var(--a)}.stat.b b{color:var(--b)}.stat.big{background:#11221A;color:#E6F6EE}.stat.big small{color:#9DD9BC}.stat.big b{color:#5EE0A3}
 .chart{position:relative;width:100%}.chart svg{display:block;width:100%;height:auto;touch-action:none}
 .tip{position:absolute;pointer-events:none;background:var(--night);color:#EEF3FA;border-radius:8px;padding:6px 9px;font:600 12px var(--mono);white-space:nowrap;transform:translate(-50%,-110%);display:none}
-.legend{display:flex;gap:16px;font-size:13px;margin:4px 0 0}.legend span:before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.legend{display:flex;gap:16px;font-size:13px;margin:4px 0 0}.legend>span:before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
 .insight{border-left:4px solid var(--gold);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:14px 0 0;font-size:15px}
 .record{margin-top:18px}.hdr{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin:0 0 10px}.hdr span{flex:1;min-width:140px;border-bottom:1px solid var(--muted);padding-bottom:2px}
 .record ol{margin:0;padding-left:22px}.record li{margin:0 0 12px}.record .ans{display:block;border-bottom:1px dashed var(--line);height:28px;margin-top:4px}
@@ -84,15 +84,16 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
 <script>
 const $=s=>document.querySelector(s);
 const money=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)).toLocaleString("en-US");
-const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:1)+"M":v>=1e3?"$"+Math.round(v/1e3)+"K":"$"+Math.round(v);
+const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:1)+"M":v>=1e4?"$"+Math.round(v/1e3)+"K":v>=1e3?"$"+v.toLocaleString("en-US"):"$"+Math.round(v);
 function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,2,4,6,8,10])if(m*p>=v)return m*p;return 10*p;}
-function chart(el,xs,series,xlab){ // series:[{name,color,ys}]
-  const W=720,H=330,L=58,R=14,T=14,B=40,ymax=niceMax(Math.max(...series.flatMap(s=>s.ys)));
+function chart(el,xs,series,xlab,opt){opt=opt||{}; // series:[{name,color,ys}]
+  const W=720,H=330,L=58,R=28,T=14,B=40,ymax=niceMax(Math.max(...series.flatMap(s=>s.ys)));
   const x=i=>L+(W-L-R)*(xs.length<2?0:i/(xs.length-1)),y=v=>T+(H-T-B)*(1-v/ymax);
   let g="";for(let k=0;k<=4;k++){const v=ymax*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${short(v)}</text>`;}
   const step=Math.max(1,Math.ceil(xs.length/9));xs.forEach((a,i)=>{if(i%step==0||i==xs.length-1)g+=`<text x="${x(i)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--muted)">${a}</text>`;});
   g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">${xlab}</text>`;
   series.forEach(s=>{g+=`<polyline fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" points="${s.ys.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;});
+  if(opt.mark!=null&&opt.mark>=0&&opt.mark<xs.length)series.forEach(s=>{g+=`<circle cx="${x(opt.mark)}" cy="${y(s.ys[opt.mark])}" r="6" fill="${s.color}" stroke="var(--card)" stroke-width="2"/>`;});
   g+=`<line id="cur" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of balances by ${xlab.toLowerCase()}">${g}</svg><div class="tip"></div>`;
   const svg=el.querySelector("svg"),tip=el.querySelector(".tip"),cur=svg.querySelector("#cur");
