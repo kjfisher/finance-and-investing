@@ -39,7 +39,21 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
 .card .band{padding:16px 18px;color:#fff}.card .band .big{font:800 30px var(--display)}.card .band small{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
 .card .body{padding:12px 18px 16px}.card h3{margin:0 0 4px;font:700 18px var(--display)}.card p{margin:0;color:var(--muted);font-size:14px}
-@media print{.snav,.top,.btns,.no-print,details{display:none!important}body{background:#fff;color:#000;font-size:12px}.panel{border:1px solid #999;break-inside:avoid}.lab{grid-template-columns:1fr 1.6fr}.stat.big{background:#eee;color:#000}.stat.big b,.stat.big small{color:#000}.record .ans{height:22px}}
+.pbtn{font:700 14px var(--body);background:var(--gold);color:#1A1405;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:14px}
+.ptitle{display:none}
+@page{size:letter;margin:0.5in}
+@media print{:root,:root:not([data-theme=light]){--ink:#000;--muted:#444;--bg:#fff;--card:#fff;--line:#bbb;--chip:#EEF1F5;--accent:#1D4E89;--a:#1D4E89;--b:#C2410C;--mix:#1F9D63;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.snav,.top,.btns,.no-print,details,.tip,.lab>section.panel:first-child{display:none!important}
+body{background:#fff;color:#000;font-size:11pt}main{padding:0}.inner{max-width:none;padding:0}
+.ptitle{display:block;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}.ptitle .hdr{margin:0 0 8px}.ptitle h1{font:800 22pt/1.1 var(--display);margin:2px 0}.ptitle .eyebrow{color:#444}.ptitle .set{font-size:10pt;margin:4px 0 0}.ptitle .set b{font-family:var(--mono)}
+.lab{display:block}.panel{border:1px solid #bbb;break-inside:avoid;padding:10px 12px}
+.stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.stat{padding:6px 8px;break-inside:avoid}.stat b{font-size:14pt}
+.stat.big{background:#E6F4EC;color:#000}.stat.big small{color:#1F5B3E}.stat.big b{color:#0F6B40}
+.chart svg{max-height:3.2in}.insight{break-inside:avoid;margin-top:8px}
+.years{grid-template-columns:repeat(9,1fr)}
+.record{break-before:page;margin-top:0}.record .ans{height:0.9in}
+.src{margin-top:8px}}
 
 .snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .snav{--sn-bg:#05080D}}
@@ -53,7 +67,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
 .snav a[aria-current="page"]{opacity:1;border-bottom-color:var(--sn-hi);color:#fff}
 .snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
 .snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#131C2B;padding:8px 12px;border-radius:0 0 8px 0}
-.snav .skip:focus{left:0}</style></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/warm-ups/">Warm-Ups</a></li><li><a href="/exit-tickets/">Exit Tickets</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><div id="main"><header class="top"><div class="inner"><div class="crumb"><a href="/">Home</a> › <a href="/labs/">Money Labs</a></div><div class="eyebrow">Unit 1 · Money Lab · Targets 1.1 · 1.2</div><h1>The Cost of Waiting</h1><p>Two savers put away the same amount every month. One starts early, one starts later. Move the sliders and watch compound growth do the work.</p></div></header>
+.snav .skip:focus{left:0}</style></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/warm-ups/">Warm-Ups</a></li><li><a href="/exit-tickets/">Exit Tickets</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><div id="main"><header class="top"><div class="inner"><div class="crumb"><a href="/">Home</a> › <a href="/labs/">Money Labs</a></div><div class="eyebrow">Unit 1 · Money Lab · Targets 1.1 · 1.2</div><h1>The Cost of Waiting</h1><p>Two savers put away the same amount every month. One starts early, one starts later. Move the sliders and watch compound growth do the work.</p><button class="pbtn" onclick="window.print()">🖨️ Print / Save as PDF</button></div></header><div class="ptitle"><div class="hdr"><span>Name (First + Last initial):</span><span>Block:</span><span>Caddy #:</span></div><div class="eyebrow">Unit 1 · Money Lab · Targets 1.1 · 1.2</div><h1>The Cost of Waiting</h1><p class="set">Settings used: <span class="setv"></span></p></div>
 <main><div class="inner"><div class="lab">
 <section class="panel"><h2>Set up the race</h2>
 <div class="ctl"><label for="m"><span>Saved each month</span> <output id="m-o"></output></label><input type="range" id="m" min="25" max="1000" step="25" value="200"></div>
@@ -77,15 +91,15 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
 <p class="chk">Uses the yearly return slider above. The rule is a shortcut; it is closest for returns between about 6% and 10%.</p></div>
 </section></div>
 <section class="panel record"><h2>Lab record</h2><div class="hdr"><span>Name (First + Last initial):</span><span>Block:</span><span>Caddy #:</span></div>
-<p class="chk">Use the sliders to answer. Write answers here, in Notability, or on the printed page.</p><ol><li>With the starting settings, how much more does Early have at the end than Late? How much more did Early actually put in?<span class="ans"></span></li><li>Use the <b>Late catch-up</b> number: how much per month would Late need to save to match Early? Why so much more?<span class="ans"></span></li><li>Find a yearly return where money doubles in about 9 years. Check it with the Rule of 72.<span class="ans"></span></li><li>Make the Call: a friend says, “I’ll start investing when I make real money in my 30s.” Use two numbers from the lab to give advice.<span class="ans"></span></li></ol>
-<div class="btns no-print"><button onclick="window.print()">Print this lab</button></div></section>
+<p class="chk">Use the sliders to answer. Write answers here, in Notability, or on the printed page. To save a PDF, choose Print, then “Save as PDF” (on iPad: Share › Print, then pinch out on the preview).</p><ol><li>With the starting settings, how much more does Early have at the end than Late? How much more did Early actually put in?<span class="ans"></span></li><li>Use the <b>Late catch-up</b> number: how much per month would Late need to save to match Early? Why so much more?<span class="ans"></span></li><li>Find a yearly return where money doubles in about 9 years. Check it with the Rule of 72.<span class="ans"></span></li><li>Make the Call: a friend says, “I’ll start investing when I make real money in my 30s.” Use two numbers from the lab to give advice.<span class="ans"></span></li></ol>
+<div class="btns no-print"><button onclick="window.print()">🖨️ Print / Save as PDF</button></div></section>
 <p class="src">Built for Finance &amp; Investing (D214). Ronald Read preset is inspired by the Unit 1 Case Library case; the 8% return is a made-up assumption.</p>
 </div></main>
 <script>
 const $=s=>document.querySelector(s);
 const money=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)).toLocaleString("en-US");
-const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:1)+"M":v>=1e4?"$"+Math.round(v/1e3)+"K":v>=1e3?"$"+v.toLocaleString("en-US"):"$"+Math.round(v);
-function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,2,4,6,8,10])if(m*p>=v)return m*p;return 10*p;}
+const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:1)+"M":v>=1e4?"$"+Math.round(v/1e3)+"K":v>=1e3?"$"+(v/1e3).toFixed(v%1000?1:0)+"K":"$"+Math.round(v);
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,1.2,1.6,2,2.4,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p;}
 function chart(el,xs,series,xlab,opt){opt=opt||{}; // series:[{name,color,ys}]
   const W=720,H=330,L=58,R=28,T=14,B=40,ymax=niceMax(Math.max(...series.flatMap(s=>s.ys)));
   const x=i=>L+(W-L-R)*(xs.length<2?0:i/(xs.length-1)),y=v=>T+(H-T-B)*(1-v/ymax);
@@ -103,6 +117,8 @@ function chart(el,xs,series,xlab,opt){opt=opt||{}; // series:[{name,color,ys}]
     tip.style.display="block";tip.style.left=(x(i)/W*r.width)+"px";tip.style.top=(Math.min(...series.map(s=>y(s.ys[i])))/H*r.height)+"px";};
   svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);svg.addEventListener("pointerleave",()=>{tip.style.display="none";cur.setAttribute("visibility","hidden");});
 }
+function settings(){const parts=[...document.querySelectorAll(".lab .ctl")].map(c=>{const l=c.querySelector("label span"),o=c.querySelector("output"),p=c.querySelector("[aria-pressed=true]");return l?l.textContent.trim()+": "+(o&&o.textContent?o.textContent:p?p.textContent:""):"";}).filter(Boolean);const e=document.querySelector(".setv");if(e)e.innerHTML=parts.map(t=>{const k=t.lastIndexOf(": ");return t.slice(0,k)+" <b>"+t.slice(k+2)+"</b>";}).join(" · ");}
+window.addEventListener("beforeprint",settings);["input","click"].forEach(t=>document.addEventListener(t,()=>setTimeout(settings,0)));window.addEventListener("load",settings);
 function bind(ids,fmt,run){ids.forEach(id=>{const i=$("#"+id),o=$("#"+id+"-o");const f=()=>{o.textContent=fmt[id](+i.value);run();};i.addEventListener("input",f);o.textContent=fmt[id](+i.value);});run();}
 function preset(vals,run,fmt){for(const k in vals){const i=$("#"+k);i.value=vals[k];$("#"+k+"-o").textContent=fmt[k](+i.value);}run();}
 
