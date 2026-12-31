@@ -1,384 +1,178 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="/fm-nav.css"></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#fm-content">Skip to content</a><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/study-like-a-pro/">Study Like a Pro</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/review/">Final Review</a></li><li><a href="/careers/">Careers</a></li><li><a href="/resources/">Resources</a></li></ul></nav><span id="fm-content" tabindex="-1"></span>
-<title>Personal Finance · Future Millionaires Arcade</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finance &amp; Investing · D214</title>
+<meta name="description" content="Finance & Investing at Elk Grove High School (D214): today's class, the F&I Arcade practice games and course links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: arcade hub. Navy hero with a ticker of real finance numbers; filter chips; shelves of game "cartridges" (on your own / with a partner / class games); a coming-soon shelf. */
-:root {
-  --bg:#F2F4F1; --surface:#FFFFFF; --ink:#14213D; --muted:#5A6478; --line:#D3D9D0;
-  --hero:#14213D; --hero-ink:#F3F5F8; --gold:#E0A800; --gold-ink:#14213D;
-  --money:#0F8B6C; --money-ink:#FFFFFF;
-  --t1:#1F6F54; --t2:#2F5FB8; --t3:#B8572F; --t4:#6B4FB0; --t5:#1E2B45; --t6:#9A6B00; --t7:#7A2E52; --t8:#2C7A8C; --t9:#4D5B2A; --t10:#7A2E1C; --t11:#2E6B5E; --t12:#3F2E73; --t13:#8C5A12; --t14:#1F5577; --t15:#0F6E54; --t16:#1A4664; --t17:#5E3A6E; --t18:#5B3FA6; --t19:#B23A26; --t20:#7A4A1A; --u5:#9C3420; --u6:#2E5E3A; --u7:#1D4E89; --u8:#6B2E5E; --u9:#3E4A1E; --u10:#8C5A12; --fin:#14213D; --u0:#2F7D46; --cs:#8C3B5E;
-  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
-  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg:#0B111D; --surface:#151E33; --ink:#E8EDF5; --muted:#97A3B9; --line:#26334F;
-  --hero:#101A30; --hero-ink:#F3F5F8; --gold:#F5C542; --money:#3CCB9F; --money-ink:#06261D; color-scheme:dark } }
-:root[data-theme="dark"] {
-  --bg:#0B111D; --surface:#151E33; --ink:#E8EDF5; --muted:#97A3B9; --line:#26334F;
-  --hero:#101A30; --hero-ink:#F3F5F8; --gold:#F5C542; --money:#3CCB9F; --money-ink:#06261D; color-scheme:dark }
-* { box-sizing:border-box; }
-[hidden] { display:none !important; }
-body { background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; margin:0; }
-.inner { max-width:1180px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
-.hero { background:var(--hero); color:var(--hero-ink); }
-.hero .inner { padding-block:clamp(28px, 5vw, 56px) clamp(22px, 4vw, 40px); display:grid; gap:14px; }
-.eyebrow { font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
-.hero h1 { font-family:var(--display); font-weight:800; font-size:clamp(38px, 7vw, 84px); line-height:.95; margin:0; letter-spacing:-.015em; text-wrap:balance; }
-.hero h1 .tag { color:var(--gold); }
-.agenda-btn { justify-self:start; display:grid; grid-template-columns:auto auto; column-gap:12px; align-items:baseline; text-decoration:none; background:var(--gold); color:var(--gold-ink); border-radius:14px; padding:12px 18px; max-width:100%; }
-.agenda-btn .lbl { grid-column:1 / -1; font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.8; }
-.agenda-btn b { font-family:var(--display); font-size:24px; }
-.agenda-btn .go { font-size:15px; font-weight:600; }
-.agenda-btn:hover { filter:brightness(1.05); }
-.agenda-btn:focus-visible { outline:3px solid var(--hero-ink); outline-offset:3px; }
-@media (max-width:480px){ .agenda-btn { grid-template-columns:1fr; } }
-.hero-links{display:flex;flex-wrap:wrap;gap:8px}.hero-links a{color:var(--hero-ink);text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:10px;font-weight:700}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#14213D;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:all .3s;z-index:50;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.played{font-size:13px;font-weight:700;color:var(--money)}
-.hero p { margin:0; max-width:60ch; font-size:clamp(17px, 1.8vw, 21px); line-height:1.45; opacity:.9; }
-.ticker { margin-top:10px; border-top:1px solid rgba(255,255,255,.15); padding-top:12px; display:flex; flex-wrap:wrap; gap:8px 22px; font-family:var(--mono); font-size:14px; }
-.ticker span b { color:var(--gold); font-weight:600; }
-main .inner { padding-block:24px 48px; display:grid; gap:30px; }
-.filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-.filters .lbl { color:var(--muted); font-weight:700; margin-right:4px; }
-.chip { font:inherit; font-weight:700; padding:8px 16px; border-radius:999px; border:2px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
-.chip[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
-.chip:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-.shelf { display:grid; gap:14px; }
-.shelf-h { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; border-bottom:2px solid var(--ink); padding-bottom:8px; }
-.shelf-h h2 { font-family:var(--display); font-weight:800; font-size:clamp(26px, 3vw, 36px); margin:0; }
-.shelf-h p { margin:0; color:var(--muted); }
-.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
-.card { background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:grid; grid-template-rows:auto 1fr; min-width:0; transition:transform .15s, box-shadow .15s; }
-.card:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(20,33,61,.14); }
-.cart { color:#fff; padding:16px 18px 14px; position:relative; min-height:118px; display:grid; align-content:space-between; }
-.cart .big { font-family:var(--display); font-weight:800; font-size:clamp(34px, 3.4vw, 44px); line-height:1; letter-spacing:-.01em; overflow-wrap:anywhere; }
-.cart .unit { font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.85; }
-.cart .new { position:absolute; right:14px; bottom:14px; background:var(--gold); color:#14213D; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; padding:2px 8px; border-radius:99px; }
-.cart::after { content:""; position:absolute; right:14px; top:14px; width:34px; height:10px; border-radius:3px; background:repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 3px, transparent 3px 6px); }
-.body { padding:16px 18px 18px; display:grid; gap:10px; align-content:start; }
-.body h3 { font-family:var(--display); font-weight:800; font-size:23px; margin:0; line-height:1.1; }
-.body p { margin:0; line-height:1.45; color:var(--ink); }
-.meta { display:flex; flex-wrap:wrap; gap:6px; }
-.meta span { font-size:13px; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
-.play { justify-self:start; margin-top:4px; display:inline-flex; align-items:center; gap:8px; font-weight:700; text-decoration:none; padding:10px 18px; border-radius:10px; background:var(--money); color:var(--money-ink); }
-.play:hover { filter:brightness(1.08); }
-.play.alt { background:transparent; color:var(--ink); border:2px solid var(--ink); }
-.blooket { display:grid; gap:6px; }
-.blooket .code { font-family:var(--mono); font-size:14px; color:var(--muted); }
-.soon { border:2px dashed var(--line); border-radius:16px; padding:18px; display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between; }
-.soon b { font-family:var(--display); font-size:22px; }
-.tips { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; }
-.tip { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; }
-.tip .n { font-family:var(--mono); color:var(--money); font-weight:600; font-size:14px; letter-spacing:.08em; }
-.tip p { margin:6px 0 0; line-height:1.45; }
-footer { color:var(--muted); font-size:14px; text-align:center; padding-block:0 30px; }
-.empty { color:var(--muted); }
-.today { background:var(--surface); border:1px solid var(--line); border-left:8px solid var(--gold); border-radius:16px; padding:16px 18px; margin:0 0 22px; display:grid; gap:8px; }
-.today .top { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
-.today .when { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
-.today h2 { margin:0; font-family:"Bricolage Grotesque","Arial Black",sans-serif; font-weight:800; font-size:clamp(22px,3vw,30px); line-height:1.1; }
-.today .tgt { margin:0; font-size:17px; }
-.today .blk { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; margin-left:auto; }
-.today .blk button { border:0; background:transparent; font:700 13px "Atkinson Hyperlegible",sans-serif; color:var(--ink); padding:6px 12px; border-radius:999px; cursor:pointer; }
-.today .blk button[aria-pressed="true"] { background:var(--gold); color:var(--gold-ink); }
-.today .acts { display:flex; flex-wrap:wrap; gap:8px; }
-.today .acts a { text-decoration:none; font-weight:700; border-radius:12px; padding:9px 14px; border:1px solid var(--line); color:var(--ink); background:var(--bg); }
-.today .acts a.g { background:var(--money); color:var(--money-ink); border-color:var(--money); }
-.filter-note { margin:-6px 0 18px; padding:10px 14px; border-radius:12px; background:var(--surface); border:2px solid var(--gold); font-size:16px; }
-.filter-note button { font:inherit; font-weight:700; color:var(--ink); background:var(--gold); border:0; border-radius:999px; padding:6px 14px; margin-left:6px; cursor:pointer; }
-@media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover { transform:none; } }
+:root{--ink:#131C2B;--muted:#556074;--bg:#F3F5F8;--card:#fff;--line:#D9DFE8;--chip:#E8EDF4;
+ --night:#0C1626;--night2:#13233B;--up:#3FCF8E;--gold:#F2B33D;--accent:#1D4E89;
+ --u1:#2F7D46;--u2:#0E7490;--u3:#5A6A1E;--u4:#6B2E5E;--mid:#1E2B45;--u5:#A64B24;--u6:#6B4FB0;--u7:#9C3420;--u8:#2E6B5E;--fin:#14213D;
+ --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#E7ECF3;--muted:#9AA6B8;--bg:#0B111B;--card:#141C29;--line:#263142;--chip:#1C2636;--accent:#7FB0F0;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#E7ECF3;--muted:#9AA6B8;--bg:#0B111B;--card:#141C29;--line:#263142;--chip:#1C2636;--accent:#7FB0F0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+a{color:inherit}
+.inner{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* hero: a dark "trading floor" band */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,#1E3A5F 0%,transparent 60%),linear-gradient(180deg,var(--night),var(--night2));color:#EEF3FA;position:relative;overflow:hidden;padding:44px 0 0}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hero .spark{position:absolute;right:-10px;top:-10px;width:min(520px,48vw);opacity:.32;pointer-events:none}
+.hero .inner{position:relative}.hero .inner>svg{z-index:0}.hero .eyebrow,.hero h1,.hero .lede,.cta,.ticker{position:relative;z-index:1}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9FB4CF}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,78px);line-height:.98;margin:10px 0 14px;letter-spacing:-.01em}
+.hero h1 .amp{color:var(--up)}
+.hero .lede{max-width:62ch;margin:0 0 22px;color:#C9D6E8;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-bottom:16px}
+.agenda-btn{display:flex;flex-direction:column;gap:2px;background:var(--gold);color:#1A1405;text-decoration:none;border-radius:14px;padding:12px 18px;min-width:250px;box-shadow:0 6px 24px rgba(242,179,61,.25)}
+.agenda-btn .lbl{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.agenda-btn b{font-family:var(--display);font-size:24px;line-height:1.1}
+.agenda-btn .go{font-size:13px;font-weight:600}
+.agenda-btn:hover{filter:brightness(1.05)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;flex:1;min-width:280px}
+.tools a{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;text-decoration:none;font-weight:600;font-size:14px;color:#EEF3FA}
+.tools a:hover{background:rgba(255,255,255,.13)}
+.tools a small{display:block;font-weight:500;color:#9FB4CF;font-size:12px}
+.ticker{margin-top:26px;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:28px;overflow-x:auto;padding:12px 0 14px;font:500 13px var(--mono);color:#9FB4CF;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.ticker::-webkit-scrollbar{display:none}
+.ticker b{color:#EEF3FA;font-weight:700}.ticker .up{color:var(--up)}
+/* today panel */
+main{padding:26px 0 40px}
+.today{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 30px rgba(12,22,38,.08);margin-top:-6px;border-left:6px solid var(--tc,var(--accent))}
+.today .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.when{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.blk{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px}
+.blk button{font:600 13px var(--body);border:0;background:none;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.blk button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.today h2{font-family:var(--display);font-size:clamp(22px,3vw,30px);margin:8px 0 4px;line-height:1.15}
+.tgt{margin:0 0 12px;color:var(--muted)}.tgt b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--chip)}
+.acts a.main{background:var(--ink);color:var(--card)}
+.acts a:hover{outline:2px solid var(--accent)}
+/* filters + grid */
+.shelf-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:34px 0 12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.shelf-h h2{font-family:var(--display);font-size:clamp(26px,3.4vw,36px);margin:0}
+.shelf-h p{margin:0;color:var(--muted);font-size:14px;max-width:60ch}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.modes span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}.modes b{color:var(--ink)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.chip{flex:none;font:600 13px var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}.chip[data-f=all][aria-pressed=true]{color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease,box-shadow .12s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(12,22,38,.12)}
+.card .band{background:var(--c);color:#fff;padding:10px 14px 12px;position:relative}
+.card .band .u{font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.card .band .big{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.05;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .band .flag{position:absolute;top:9px;right:10px;font:700 10px var(--mono);background:rgba(255,255,255,.2);padding:2px 7px;border-radius:999px;letter-spacing:.06em}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:18px;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:11.5px;font-weight:600;background:var(--chip);border-radius:6px;padding:2px 7px}
+.played{font-size:12.5px;font-weight:700;color:var(--up)}
+.play{margin-top:auto;align-self:flex-start;text-decoration:none;font-weight:700;font-size:14px;background:var(--c);color:#fff;border-radius:10px;padding:9px 14px}
+.play:hover{filter:brightness(1.1)}
+.note{color:var(--muted);font-size:14px;margin:8px 0 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tip .n{font:700 11px var(--mono);letter-spacing:.1em;color:var(--accent)}
+.tip p{margin:6px 0 0;font-size:14px}
+.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:34px;padding-top:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card .band,:root:not([data-theme=light]) .play,:root:not([data-theme=light]) .chip[aria-pressed=true]{filter:saturate(.9) brightness(1.1)}}
+@media (max-width:600px){.hero .spark{display:none}.modes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.modes span{flex:none}.hero{padding-top:30px}.agenda-btn{min-width:0;flex:1 1 100%}.tools{min-width:0}.grid{grid-template-columns:1fr 1fr;gap:10px}.card .band .big{font-size:26px}.card h3{font-size:16px}.card p{font-size:13px}.today{padding:16px}}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
-
+<style>
+.snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .snav{--sn-bg:#05080D}}
+:root[data-theme="dark"] .snav{--sn-bg:#05080D}
+.snav ul{list-style:none;margin:0 auto;padding:0 max(10px,env(safe-area-inset-left,0px));max-width:1120px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snav ul::-webkit-scrollbar{display:none}
+.snav li{flex:0 0 auto}
+@media (max-width:860px){.snav ul{padding-right:48px;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}}
+.snav a{display:block;padding:11px 10px;color:inherit;text-decoration:none;font:600 14px "Inter",system-ui,sans-serif;white-space:nowrap;border-bottom:3px solid transparent;opacity:.85}
+.snav a:hover{opacity:1;border-bottom-color:rgba(255,255,255,.35)}
+.snav a[aria-current="page"]{opacity:1;border-bottom-color:var(--sn-hi);color:#fff}
+.snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
+.snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#131C2B;padding:8px 12px;border-radius:0 0 8px 0}
+.snav .skip:focus{left:0}
+</style><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/warm-ups/">Warm-Ups</a></li><li><a href="/exit-tickets/">Exit Tickets</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script>
 <header class="hero"><div class="inner">
-  <div class="eyebrow">Personal Finance · D214 · Semester 2</div>
-  <h1>Future Millionaires <span class="tag">Arcade</span></h1>
-  <p>Practice the money skills from class, from compounding and paychecks to budgets, taxes, banking, credit, cars, housing, insurance and investing. Pick a game on your iPad, challenge a partner, and walk into the quiz ready.</p>
-  <a class="agenda-btn" href="/daily-agenda/" target="_blank" rel="noopener"><span class="lbl">Today in class</span><b>Daily Agenda</b><span class="go">Learning target, plan &amp; today's games ↗</span></a>
-  <div class="hero-links"><a href="/labs/">🧪 Money Labs</a><a href="/passport/">🛂 My Millionaire Passport</a><a href="/resources/">📚 Unit resources</a><a href="/warm-ups/">Warm-ups</a><a href="/exit-tickets/">Exit tickets</a></div>
+  <svg class="spark" viewBox="0 0 520 160" aria-hidden="true"><polyline fill="none" stroke="#3FCF8E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="0,140 40,128 70,134 105,110 140,118 175,92 205,100 240,70 270,82 300,60 335,66 365,40 400,52 430,30 465,36 520,8"/></svg>
+  <div class="eyebrow">Elk Grove High School · D214 · Semester 2 · 2026–27</div>
+  <h1>Finance <span class="amp">&amp;</span> Investing</h1>
+  <p class="lede">How markets work, how to weigh risk against reward, and how to build wealth that lasts. Check today's plan, then practice on your iPad in the F&amp;I Arcade.</p>
+  <div class="cta">
+    <a class="agenda-btn" href="/daily-agenda/"><span class="lbl">Today in class</span><b>Daily Agenda</b><span class="go">Target, plan, games &amp; due dates →</span></a>
+    <div class="tools">
+      <a href="https://d214-stock-sim.vercel.app/" target="_blank" rel="noopener">📈<span>Investing Competition ↗<small>Our D214 league</small></span></a>
+      <a href="https://stock-simulator-teal.vercel.app/sign-in" target="_blank" rel="noopener">⏳<span>Stock Simulator ↗<small>Historical rounds</small></span></a>
+      <a href="https://www.investopedia.com/markets-news-4427704" target="_blank" rel="noopener">📰<span>5 Things to Know ↗<small>Market Monday reading</small></span></a>
+      <a href="/labs/">🎚️<span>Money Labs<small>Slider simulations</small></span></a>
+      <a href="/target-match/">🎯<span>Target Match<small>All 40 targets</small></span></a>
+      <a href="/warm-ups/">☀️<span>Warm-Ups<small>Bell ringers</small></span></a>
+      <a href="/exit-tickets/">🎟️<span>Exit Tickets<small>End of class</small></span></a>
+    </div>
+  </div>
   <div class="ticker" aria-label="Numbers to know">
-    <span>FICA <b>7.65%</b></span><span>FICO range <b>300–850</b></span><span>Payment history <b>35%</b></span><span>Utilization goal <b>≤ 30%</b></span><span>FDIC insured <b>$250,000</b></span><span>Free reports <b>annualcreditreport.com</b></span>
+    <span>Rule of 72 <b>years ≈ 72 ÷ rate</b></span><span>Bear market <b>−20%</b></span><span>Large cap <b>&gt; $10B</b></span><span>Investment grade <b>BBB or higher</b></span><span>1 option contract <b>= 100 shares</b></span><span>Real return <b>= return − inflation</b></span><span>FDIC insured <b>$250,000</b></span>
   </div>
 </div></header>
 
-<main><div class="inner">
-  <section class="today" id="today" aria-label="Today in class"></section>
-  <div class="filters" role="group" aria-label="Filter games">
-    <span class="lbl">Show:</span>
-    <button class="chip" data-f="all" aria-pressed="true">All games</button>
-    <button class="chip" data-f="u1" aria-pressed="false">Unit 1: Compounding</button><button class="chip" data-f="u2" aria-pressed="false">Unit 2: Your Paycheck</button><button class="chip" data-f="u3" aria-pressed="false">Unit 3: Budgeting</button><button class="chip" data-f="u4" aria-pressed="false">Unit 4: Taxes</button><button class="chip" data-f="u5" aria-pressed="false">Unit 5: Banking</button><button class="chip" data-f="mid" aria-pressed="false">Midterm</button><button class="chip" data-f="u6" aria-pressed="false">Unit 6: Credit</button><button class="chip" data-f="u7" aria-pressed="false">Unit 7: Big Purchases</button><button class="chip" data-f="u8" aria-pressed="false">Unit 8: Insurance</button><button class="chip" data-f="u9" aria-pressed="false">Unit 9: Investing, Retirement &amp; Estate Planning</button><button class="chip" data-f="u10" aria-pressed="false">Unit 10: Final Case Study</button><button class="chip" data-f="fin" aria-pressed="false">Final Exam</button><button class="chip" data-f="cs" aria-pressed="false">Case Studies</button>
+<main id="main"><div class="inner">
+  <section class="today" id="today" aria-label="Today in class" aria-live="polite"></section>
+
+  <div class="shelf-h"><h2>The F&amp;I Arcade</h2><p>26 practice games for Units 1–8, the midterm and the final. A ✓ marks games you've played on this iPad.</p></div>
+  <div class="modes" aria-label="Ways to play"><span><b>Solo</b> on your own</span><span><b>Duel</b> one iPad, two players</span><span><b>Vault</b> crack it with your group</span><span><b>Team Showdown</b> as a class</span><span><b>Corners</b> get up and move</span><span><b>Desk</b> multi-round decisions</span></div>
+  <div class="filters" role="group" aria-label="Filter games by unit"><button class="chip" data-f="all" aria-pressed="true">All games</button><button class="chip" data-f="u1" aria-pressed="false" style="--c:var(--u1)">Unit 1: Markets Overview</button><button class="chip" data-f="u2" aria-pressed="false" style="--c:var(--u2)">Unit 2: The Markets</button><button class="chip" data-f="u3" aria-pressed="false" style="--c:var(--u3)">Unit 3: Analyzing Companies</button><button class="chip" data-f="u4" aria-pressed="false" style="--c:var(--u4)">Unit 4: Funds</button><button class="chip" data-f="mid" aria-pressed="false" style="--c:var(--mid)">Midterm</button><button class="chip" data-f="u5" aria-pressed="false" style="--c:var(--u5)">Unit 5: Bonds</button><button class="chip" data-f="u6" aria-pressed="false" style="--c:var(--u6)">Unit 6: Investment Theory</button><button class="chip" data-f="u7" aria-pressed="false" style="--c:var(--u7)">Unit 7: Derivatives</button><button class="chip" data-f="u8" aria-pressed="false" style="--c:var(--u8)">Unit 8: Crypto &amp; Alternatives</button><button class="chip" data-f="fin" aria-pressed="false" style="--c:var(--fin)">Final</button></div>
+  <p class="note" id="filterNote" role="status" hidden></p>
+  <div class="grid" id="games"></div>
+
+  <div class="shelf-h"><h2>How to study with these games</h2></div>
+  <div class="tips">
+    <div class="tip"><div class="n">BEFORE</div><p>Open your guided notes. Find the target you feel least sure about and pick the game for that day.</p></div>
+    <div class="tip"><div class="n">DURING</div><p>When you miss one, read the explanation and write the right answer in your notes.</p></div>
+    <div class="tip"><div class="n">AFTER</div><p>Play the same game again tomorrow and try to beat your score. Then rate yourself on <a href="/targets/">My Targets</a>.</p></div>
+    <div class="tip"><div class="n">BEFORE A QUIZ</div><p>Use the unit's review game in Duel mode with a partner, then check <a href="/glossary/">the Glossary</a> for any word you missed.</p></div>
   </div>
-  <p class="filter-note" id="filterNote" role="status" hidden></p>
-
-  <section class="shelf" aria-labelledby="solo-h">
-    <div class="shelf-h"><h2 id="solo-h">Play on your own</h2><p>Grab your iPad. These work anytime, in class or at home.</p></div>
-    <div class="grid" id="solo"></div>
-  </section>
-
-  <section class="shelf" aria-labelledby="partner-h">
-    <div class="shelf-h"><h2 id="partner-h">Play with a partner</h2><p>One iPad, two players. Sit across from each other or side by side.</p></div>
-    <div class="grid" id="partner"></div>
-  </section>
-
-  <section class="shelf" aria-labelledby="class-h">
-    <div class="shelf-h"><h2 id="class-h">Class games</h2><p>We play these together on the board. Open them again to review.</p></div>
-    <div class="grid" id="class"></div>
-  </section>
-
-  <section class="shelf" aria-labelledby="tips-h">
-    <div class="shelf-h"><h2 id="tips-h">How to study with these games</h2></div>
-    <div class="tips">
-      <div class="tip"><div class="n">BEFORE</div><p>Open your guided notes. Find the topic you feel least sure about.</p></div>
-      <div class="tip"><div class="n">DURING</div><p>When you miss one, read the explanation and write the right answer in your notes.</p></div>
-      <div class="tip"><div class="n">AFTER</div><p>Play the same game again tomorrow. Try to beat your score or your time.</p></div>
-      <div class="tip" id="study-pro"><div class="n">6 HABITS</div><p>Quiz yourself, space it out, mix it up and more, with practice tools.</p><p><a href="/study-like-a-pro/" style="display:inline-block;margin-top:4px;background:var(--money);color:var(--money-ink);font-weight:700;text-decoration:none;padding:9px 14px;border-radius:10px">How to Study Like a Pro →</a></p></div>
-    </div>
-  </section>
-
-  <div class="soon"><div><b>More games coming</b><div class="empty">New games are added with every unit.</div></div><span class="meta"><span id="newList"></span></span></div>
+  <div class="foot">Original games for Finance &amp; Investing, Elk Grove High School (D214). Historical simulation rounds run on Days 4, 8, 21 and 24 in the Stock Simulator. Names in the games are made up.</div>
 </div></main>
-<footer>Personal Finance - Future Millionaires Arcade</footer>
 
 <script>
-const FMP=(()=>{const K="fm-passport";
- function get(){try{const p=JSON.parse(localStorage.getItem(K));if(p&&p.s&&p.b)return p;}catch(e){}return {s:{},b:{},x:{}};}
- function save(p){try{localStorage.setItem(K,JSON.stringify(p));}catch(e){}}
- return {get,
-  stamp(slug,score){const p=get();const s=p.s[slug]||{n:0,best:null};s.n++;if(score!=null&&(s.best==null||score>s.best))s.best=score;s.t=Date.now();p.s[slug]=s;save(p);},
-  badge(id,name){const p=get();if(p.b[id])return false;p.b[id]=Date.now();save(p);if(name)fmToast("🏅 Passport badge earned: "+name);return true;},
-  count(key){const p=get();p.x=p.x||{};p.x[key]=(p.x[key]||0)+1;save(p);return p.x[key];}};})();
-function fmToast(t){let el=document.getElementById("fmToast");if(!el){el=document.createElement("div");el.id="fmToast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el);}
- el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),3800);}
-
-const GAMES=[
- {f:"cs", where:"solo", isNew:true, name:"Case Files", big:"C+E", color:"--cs", unit:"Case Studies", tags:["Claim + Evidence practice", "Units 1–9"],
-  d:"Read a real money decision, decide if it's smart, then pick the strongest evidence and why it matters. Shows a model answer after each case.", url:"/case-files/"},
- {f:"fin", where:"solo", isNew:true, name:"18 by 18: Target Match", big:"18", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Memory match", "Learning targets"],
-  d:"Match each 18 by 18 target to its life rule, then spot which target a real money decision shows.", url:"/target-match/"},
- {f:"u0", where:"solo", isNew:true, name:"Growth on Growth", big:"2\u00d7", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["18 by 18 #1", "Calculator"],
-  d:"The doubling penny, simple vs. compound growth, the Rule of 72 for investing, debt and inflation, and three investors who start at 18, 28 and 38.", url:"/growth-on-growth/"},
- {f:"u0", where:"solo", isNew:true, name:"Debt Doubler", big:"72 ÷ APR", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["Solo", "8 cards", "Calculator"],
-  d:"Use the Rule of 72 to see how fast unpaid credit card and loan debt doubles, then race a saver against a borrower.", url:"/debt-doubler/"},
- {f:"u0", where:"partner", isNew:true, name:"Compound Duel", big:"1 v 1", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["Two players", "Split screen"],
-  d:"Head-to-head compounding questions on one iPad.", url:"/compound-duel/"},
- {f:"u0", where:"class", isNew:true, name:"Compound Corners", big:"20", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["Get up and move", "Timer"],
-  d:"Simple or compound? For me or against me? Plus Rule of 72 math rounds.", url:"/compound-corners/"},
- {f:"u0", where:"class", isNew:true, name:"Compound Showdown", big:"6\u00d75", color:"--u0", unit:"Unit 0 - The Power of Compounding", tags:["Teams", "Projector"],
-  d:"Growth on growth, Rule of 72, the penny, for or against me, time, and money decisions.", url:"/compound-showdown/"},
- {f:"fin", where:"class", isNew:true, name:"Final Showdown", big:"6\u00d75", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Teams", "Projector"],
-  d:"Six categories across the whole semester, from paychecks to estate planning, plus a wager Final Round.", url:"/final-showdown/"},
- {f:"fin", where:"class", isNew:true, name:"Final Corners", big:"20", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Get up and move", "Timer"],
-  d:"Twenty rounds, two or more from every unit. Move to the corner with your answer.", url:"/final-corners/"},
- {f:"fin", where:"partner", isNew:true, name:"Final Duel", big:"1 v 1", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Two players", "Split screen"],
-  d:"Head-to-head review with questions from Units 1–9 on one iPad.", url:"/final-duel/"},
- {f:"fin", where:"solo", isNew:true, name:"Final Vault", big:"6 locks", color:"--fin", unit:"Final Exam - Units 1–9", tags:["Escape room", "Math"],
-  d:"One lock per part of the course: paycheck, bank & credit, car & home, investing, taxes and budget.", url:"/final-vault/"},
- {f:"fin", where:"solo", isNew:true, name:"Final Millionaire", big:"$1M", color:"--fin", unit:"Final Exam - Units 1–9", tags:["15 questions", "Lifelines"],
-  d:"Climb from $100 to $1,000,000 with questions from all nine units. Results show which units to study.", url:"/final-millionaire/"},
- {f:"u10", where:"solo", isNew:true, name:"Life at 22", big:"$/month", color:"--u10", unit:"Unit 10 - Final Case Study & Posters", tags:["Project tool", "Saves on this iPad"],
-  d:"Build your career's monthly money plan: paycheck, rent, car, saving and fun, with live checks against the 30%, 10% and 50/30/20 guidelines.", url:"/life-at-22/"},
- {f:"u9", where:"solo", isNew:true, name:"Budget Builder", big:"50/30/20", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Solo", "6 budgets"],
-  d:"Split pay 50/30/20, sort needs and wants, size an emergency fund and balance a real budget.", url:"/budget-builder/"},
- {f:"u9", where:"solo", isNew:true, name:"Cover Me", big:"Deductible", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Solo", "6 cards"],
-  d:"What you really pay on a medical bill, premiums vs. deductibles, insurance types, life insurance and estate documents.", url:"/cover-me/"},
- {f:"u9", where:"partner", isNew:true, name:"Life Duel", big:"Need?", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Budgets, emergency funds, insurance and estate planning. First correct tap scores.", url:"/life-duel/"},
- {f:"u9", where:"partner", isNew:true, name:"Life Vault", big:"6 locks", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks build a classmate's budget, emergency fund, insurance and estate plan.", url:"/life-vault/"},
- {f:"u9", where:"class", isNew:true, name:"Life Corners", big:"4 corners", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Get up and move", "10–15 min"],
-  d:"Need, want or savings? Which insurance? Which document? Walk to your answer.", url:"/life-corners/"},
- {f:"u9", where:"class", isNew:true, name:"Life Showdown", big:"500", color:"--u9", unit:"Unit 9 - Insurance, Budgeting, and Estate Planning", tags:["Teams", "25–30 min"],
-  d:"Budgeting, emergency funds, health insurance, coverage types, life insurance and estate planning, with a plan-it final.", url:"/life-showdown/"},
- {f:"u8", where:"solo", isNew:true, name:"File It", big:"1040", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Solo", "7 forms"],
-  d:"Do a 2026 return: taxable income, tax by bracket, refund or owe, marginal vs. effective rate, forms, credits vs. deductions.", url:"/file-it/"},
- {f:"u8", where:"solo", isNew:true, name:"Tax Trail", big:"FICA", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Solo", "6 cards"],
-  d:"Payroll taxes, every tax on a paycheck, side-gig taxes, where tax dollars go and spotting IRS scams.", url:"/tax-trail/"},
- {f:"u8", where:"partner", isNew:true, name:"Tax Duel", big:"W-4?", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Brackets, forms, refunds, credits and rates. First correct tap scores.", url:"/tax-duel/"},
- {f:"u8", where:"partner", isNew:true, name:"Tax Vault", big:"6 locks", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks walk through a classmate's 2026 tax return, from W-2 to refund.", url:"/tax-vault/"},
- {f:"u8", where:"class", isNew:true, name:"Tax Corners", big:"4 corners", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Get up and move", "10–15 min"],
-  d:"Which form? Refund or owe? Credit or deduction? Walk to your answer.", url:"/tax-corners/"},
- {f:"u8", where:"class", isNew:true, name:"Tax Showdown", big:"500", color:"--u8", unit:"Unit 8 - Federal Taxes", tags:["Teams", "25–30 min"],
-  d:"Taxable income, brackets, rates and myths, forms, refund or owe, credits and gigs, with a file-the-return final.", url:"/tax-showdown/"},
- {f:"u7", where:"solo", isNew:true, name:"Grow It", big:"72", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Solo", "6 cards"],
-  d:"Compound growth year by year, the Rule of 72, starting at 22 vs. 32, the 401(k) match and Roth vs. traditional.", url:"/grow-it/"},
- {f:"u7", where:"solo", isNew:true, name:"Portfolio Picker", big:"+20%", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Solo", "6 cards"],
-  d:"Stock gains and losses, dividends, ranking risk, diversification and the hidden cost of fees.", url:"/portfolio-picker/"},
- {f:"u7", where:"partner", isNew:true, name:"Invest Duel", big:"Bull?", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Stocks, bonds, index funds, compounding and retirement accounts. First correct tap scores.", url:"/invest-duel/"},
- {f:"u7", where:"partner", isNew:true, name:"Invest Vault", big:"6 locks", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks build a classmate's retirement plan, from compounding to risk.", url:"/invest-vault/"},
- {f:"u7", where:"class", isNew:true, name:"Invest Corners", big:"4 corners", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Get up and move", "10–15 min"],
-  d:"Stock or bond? Traditional or Roth? Bull or bear? Walk to your answer.", url:"/invest-corners/"},
- {f:"u7", where:"class", isNew:true, name:"Invest Showdown", big:"500", color:"--u7", unit:"Unit 7 - Investing & Retirement", tags:["Teams", "25–30 min"],
-  d:"Compound growth, starting early, retirement accounts, stocks and bonds, risk, and fees, with a free-money final.", url:"/invest-showdown/"},
- {f:"u6", where:"solo", isNew:true, name:"Rent Ready", big:"30%", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Solo", "6 listings"],
-  d:"Check apartments against the 30% rule, count your move-in cash, split costs with roommates and read the lease.", url:"/rent-ready/"},
- {f:"u6", where:"solo", isNew:true, name:"House Hunt", big:"PITI", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Solo", "6 homes"],
-  d:"Down payments and PMI, closing costs, the full monthly payment, the 28% rule and 15- vs. 30-year mortgages.", url:"/house-hunt/"},
- {f:"u6", where:"partner", isNew:true, name:"Home Duel", big:"Rent?", color:"--u6", unit:"Unit 6 - Real Estate", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Leases, deposits, mortgages, PITI and equity. First correct tap scores.", url:"/home-duel/"},
- {f:"u6", where:"partner", isNew:true, name:"Home Vault", big:"6 locks", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks take a classmate from a first apartment to owning a condo.", url:"/home-vault/"},
- {f:"u6", where:"class", isNew:true, name:"Home Corners", big:"4 corners", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Get up and move", "10–15 min"],
-  d:"Renter or homeowner? Rent or buy? Higher or lower? Walk to your answer.", url:"/home-corners/"},
- {f:"u6", where:"class", isNew:true, name:"Home Showdown", big:"500", color:"--u6", unit:"Unit 6 - Real Estate", tags:["Teams", "25–30 min"],
-  d:"Renting, move-in money, buying basics, PITI, 15 vs. 30 years and rent or buy, with a can-they-buy-it final.", url:"/home-showdown/"},
- {f:"u5", where:"solo", isNew:true, name:"Deal Desk", big:"OTD $", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Solo", "8 deals"],
-  d:"Work real car deals: out-the-door price, down payment, total interest, 48 vs. 72 months and what your credit score costs you.", url:"/deal-desk/"},
- {f:"u5", where:"solo", isNew:true, name:"Road Test", big:"$/mo", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Solo", "6 cards"],
-  d:"Compare what cars really cost each month: payment, insurance, gas and repairs. Then insurance, depreciation and buy vs. lease.", url:"/road-test/"},
- {f:"u5", where:"partner", isNew:true, name:"Car Duel", big:"APR", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["2 players, 1 iPad", "5–10 min"],
-  d:"Car prices, loans, credit, insurance and leasing. Same question on both sides. First correct tap scores.", url:"/car-duel/"},
- {f:"u5", where:"partner", isNew:true, name:"Dealership Vault", big:"6 locks", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Partners or teams", "15–20 min"],
-  d:"Six locks take a classmate from sticker price to an affordable loan. Hints cost a minute.", url:"/dealership-vault/"},
- {f:"u5", where:"class", isNew:true, name:"Car Corners", big:"4 corners", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Get up and move", "10–15 min"],
-  d:"Liability, collision or comprehensive? Higher or lower? Walk to your answer.", url:"/car-corners/"},
- {f:"u5", where:"class", isNew:true, name:"Auto Showdown", big:"500", color:"--u5", unit:"Unit 5 - Cars & Lending", tags:["Teams", "25–30 min"],
-  d:"The real price, loan math, credit and rates, affordability, insurance and buy vs. lease, with a whole-deal final round.", url:"/auto-showdown/"},
- {f:"u1", where:"solo", isNew:true, name:"Paycheck Builder", big:"Gross → Net", color:"--t11", unit:"Unit 1 - Payroll Deductions", tags:["Solo","10 min per career"],
-  d:"Pick a career and build its monthly paycheck, one deduction at a time. Use your own career from your career research, then compare it with minimum wage.", url:"/paycheck-builder/"},
- {f:"u1", where:"solo", isNew:true, name:"Check It!", big:"$ ___.__", color:"--t9", unit:"Unit 1 - Payroll Deductions", tags:["Solo","12 rounds"],
-  d:"Tap the parts of a check, write amounts in words, catch check-writing mistakes and fill in a direct deposit form.", url:"/check-it/"},
- {f:"u2", where:"solo", isNew:true, name:"Pay Stub Detective", big:"YTD?", color:"--t14", unit:"Unit 2 - Pay Stubs", tags:["Solo","6 cases"],
-  d:"Complete six real-looking pay stubs, read the YTD column and catch the line that payroll got wrong.", url:"/pay-stub-detective/"},
- {f:"u2", where:"solo", isNew:true, name:"Overtime Rush", big:"1.5×", color:"--t13", unit:"Unit 2 - Pay Stubs", tags:["Solo","8 timecards"],
-  d:"Work through timecards against the clock: overtime, a two-week pay period, commission and hourly vs. salary.", url:"/overtime-rush/"},
- {f:"u3", where:"solo", isNew:true, name:"Statement Sleuth", big:"–$35", color:"--t17", unit:"Unit 3 - Banking", tags:["Solo","5 statements"],
-  d:"Read real-looking bank statements: fill in balances, find the paycheck, catch the overdraft and add up the fees.", url:"/statement-sleuth/"},
- {f:"u3", where:"solo", isNew:true, name:"Savings Lab", big:"APY", color:"--t15", unit:"Unit 3 - Banking", tags:["Solo","8 cards"],
-  d:"Grow a CD with simple and compound interest, dodge fees and penalties, and pick the right account and bank.", url:"/savings-lab/"},
- {f:"u4", where:"solo", isNew:true, name:"Read the Fine Print", big:"APR", color:"--t18", unit:"Unit 4 - Credit", tags:["Solo","6 offers"],
-  d:"Compare credit card offers: earn the rewards, price out the interest, and figure out who each card is really for.", url:"/read-the-fine-print/"},
- {f:"mid", where:"solo", blooket:true, isNew:true, name:"Midterm Blooket (Units 2–5)", big:"40 Qs", color:"--t20", unit:"Midterm - Units 0–4", tags:["Solo","Any game mode"],
-  d:"Ten questions from each unit: paychecks, budgeting, federal taxes and banking.", url:"https://play.blooket.com/"},
- {f:"mid", where:"solo", name:"Money Math Sprint", big:"3:00", color:"--t1", unit:"Midterm - Units 0–4", tags:["Solo","3 min or untimed"],
-  d:"Race the clock on paycheck, pay stub, CD interest and credit utilization math. Wrong answers show the steps.", url:"/money-math-sprint/"},
- {f:"u1", where:"partner", isNew:true, name:"Deduction Duel", big:"7.65%", color:"--t3", unit:"Unit 1 - Payroll Deductions", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Gross vs. net, FICA, benefits, 401(k) match and checks. Same question on both sides. First correct tap scores.", url:"/deduction-duel/"},
- {f:"u2", where:"partner", isNew:true, name:"Pay Stub Duel", big:"YTD", color:"--t12", unit:"Unit 2 - Pay Stubs", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Overtime, hourly vs. salary vs. commission, YTD and pay periods. First correct tap scores.", url:"/pay-stub-duel/"},
- {f:"u3", where:"partner", isNew:true, name:"Bank Duel", big:"FDIC", color:"--t16", unit:"Unit 3 - Banking", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Accounts, FDIC, CDs, overdrafts and debit vs. credit. Same question on both sides. First correct tap scores.", url:"/bank-duel/"},
- {f:"u4", where:"partner", isNew:true, name:"Scam or Legit?", big:"Scam?", color:"--t19", unit:"Unit 4 - Credit", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Read the text, call or email and decide fast. Then learn what to do if your identity is stolen.", url:"/scam-or-legit/"},
- {f:"u4", where:"partner", name:"Credit Duel", big:"1 vs 1", color:"--t2", unit:"Unit 4 - Credit", tags:["2 players, 1 iPad","5–10 min"],
-  d:"Lay the iPad flat between you. Same question on both sides. First correct tap scores, and a wrong tap locks you out.", url:"/credit-duel/"},
- {f:"u4", where:"partner", name:"Credit Vault Escape", big:"6 locks", color:"--t5", unit:"Unit 4 - Credit", tags:["Partners","15–20 min"],
-  d:"Work together to crack six credit locks and earn the vault code. Hints cost you a minute. Fastest escape wins.", url:"/credit-vault-escape/"},
- {f:"u4", where:"solo", blooket:true, name:"Credit Blooket", big:"27 Qs", color:"--t7", unit:"Unit 4 - Credit", tags:["Solo","Any game mode"],
-  d:"Blooket review on credit scores, bureaus, the FICO pie and utilization.", url:"https://play.blooket.com/"},
- {f:"u1", where:"class", isNew:true, name:"Deduction Showdown", big:"500", color:"--t10", unit:"Unit 1 - Payroll Deductions", tags:["Teams","25–30 min"],
-  d:"Six categories from gross and net pay to checks and direct deposit, a hidden Double Points tile and a build-the-paycheck final round.", url:"/deduction-showdown/"},
- {f:"u2", where:"class", isNew:true, name:"Pay Stub Showdown", big:"500", color:"--t12", unit:"Unit 2 - Pay Stubs", tags:["Teams","25–30 min"],
-  d:"Overtime, pay types, commission, YTD, reading the stub and an Is It Right? category, with a build-the-stub final round.", url:"/pay-stub-showdown/"},
- {f:"u3", where:"class", isNew:true, name:"Bank Showdown", big:"500", color:"--t16", unit:"Unit 3 - Banking", tags:["Teams","25–30 min"],
-  d:"Accounts, interest and CDs, FDIC, overdrafts, debit vs. credit and reading a statement, with a grow-the-CD final round.", url:"/bank-showdown/"},
- {f:"mid", where:"class", name:"Future Millionaire", big:"$1M", color:"--t6", unit:"Midterm - Units 0–4", tags:["Whole class","15 min"],
-  d:"Climb the money ladder with 15 questions, three lifelines and three strikes.", url:"/future-millionaire/"},
- {f:"mid", where:"class", name:"Midterm Showdown", big:"500", color:"--t2", unit:"Midterm - Units 0–4", tags:["Teams","25–30 min"],
-  d:"Team board game covering paychecks, pay stubs, budgeting, taxes and banking, with a wager final round.", url:"/midterm-showdown/"},
- {f:"u4", where:"class", isNew:true, name:"Minimum Payment Trap", big:"74 yrs", color:"--t19", unit:"Unit 4 - Credit", tags:["Whole class","15 min"],
-  d:"Predict, then watch two classmates pay off $10,000 one minimum payment at a time. Then try your own card.", url:"/minimum-payment-trap/"},
- {f:"u4", where:"class", name:"Credit Showdown", big:"500", color:"--t3", unit:"Unit 4 - Credit", tags:["Teams","25–30 min"],
-  d:"Six credit categories, a hidden Double Points tile and a final round where you bet your points.", url:"/credit-showdown/"},
- {f:"u4", where:"class", name:"Climb to 850", big:"850", color:"--t8", unit:"Unit 4 - Credit", tags:["Whole class","15 min"],
-  d:"Make life choices from age 18 to 22 and watch your credit score rise or fall.", url:"/climb-to-850/"},
- {f:"u4", where:"class", name:"Credit Corners", big:"4 corners", color:"--t4", unit:"Unit 4 - Credit", tags:["Get up and move","10–15 min"],
-  d:"Walk to the corner with your answer before the timer runs out. Survivor mode: last one standing wins.", url:"/credit-corners/"},
- {f:"u4", where:"class", name:"You're the Lender", big:"Approved?", color:"--t9", unit:"Unit 4 - Credit", tags:["Whole class","15 min"],
-  d:"Read real-looking credit reports and decide who gets the car loan, and at what rate.", url:"/youre-the-lender/"},
- {f:"u1", where:"partner", isNew:true, name:"Paycheck Vault", big:"6 locks", color:"--t11", unit:"Unit 1 - Payroll Deductions", tags:["Partners or teams","15–20 min"],
-  d:"Crack six payroll locks to build Riya's paycheck from gross to net. Hints cost a minute. Fastest escape wins.", url:"/paycheck-vault/"},
- {f:"u2", where:"partner", isNew:true, name:"Pay Stub Vault", big:"6 locks", color:"--t12", unit:"Unit 2 - Pay Stubs", tags:["Partners or teams","15–20 min"],
-  d:"Overtime, pay types, commission, YTD and a pay stub to finish. Six locks, one vault code.", url:"/pay-stub-vault/"},
- {f:"u3", where:"partner", isNew:true, name:"Bank Vault", big:"6 locks", color:"--t16", unit:"Unit 3 - Banking", tags:["Partners or teams","15–20 min"],
-  d:"Pick accounts, read a statement, survive an overdraft and grow a CD to open the vault.", url:"/bank-vault/"},
- {f:"mid", where:"partner", isNew:true, name:"Midterm Vault", big:"6 locks", color:"--t20", unit:"Midterm - Units 0–4", tags:["Partners or teams","20 min"],
-  d:"Six locks: paycheck, overtime & YTD, a budget, a tax return, a CD and bank fees. Escape before the midterm.", url:"/midterm-vault/"},
- {f:"mid", where:"partner", isNew:true, name:"Midterm Duel", big:"1 vs 1", color:"--t6", unit:"Midterm - Units 0–4", tags:["2 players, 1 iPad","5–10 min"],
-  d:"32 questions from Units 2–5: paychecks, budgeting, taxes and banking. Same question on both sides. First correct tap scores.", url:"/midterm-duel/"},
- {f:"u1", where:"class", isNew:true, name:"Paycheck Corners", big:"4 corners", color:"--t11", unit:"Unit 1 - Payroll Deductions", tags:["Get up and move","10–15 min"],
-  d:"Gross or net? Tax or benefit? Walk to your corner before the timer runs out.", url:"/paycheck-corners/"},
- {f:"u2", where:"class", isNew:true, name:"Pay Stub Corners", big:"4 corners", color:"--t12", unit:"Unit 2 - Pay Stubs", tags:["Get up and move","10–15 min"],
-  d:"Hourly, salary or commission? Overtime or not? Pay period or pay date? Pick a corner.", url:"/pay-stub-corners/"},
- {f:"u3", where:"class", isNew:true, name:"Bank Corners", big:"4 corners", color:"--t16", unit:"Unit 3 - Banking", tags:["Get up and move","10–15 min"],
-  d:"Checking, savings, HYSA or CD? Earn or pay interest? Debit or credit? Move to your answer.", url:"/bank-corners/"},
- {f:"mid", where:"class", isNew:true, name:"Midterm Corners", big:"4 corners", color:"--t20", unit:"Midterm - Units 0–4", tags:["Get up and move","15 min"],
-  d:"Twenty rounds, five each from Units 2–5. Survivor mode: last one standing wins.", url:"/midterm-corners/"}
-,
- {"f": "u1", "where": "partner", "isNew": true, "_n": true, "name": "Compound Vault", "big": "6 locks", "color": "--t5", "unit": "Unit 1 - The Power of Compounding", "tags": ["Partners or teams", "15–20 min"], "d": "Crack six locks: simple vs. compound, the Rule of 72, the doubling penny, debt that doubles, inflation, and whether compounding works for you or against you.", "url": "/compound-vault/"},
- {"f": "u1", "where": "solo", "isNew": true, "_n": true, "name": "Double Trouble", "big": "×2", "color": "--t11", "unit": "Unit 1 - The Power of Compounding", "tags": ["Solo", "10 rounds", "New numbers every game"], "d": "Ten rounds of Rule of 72 debt math with new numbers every game: years to double, debt after years, payday loans, and saving vs. owing.", "url": "/double-trouble/"},
- {"f": "u10", "where": "solo", "isNew": true, "_n": true, "name": "Life Happens", "big": "12 mo", "color": "--u10", "unit": "Unit 10 - Final Case Study & Posters", "tags": ["Solo", "Life sim", "15 min"], "d": "You're 22. Pick a career, set up your budget, insurance and 401(k), then live 12 months of surprises: raises, crashes, scams and car trouble.", "url": "/life-happens/"},
- {"f": "fin", "where": "solo", "isNew": true, "_n": true, "name": "Chain Reaction", "big": "a→d", "color": "--fin", "unit": "Final Exam - Units 1–9", "tags": ["Solo", "4 multi-step problems", "Exam style"], "d": "Practice for Part B of the final: four multi-step problems with new numbers every time: paycheck → budget, taxes + 401(k), car + credit card, emergency fund + health insurance. Each answer feeds the next, with follow-through credit and a printable paper version.", "url": "/part-b/"},
- {"f": "fin", "where": "solo", "isNew": true, "_n": true, "name": "Final Math Sprint", "big": "5:00", "color": "--fin", "unit": "Final Exam - Units 1–9", "tags": ["Solo", "5 min or untimed", "All 9 units"], "d": "Race the clock on the math from every unit: compounding, paychecks, taxes, credit, car loans, PITI, insurance bills and 401(k) matches. Wrong answers show the steps, and results point you to the units to fix.", "url": "/final-math-sprint/"},
- {"f": "fin", "where": "solo", "isNew": true, "_n": true, "name": "Price Check", "big": "$?", "color": "--fin", "unit": "Final Exam - Units 1–9", "tags": ["Solo or class", "20 prices", "15 min"], "d": "Guess what life really costs: new and used cars, a home, Arlington Heights rent, gas, insurance, Harper and U of I tuition, a wedding and Netflix. Real prices from the news, plus the class math behind them.", "url": "/price-check/"},
- {"f": "u3", "where": "class", "isNew": true, "_n": true, "name": "Budget Squeeze", "big": "$865", "color": "--t19", "unit": "Unit 3 - Budgeting", "tags": ["Whole class", "Teams vote", "25–35 min"], "d": "A classmate's dream budget is $865 over. The class votes on 6 real trade-offs (roommate? used car? meal prep?), gives every dollar a job, then 3 Life Happens cards test the plan.", "url": "/budget-squeeze/"},
-{"f": "u3", "where": "class", "isNew": true, "_n": true, "name": "Budget Corners", "big": "22", "color": "--t2", "unit": "Unit 3 - Budgeting", "tags": ["Get up and move", "Timer"], "d": "Need or want? Fixed, variable or unexpected? Which 50/30/20 bucket? Plus goal types and budget math rounds.", "url": "/budget-corners/"},
-{"f": "u3", "where": "class", "isNew": true, "_n": true, "name": "Budget Showdown", "big": "6×5", "color": "--t9", "unit": "Unit 3 - Budgeting", "tags": ["Teams", "Projector"], "d": "Needs vs. wants, fixed/variable/surprise, 50/30/20, budget math, goals and emergency funds, and Spot the Mistake. Final round: Make It Fit.", "url": "/budget-showdown/"},
-{"f": "u3", "where": "solo", "isNew": true, "_n": true, "name": "Paycheck to Paycheck", "big": "Day 30", "color": "--u7", "unit": "Unit 3 - Budgeting", "tags": ["Solo", "Life sim", "10–15 min"], "d": "Survive a month on your first paycheck. Bills come out on their own, life throws choices at you, and you try to reach day 30 with no overdrafts or card debt.", "url": "/paycheck-to-paycheck/"},
- {"f": "u3", "where": "solo", "isNew": true, "_n": true, "name": "Swipe It", "big": "← →", "color": "--t13", "unit": "Unit 3 - Budgeting", "tags": ["Solo", "60 seconds", "4 decks"], "d": "Swipe fast: need or want, fixed or variable, helps or hurts your credit, stock or bond. Build a streak.", "url": "/swipe-it/"},
- {"f": "u8", "where": "solo", "isNew": true, "_n": true, "name": "Insurance Roulette", "big": "Spin!", "color": "--t7", "unit": "Unit 8 - Insurance", "tags": ["Solo or class", "Wheel", "10 min"], "d": "Pick health, auto and renters coverage, then spin your year: ER visits, hail, break-ins, crashes. See what insurance really saved you.", "url": "/insurance-roulette/"},
- {"f": "u9", "where": "solo", "isNew": true, "_n": true, "name": "Market Time Machine", "big": "30 yrs", "color": "--t15", "unit": "Unit 9 - Investing, Retirement & Estate Planning", "tags": ["Solo", "Chart", "10 min"], "d": "Invest $10,000 at 22 and fast-forward to 52. Index fund, one hot stock, a managed fund or savings? Survive the crashes without panic-selling.", "url": "/market-time-machine/"},
- {"f": "cs", "where": "solo", "isNew": true, "_n": true, "name": "Make the Call", "big": "4/4", "color": "--cs", "unit": "Case Studies", "tags": ["Claim · Calculate · Evidence · Advice", "18 cases", "Units 1–9"], "d": "Build a 4-box case study answer one box at a time: make the claim, run the number, pick your evidence and write advice with word-bank words. Scored out of 4, with a model answer.", "url": "/make-the-call/"},
- {"f": "cs", "where": "partner", "isNew": true, "_n": true, "name": "Grade It", "big": "0·½·1", "color": "--cs", "unit": "Case Studies", "tags": ["Solo or partners", "Think like the teacher", "Units 1–9"], "d": "Score real-looking student case study answers box by box, then see the teacher's score and why. Learn what a 4 / 4 answer looks like before you write one.", "url": "/grade-it/"},
- {"f": "cs", "where": "class", "isNew": true, "_n": true, "name": "Case Study Showdown", "big": "VS", "color": "--cs", "unit": "Case Studies", "tags": ["Teams", "Projector", "Whiteboards"], "d": "Teams race through a real case one box at a time with a timer: claim, calculation, evidence and advice, then the model answer. Bonus points for word-bank words.", "url": "/case-showdown/"},
- {"f": "u10", "where": "solo", "isNew": true, "_n": true, "name": "Client File", "big": "$ in/out", "color": "--cs", "unit": "Unit 10 - Final Case Study & Posters", "tags": ["Final case study practice", "3 clients", "Life Event"], "d": "Be the advisor: find a client's monthly take-home and shortfall, put fixes in the advising order, run the numbers on a Life Event, and write an advisor memo.", "url": "/client-file/"},
- {"f": "cs", "where": "class", "isNew": true, "_n": true, "name": "Money Would You Rather", "big": "A or B?", "color": "--t18", "unit": "Case Studies", "tags": ["Whole class", "Projector", "Any unit"], "d": "Two money choices, the class votes, then the math reveal. A penny that doubles or $1 million? New car or used car + investing?", "url": "/would-you-rather/"}];
-const NEWU={"u1": "Unit 1 - The Power of Compounding", "u2": "Unit 2 - Your Paycheck", "u3": "Unit 3 - Budgeting", "u4": "Unit 4 - Federal Taxes", "u5": "Unit 5 - Banking", "mid": "Midterm - Units 2–5", "u6": "Unit 6 - Credit", "u7": "Unit 7 - Big Purchases", "u8": "Unit 8 - Insurance", "u9": "Unit 9 - Investing, Retirement & Estate Planning", "u10": "Unit 10 - Final Case Study & Posters", "fin": "Final Exam - Units 1–9", "cs": "Case Studies"}, OLDF={"u0": "u1", "u1": "u2", "u2": "u2", "u3": "u5", "u4": "u6", "mid": "mid", "u5": "u7", "u6": "u7", "u7": "u9", "u8": "u4", "u10": "u10", "fin": "fin", "cs": "cs"}, BYNAME={"Budget Builder": "u3", "Life Duel": "u3", "Cover Me": "u8", "Life Corners": "u8", "Life Vault": "u9", "Life Showdown": "u9"};
-GAMES.forEach(g=>{ if(!g._n){ g.f=BYNAME[g.name]||OLDF[g.f]||g.f; g.unit=NEWU[g.f]||g.unit; g.tags=g.tags.map(t=>t.replace('Units 0–9','Units 1–9')); } });
-const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-function played(g){const s=FMP.get().s, k=g.url.replace(/\//g,"");return !!(s[k]||Object.keys(s).some(x=>x.startsWith(k+"-")));}
-function card(g){ return `<article class="card">
-  <div class="cart" style="background:var(${g.color})"><span class="unit">${esc(g.unit)}</span><span class="big">${esc(g.big)}</span>${g.isNew?`<span class="new">NEW</span>`:""}</div>
-  <div class="body"><h3>${esc(g.name)}</h3><div class="meta">${g.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p>${esc(g.d)}</p>
-  ${g.blooket?`<div class="blooket"><span class="code">Your teacher will give you the game code.</span><a class="play alt" href="${g.url}" target="_blank" rel="noopener">Join on Blooket</a></div>`
-    :`<a class="play" href="${g.url}" target="_blank" rel="noopener" data-slug="${g.url.replace(/\//g,'')}">Play ${esc(g.name)}</a>${played(g)?`<span class="played">✓ In your passport</span>`:""}`}</div></article>`; }
-// NEW badge: only these games show "NEW" (newest first). Edit this list when you add games.
-const NEWEST=["/part-b/","/client-file/","/make-the-call/","/grade-it/","/case-showdown/","/final-math-sprint/"];
-GAMES.forEach(g=>{ g.isNew = NEWEST.includes(g.url); });
-const UO={u1:1,u2:2,u3:3,u4:4,u5:5,mid:6,u6:7,u7:8,u8:9,u9:10,u10:11,fin:12,cs:13};
-let filter="all";
-try{ const s=localStorage.getItem("arcade-filter"); if(s&&document.querySelector(`.chip[data-f="${s}"]`)) filter=s; }catch(e){}
-function render(){
-  const note=document.getElementById("filterNote");
-  if(note){ const chip=document.querySelector(`.chip[data-f="${filter}"]`);
-    note.hidden = filter==="all";
-    if(filter!=="all") note.innerHTML=`Showing <b>${esc(chip?chip.textContent:"one unit")}</b> games only. <button type="button" id="showAll">Show all games</button>`;
-    const sa=document.getElementById("showAll"); if(sa) sa.onclick=()=>{ filter="all"; try{ localStorage.setItem("arcade-filter","all"); }catch(e){} render(); }; }
-  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", String(c.dataset.f===filter)));
-  ["solo","partner","class"].forEach(w=>{ const list=GAMES.filter(g=>g.where===w && (filter==="all"||g.f===filter)).sort((a,b)=>UO[a.f]-UO[b.f]);
-    document.getElementById(w).innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No games here for this filter.</p>`; });
-}
-document.addEventListener("click",e=>{const a=e.target.closest("a.play[data-slug]");if(!a)return;FMP.stamp(a.dataset.slug);if(Object.keys(FMP.get().s).length===1)FMP.badge("first-stamp","First Stamp");setTimeout(render,300);});
-document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ filter=c.dataset.f; try{ localStorage.setItem("arcade-filter",filter); }catch(e){} render(); });
-render();
-// "Today" card: same lesson calendar as the Daily Agenda (and the same Blocks setting).
-const TODAY_ROWS=[[1, "Jan 6", "Jan 6", "Unit 1: The Power of Compounding", "Welcome to #FutureMillionaires", "I can explain what I would do with $100,000 and why.", [["18 by 18: Target Match", "/target-match/"]], "/lessons/day-1/"], [2, "Jan 7", "Jan 8", "Unit 1: The Power of Compounding", "Discover the magic of compounding", "I can calculate simple and compound growth and use the Rule of 72.", [["NGPF Compound Interest Time Machine", "https://www.ngpf.org/interactives/compound-interest-time-machine"], ["Growth on Growth", "/growth-on-growth/"], ["Compound Corners", "/compound-corners/"], ["Head Start Lab", "/labs/head-start/"]], "/lessons/day-2/"], [3, "Jan 11", "Jan 12", "Unit 1: The Power of Compounding", "Time is your superpower", "I can explain why starting early matters, even with small amounts.", [["Compound Showdown", "/compound-showdown/"], ["Compound Duel", "/compound-duel/"]], "/lessons/day-3/"], [4, "Jan 13", "Jan 14", "Unit 2: Your Paycheck", "Gross pay & the career search", "I can calculate gross monthly income from an annual salary.", [["Paycheck Builder", "/paycheck-builder/"]], "/lessons/day-4/"], [5, "Jan 15", "Jan 19", "Unit 2: Your Paycheck", "Payroll deductions", "I can identify and calculate payroll deductions.", [["Check It!", "/check-it/"], ["Deduction Duel", "/deduction-duel/"]], "/lessons/day-5/"], [6, "Jan 20", "Jan 21", "Unit 2: Your Paycheck", "My First Paycheck", "I can calculate net pay from gross pay and deductions.", [["Paycheck Vault", "/paycheck-vault/"], ["Paycheck Corners", "/paycheck-corners/"]], "/lessons/day-6/"], [7, "Jan 22", "Jan 25", "Unit 2: Your Paycheck", "Hourly, salary & commission", "I can compare hourly, salary and commission pay and calculate overtime.", [["Overtime Rush", "/overtime-rush/"], ["Pay Stub Duel", "/pay-stub-duel/"]], "/lessons/day-7/"], [8, "Jan 26", "Jan 27", "Unit 2: Your Paycheck", "Reading a pay stub & YTD", "I can read a pay stub and calculate YTD totals.", [["Pay Stub Detective", "/pay-stub-detective/"], ["Pay Stub Vault", "/pay-stub-vault/"]], "/lessons/day-8/"], [9, "Jan 28", "Jan 29", "Unit 2: Your Paycheck", "Review + Unit 2 Quiz", "I can show what I know about my paycheck.", [["Deduction Showdown", "/deduction-showdown/"], ["Pay Stub Corners", "/pay-stub-corners/"], ["Pay Stub Showdown", "/pay-stub-showdown/"]], "/lessons/day-9/"], [10, "Feb 1", "Feb 2", "Unit 3: Budgeting", "Spend on what matters", "I can sort expenses and explain how spending reflects what matters to me.", [["Budget Corners", "https://214-personal-finance.vercel.app/budget-corners/"], ["Budget Builder", "/budget-builder/"]], "/lessons/day-10/"], [11, "Feb 3", "Feb 4", "Unit 3: Budgeting", "Build a zero-based budget", "I can build a zero-based budget from my take-home pay and check it with 50/30/20.", [["Budget Squeeze", "https://214-personal-finance.vercel.app/budget-squeeze/"], ["Budget Builder", "/budget-builder/"], ["Life Duel", "/life-duel/"]], "/lessons/day-11/"], [12, "Feb 5", "Feb 8", "Unit 3: Budgeting", "Let's Go on Vacation", "I can stay within a budget, keep a cushion and explain my trade-offs.", [["Budget Builder", "/budget-builder/"]], "/lessons/day-12/"], [13, "Feb 9", "Feb 10", "Unit 3: Budgeting", "Review + Unit 3 Quiz", "I can show what I know about budgeting.", [["Budget Showdown", "https://214-personal-finance.vercel.app/budget-showdown/"], ["Budget Builder", "/budget-builder/"], ["Case Files", "/case-files/"]], "/lessons/day-13/"], [14, "Feb 11", "Feb 16", "Unit 4: Federal Taxes", "Taxable income & brackets", "I can calculate taxable income and use tax brackets.", [["File It", "/file-it/"], ["Tax Corners", "/tax-corners/"]], "/lessons/day-14/"], [15, "Feb 17", "Feb 18", "Unit 4: Federal Taxes", "W-2, W-4, 1040 & refunds", "I can read a W-2, decide refund vs. owe, and know when to change my W-4 or file.", [["Tax Trail", "/tax-trail/"], ["Tax Duel", "/tax-duel/"], ["Tax Vault", "/tax-vault/"]], "/lessons/day-15/"], [16, "Feb 19", "Feb 22", "Unit 4: Federal Taxes", "Review + Unit 4 Quiz", "I can show what I know about federal taxes.", [["Tax Showdown", "/tax-showdown/"], ["Case Files", "/case-files/"]], "/lessons/day-16/"], [17, "Feb 23", "Feb 24", "Unit 5: Banking", "Savings, interest & HYSAs", "I can explain how savings accounts, interest and HYSAs work.", [["Savings Lab", "/savings-lab/"], ["Bank Vault", "/bank-vault/"]], "/lessons/day-17/"], [18, "Feb 25", "Feb 26", "Unit 5: Banking", "Checking, statements & debit cards", "I can read a bank statement and explain how overdrafts happen.", [["Statement Sleuth", "/statement-sleuth/"], ["Bank Duel", "/bank-duel/"]], "/lessons/day-18/"], [19, "Mar 1", "Mar 2", "Unit 5: Banking", "Would You Bank There?", "I can research and compare real banks for my needs.", [["Bank Corners", "/bank-corners/"]], "/lessons/day-19/"], [20, "Mar 3", "Mar 4", "Unit 5: Banking", "Review + Unit 5 Quiz", "I can show what I know about banking.", [["Bank Showdown", "/bank-showdown/"]], "/lessons/day-20/"], [21, "Mar 5", "Mar 8", "Midterm", "Midterm review", "I can review Units 2–5 and find what I still need to study.", [["Midterm Showdown", "/midterm-showdown/"], ["Midterm Blooket (Units 2–5)", "https://play.blooket.com/"], ["Midterm Vault", "/midterm-vault/"], ["Future Millionaire", "/future-millionaire/"]], "/lessons/day-21/"], [22, "Mar 9", "Mar 10", "Midterm", "Midterm Exam (Units 2–5)", "I can show what I know about Units 2–5.", [["Money Math Sprint", "/money-math-sprint/"]], "/lessons/day-22/"], [23, "Mar 11", "Mar 12", "Unit 6: Credit", "Credit scores & the FICO pie", "I can explain credit score ranges and the 5 FICO factors.", [["Climb to 850", "/climb-to-850/"], ["Credit Duel", "/credit-duel/"]], "/lessons/day-23/"], [24, "Mar 15", "Mar 16", "Unit 6: Credit", "Bureaus, reports & building credit", "I can explain credit reports and 4 ways to establish credit.", [["Read the Fine Print", "/read-the-fine-print/"], ["Scam or Legit?", "/scam-or-legit/"]], "/lessons/day-24/"], [25, "Mar 17", "Mar 18", "Unit 6: Credit", "Credit cards, APR & utilization", "I can calculate credit utilization and explain how APR works.", [["Cost of Borrowing (NGPF)", "https://www.ngpf.org/interactives/cost-of-borrowing"], ["Minimum Payment Trap", "/minimum-payment-trap/"], ["You're the Lender", "/youre-the-lender/"], ["Card Payoff Lab", "/labs/card-payoff/"]], "/lessons/day-25/"], [26, "Mar 19", "Mar 29", "Unit 6: Credit", "Review + Unit 6 Quiz", "I can show what I know about credit.", [["Credit Showdown", "/credit-showdown/"], ["Credit Corners", "/credit-corners/"]], "/lessons/day-26/"], [27, "Mar 30", "Mar 31", "Unit 7: Big Purchases", "Car basics & warranties", "I can compare buying new, used and CPO, and explain car warranties.", [["Deal Desk", "/deal-desk/"], ["Car Corners", "/car-corners/"]], "/lessons/day-27/"], [28, "Apr 1", "Apr 2", "Unit 7: Big Purchases", "Pre-approval, timing & loan math", "I can estimate the total cost of a car loan.", [["Road Test", "/road-test/"], ["Car Duel", "/car-duel/"], ["Dealership Vault", "/dealership-vault/"], ["Car Loan Lab", "/labs/car-loan/"]], "/lessons/day-28/"], [29, "Apr 5", "Apr 6", "Unit 7: Big Purchases", "Rent or Buy?", "I can explain the costs of renting and buying a home.", [["Rent Ready", "/rent-ready/"], ["Home Corners", "/home-corners/"]], "/lessons/day-29/"], [30, "Apr 9", "Apr 12", "Unit 7: Big Purchases", "Paying for College", "I can find a college's net price, put aid in the right order and judge how much to borrow.", [["College Scorecard", "https://collegescorecard.ed.gov/"], ["FAFSA (studentaid.gov)", "https://studentaid.gov/"]], "/lessons/day-30/"], [31, "Apr 13", "Apr 14", "Unit 7: Big Purchases", "Review + Unit 7 Quiz", "I can show what I know about buying a car and a home.", [["Auto Showdown", "/auto-showdown/"], ["Home Showdown", "/home-showdown/"], ["Case Files", "/case-files/"]], "/lessons/day-31/"], [32, "Apr 15", "Apr 16", "Unit 8: Insurance", "Insurance", "I can explain how insurance protects my money.", [["Cover Me", "/cover-me/"], ["Insurance Roulette", "/insurance-roulette/"]], "/lessons/day-32/"], [33, "Apr 19", "Apr 20", "Unit 8: Insurance", "Deductibles, premiums & real scenarios", "I can compare premiums and deductibles and choose coverage for a situation.", [["Cover Me", "/cover-me/"], ["Life Corners", "/life-corners/"]], "/lessons/day-33/"], [34, "Apr 21", "Apr 22", "Unit 8: Insurance", "Review + Unit 8 Quiz", "I can show what I know about insurance.", [["Life Corners", "/life-corners/"], ["Case Files", "/case-files/"]], "/lessons/day-34/"], [35, "Apr 23", "Apr 26", "Unit 9: Investing, Retirement & Estate Planning", "Risk, reward, stocks & bonds", "I can explain risk and reward, compare stocks and bonds, and use real stock data to explain diversification.", [["5 Stocks on Your Birthday (NGPF)", "https://www.ngpf.org/interactives/stock-tracker"], ["S&P 500 Return Calculator", "https://www.officialdata.org/us/stocks/s-p-500/"], ["Portfolio Picker", "/portfolio-picker/"], ["My Classroom Investor (Vanguard)", "https://myclassroomeconomy.org/en/invest"]], "/lessons/day-35/"], [36, "Apr 27", "Apr 28", "Unit 9: Investing, Retirement & Estate Planning", "Index funds, ETFs & target-date funds", "I can compare index funds, mutual funds, ETFs and target-date funds.", [["NGPF Investing Sim", "https://ngpf.org/investing-sim/"], ["Invest Duel", "/invest-duel/"], ["Portfolio Picker", "/portfolio-picker/"], ["My Classroom Investor (Vanguard)", "https://myclassroomeconomy.org/en/invest"]], "/lessons/day-36/"], [37, "Apr 29", "Apr 30", "Unit 9: Investing, Retirement & Estate Planning", "Retirement: 401(k), Roth & Social Security", "I can explain 401(k)s, IRAs, Roth accounts and Social Security.", [["Grow It", "/grow-it/"], ["Invest Vault", "/invest-vault/"], ["My Classroom Investor (Vanguard)", "https://myclassroomeconomy.org/en/invest"]], "/lessons/day-37/"], [38, "May 3", "May 4", "Unit 9: Investing, Retirement & Estate Planning", "Wills, trusts & beneficiaries", "I can explain wills, trusts and estate planning.", [["Life Vault", "/life-vault/"], ["Life Showdown", "/life-showdown/"], ["My Classroom Investor (Vanguard)", "https://myclassroomeconomy.org/en/invest"]], "/lessons/day-38/"], [39, "May 5", "May 6", "Unit 9: Investing, Retirement & Estate Planning", "Review + Unit 9 Quiz", "I can show what I know about investing, retirement and estate planning.", [["Invest Showdown", "/invest-showdown/"], ["Case Files", "/case-files/"]], "/lessons/day-39/"], [40, "May 7", "May 10", "Unit 10: Final Case Study & Posters", "Final Case Study Launch", "I can find my client's monthly take-home pay and whether they're over or under each month.", [["Case Files", "/case-files/"]], "/lessons/day-40/"], [41, "May 11", "May 12", "Unit 10: Final Case Study & Posters", "Advise Your Client", "I can back every piece of advice with a number and handle a Life Event.", [["Case Files", "/case-files/"]], "/lessons/day-41/"], [42, "May 13", "May 14", "Unit 10: Final Case Study & Posters", "Pitch + Advisor Memo", "I can judge advice by its numbers and write my own advisor memo.", [["Case Files", "/case-files/"]], "/lessons/day-42/"], [43, "May 17", "May 18", "Unit 10: Final Case Study & Posters", "Poster Launch + Workday", "I can teach one accurate money idea with a number.", [], "/lessons/day-43/"], [44, "May 19", "May 20", "Unit 10: Final Case Study & Posters", "Poster Finish + Gallery Walk", "I can learn from my classmates' money ideas and set a goal for Future Me.", [], "/lessons/day-44/"], [45, "May 21", "May 24", "Final Exam Review", "Final exam review: all units", "I can review Units 1–9 for the final exam.", [["Final Millionaire", "/final-millionaire/"], ["Final Corners", "/final-corners/"], ["Final Duel", "/final-duel/"], ["18 by 18: Target Match", "/target-match/"], ["Final Showdown", "/final-showdown/"], ["Final Vault", "/final-vault/"], ["Case Files", "/case-files/"]], "/lessons/day-45/"]];
-(()=>{ const el=document.getElementById("today"); if(!el) return;
-  const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4}, toD=s=>{const [m,d]=s.split(" ");return new Date(2027,MON[m],+d)};
-  let blk="a"; try{const s=localStorage.getItem("agenda-blk"); if(s==="a"||s==="b") blk=s;}catch(e){}
-  function draw(){ const now=new Date(); now.setHours(0,0,0,0);
-    let i=TODAY_ROWS.findIndex(r=>toD(r[blk==="a"?1:2])>=now);
-    const done=i<0; if(done) i=TODAY_ROWS.length-1;
-    const r=TODAY_ROWS[i], d=toD(r[blk==="a"?1:2]), isToday=d.getTime()===now.getTime();
+const ROWS=[[1, "Jan 6", "Jan 6", "Unit 1: Financial Markets Overview", "Welcome to Finance & Investing", "I can explain why people invest and tell a real asset from a financial asset.", [["Course tour: competition preview", "https://d214-stock-sim.vercel.app/"]]], [2, "Jan 7", "Jan 8", "Unit 1: Financial Markets Overview", "Money that grows", "I can use compounding, the Rule of 72 and inflation to explain how money grows.", [["Compound race warm-up", "/games/compound-race-warm-up/"]]], [3, "Jan 11", "Jan 12", "Unit 1: Financial Markets Overview", "The financial system and asset classes", "I can explain how the financial system moves money and rank asset classes by risk.", [["Risk ladder card sort", "/games/risk-ladder-card-sort/"]]], [4, "Jan 13", "Jan 14", "Unit 1: Financial Markets Overview", "Reading the economy", "I can read key economic indicators and explain how they affect investors.", [["Historical Sim round 1: 2003", "https://stock-simulator-teal.vercel.app/sign-in"]]], [5, "Jan 15", "Jan 19", "Unit 2: The Markets", "How stocks trade", "I can explain how a stock trade happens and choose the right order type.", [["Order-type scenarios", "/games/order-type-scenarios/"]]], [6, "Jan 20", "Jan 21", "Unit 2: The Markets", "Quotes, indexes and market cap", "I can read a stock quote and explain what an index and market cap tell me.", [["Quote scavenger hunt", "/games/quote-scavenger-hunt/"]]], [7, "Jan 22", "Jan 25", "Unit 2: The Markets", "Competition launch", "I can join the D214 Investing Competition and make first trades with a written reason.", [["D214 Investing Competition", "https://d214-stock-sim.vercel.app/"]]], [8, "Jan 26", "Jan 27", "Unit 2: The Markets", "Bulls, bears and bubbles", "I can use market history to explain bulls, bears and bubbles and why staying invested matters.", [["Historical Sim round 2: 2000", "https://stock-simulator-teal.vercel.app/sign-in"], ["Market Desk", "/games/market-desk/"]]], [9, "Jan 28", "Jan 29", "Unit 3: Analyzing Companies", "What makes a great company?", "I can judge what makes a company great using its business model and moat.", [["Company detective", "/games/company-detective/"]]], [10, "Feb 1", "Feb 2", "Unit 3: Analyzing Companies", "The income statement", "I can read an income statement and calculate profit margin and EPS.", [["Statement scavenger hunt", "/games/statement-scavenger-hunt/"]]], [11, "Feb 3", "Feb 4", "Unit 3: Analyzing Companies", "Balance sheet and cash flow", "I can read a balance sheet and cash flow statement and find them in a 10-K.", []], [12, "Feb 5", "Feb 8", "Unit 3: Analyzing Companies", "Is it a good price?", "I can use valuation ratios to decide whether a stock's price is reasonable.", [["Valuation showdown", "/games/valuation-showdown/"]]], [13, "Feb 9", "Feb 10", "Unit 3: Analyzing Companies", "Stock pitch", "I can pitch a stock using a company report card built on evidence.", [["Competition: research trades", "https://d214-stock-sim.vercel.app/"]]], [14, "Feb 11", "Feb 16", "Unit 4: Investing in Funds", "Mutual funds", "I can explain how mutual funds pool money and how fees cut returns.", [["Fund fee calculator", "/games/fund-fee-calculator/"]]], [15, "Feb 17", "Feb 18", "Unit 4: Investing in Funds", "Index funds and ETFs", "I can compare active and passive funds and read an ETF fact sheet.", [["Competition: add an ETF", "https://d214-stock-sim.vercel.app/"]]], [16, "Feb 19", "Feb 22", "Unit 4: Investing in Funds", "Accounts and taxes", "I can choose an investing account and explain how investment taxes work.", [["Account match-up", "/games/account-match-up/"], ["First Job Desk", "/games/first-job-desk/"]]], [17, "Feb 23", "Feb 24", "Unit 4: Investing in Funds", "Build a 3-fund portfolio", "I can build a simple 3-fund portfolio that fits a goal.", [["Competition: 3-fund build", "https://d214-stock-sim.vercel.app/"]]], [18, "Feb 25", "Feb 26", "Midterm (Units 1–4)", "Midterm review", "I can review Units 1–4 and find what I still need to study.", [["Midterm review games", "/games/midterm-review-games/"]]], [19, "Mar 1", "Mar 2", "Midterm (Units 1–4)", "Midterm exam", "I can show what I know about Units 1–4 on the midterm.", []], [20, "Mar 3", "Mar 4", "Unit 5: Bonds", "Bond basics", "I can explain how a bond works and compare bond issuers.", [["Bond decoder", "/games/bond-decoder/"]]], [21, "Mar 5", "Mar 8", "Unit 5: Bonds", "Rates, ratings and the yield curve", "I can explain why bond prices move opposite rates and read a yield curve.", [["Historical Sim round 3: 2005", "https://stock-simulator-teal.vercel.app/sign-in"]]], [22, "Mar 9", "Mar 10", "Unit 5: Bonds", "Bonds in a portfolio", "I can decide how much of a portfolio belongs in bonds.", [["Competition: bond ETF decision", "https://d214-stock-sim.vercel.app/"]]], [23, "Mar 11", "Mar 12", "Unit 6: Investment Theory & Portfolio Building", "Risk, return and beta", "I can explain the link between risk and return and use beta.", [["Beta hunt on competition holdings", "/games/beta-hunt-on-competition-holdings/"]]], [24, "Mar 15", "Mar 16", "Unit 6: Investment Theory & Portfolio Building", "Diversification and MPT", "I can use diversification and Modern Portfolio Theory to lower risk.", [["Historical Sim round 4: 2020", "https://stock-simulator-teal.vercel.app/sign-in"]]], [25, "Mar 17", "Mar 18", "Unit 6: Investment Theory & Portfolio Building", "Your brain on money", "I can spot behavioral biases in my own investing decisions.", [["Bias case files", "/games/bias-case-files/"]]], [26, "Mar 19", "Mar 29", "Unit 6: Investment Theory & Portfolio Building", "Asset allocation and rebalancing", "I can set an asset allocation and explain when to rebalance.", [["Competition: portfolio check-up", "https://d214-stock-sim.vercel.app/"]]], [27, "Mar 30", "Mar 31", "Portfolio Defense", "Build your defense", "I can plan a group strategy I can defend with data.", [["Historical Sim practice round: 1999", "https://stock-simulator-teal.vercel.app/sign-in"]]], [28, "Apr 1", "Apr 2", "Portfolio Defense", "Mock defense", "I can defend my group's decisions with data in front of a judge.", []], [29, "Apr 5", "Apr 5", "Portfolio Defense", "Portfolio Defense Event", "I can defend my portfolio to judges with clear evidence.", []], [30, "Apr 9", "Apr 6", "Unit 7: Derivatives", "Options basics", "I can explain what a call and a put are.", [["Options vocabulary match", "/games/options-vocabulary-match/"]]], [31, "Apr 13", "Apr 12", "Unit 7: Derivatives", "Option payoffs and strategies", "I can calculate an option's payoff and explain two basic strategies.", [["Options payoff game", "/games/options-payoff-game/"]]], [32, "Apr 15", "Apr 14", "Unit 7: Derivatives", "Futures and hedging", "I can explain how futures help businesses hedge risk.", [["Hedge-or-not scenarios", "/games/hedge-or-not-scenarios/"], ["Food Truck Hedge Desk", "/games/food-truck-hedge-desk/"]]], [33, "Apr 19", "Apr 16", "Unit 7: Derivatives", "Derivatives in the real world", "I can judge when derivatives help and when they cause harm.", [["Competition: hedge-or-not decision", "https://d214-stock-sim.vercel.app/"]]], [34, "Apr 21", "Apr 20", "Unit 7: Derivatives", "Derivatives practice lab", "I can calculate option and futures outcomes and explain when each derivative helps.", [["Derivatives review games", "/games/derivatives-review-games/"]]], [35, "Apr 23", "Apr 22", "Unit 8: Crypto & Alternative Investments", "Blockchain and Bitcoin", "I can explain how a blockchain records transactions and how Bitcoin works.", [["Build-a-block activity", "/games/build-a-block-activity/"]]], [36, "Apr 27", "Apr 26", "Unit 8: Crypto & Alternative Investments", "Crypto as an investment", "I can evaluate crypto as an investment, spot scams and decide how much belongs in a portfolio.", [["Red-flag detector", "/games/red-flag-detector/"], ["Hype Desk", "/games/hype-desk/"]]], [37, "Apr 29", "Apr 28", "Unit 8: Crypto & Alternative Investments", "Real estate and REITs", "I can compare owning a rental property with investing in REITs.", [["REIT vs. rental showdown", "/games/reit-vs-rental-showdown/"]]], [38, "May 3", "Apr 30", "Unit 8: Crypto & Alternative Investments", "Commodities, collectibles and startups", "I can judge commodities, collectibles and startup investing, and calculate a valuation from an investment and stake.", [["Alternative-asset auction", "/games/alternative-asset-auction/"]]], [39, "May 5", "May 4", "Final Project: My Portfolio Story", "Project launch", "I can tell the story of my competition portfolio with data.", [["Competition final results", "https://d214-stock-sim.vercel.app/"]]], [40, "May 7", "May 6", "Final Project: My Portfolio Story", "Research day", "I can gather evidence for my portfolio story.", []], [41, "May 11", "May 10", "Final Project: My Portfolio Story", "Research day 2: evidence", "I can use evidence from the whole course to explain my portfolio's results.", []], [42, "May 13", "May 12", "Final Project: My Portfolio Story", "Build day", "I can build a clear, evidence-based presentation.", []], [43, "May 17", "May 14", "Final Project: My Portfolio Story", "Presentations", "I can present my portfolio story with evidence.", []], [44, "May 19", "May 18", "Final Project: My Portfolio Story", "Presentations + awards", "I can present and reflect on what I learned as an investor.", []], [45, "May 21", "May 20", "Final Review", "Final Part 1 (Units 1–4) + review", "I can show what I know on Units 1–4 and plan my review for Units 5–8.", [["Final review games", "/games/final-review-games/"]]]];
+const GAMES=[{"id": "compound-race-warm-up", "f": "u1", "unit": "Unit 1", "day": 2, "name": "Compound Race", "big": "2×", "d": "Money that grows", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/compound-race-warm-up/", "desk": false}, {"id": "risk-ladder-card-sort", "f": "u1", "unit": "Unit 1", "day": 3, "name": "Risk Ladder", "big": "Low→High", "d": "The financial system and asset classes", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/risk-ladder-card-sort/", "desk": false}, {"id": "order-type-scenarios", "f": "u2", "unit": "Unit 2", "day": 5, "name": "Order Up!", "big": "Limit", "d": "How stocks trade", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/order-type-scenarios/", "desk": false}, {"id": "quote-scavenger-hunt", "f": "u2", "unit": "Unit 2", "day": 6, "name": "Quote Scavenger Hunt", "big": "Bid · Ask", "d": "Quotes, indexes and market cap", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/quote-scavenger-hunt/", "desk": false}, {"id": "market-desk", "f": "u2", "unit": "Unit 2", "day": 8, "name": "Market Desk", "big": "Bull/Bear", "d": "Bulls, bears and bubbles", "modes": ["Desk", "Multi-round decisions"], "url": "/games/market-desk/", "desk": true}, {"id": "company-detective", "f": "u3", "unit": "Unit 3", "day": 9, "name": "Company Detective", "big": "Moat", "d": "What makes a great company?", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/company-detective/", "desk": false}, {"id": "statement-scavenger-hunt", "f": "u3", "unit": "Unit 3", "day": 10, "name": "Statement Scavenger Hunt", "big": "EPS", "d": "The income statement", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/statement-scavenger-hunt/", "desk": false}, {"id": "valuation-showdown", "f": "u3", "unit": "Unit 3", "day": 12, "name": "Valuation Showdown", "big": "P/E", "d": "Is it a good price?", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/valuation-showdown/", "desk": false}, {"id": "fund-fee-calculator", "f": "u4", "unit": "Unit 4", "day": 14, "name": "Fee Detective", "big": "0.04%", "d": "Mutual funds", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/fund-fee-calculator/", "desk": false}, {"id": "account-match-up", "f": "u4", "unit": "Unit 4", "day": 16, "name": "Account Match-Up", "big": "Roth?", "d": "Accounts and taxes", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/account-match-up/", "desk": false}, {"id": "first-job-desk", "f": "u4", "unit": "Unit 4", "day": 16, "name": "First Job Desk", "big": "401(k)", "d": "Retirement accounts and taxes", "modes": ["Desk", "Multi-round decisions"], "url": "/games/first-job-desk/", "desk": true}, {"id": "midterm-review-games", "f": "mid", "unit": "Midterm", "day": 18, "name": "Midterm Mix", "big": "U1–4", "d": "Midterm review", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/midterm-review-games/", "desk": false}, {"id": "bond-decoder", "f": "u5", "unit": "Unit 5", "day": 20, "name": "Bond Decoder", "big": "Coupon", "d": "Bond basics", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/bond-decoder/", "desk": false}, {"id": "beta-hunt-on-competition-holdings", "f": "u6", "unit": "Unit 6", "day": 23, "name": "Beta Hunt", "big": "β 1.6", "d": "Risk, return and beta", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/beta-hunt-on-competition-holdings/", "desk": false}, {"id": "bias-case-files", "f": "u6", "unit": "Unit 6", "day": 25, "name": "Bias Case Files", "big": "FOMO", "d": "Your brain on money", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/bias-case-files/", "desk": false}, {"id": "options-vocabulary-match", "f": "u7", "unit": "Unit 7", "day": 30, "name": "Options Vocab Match", "big": "Call/Put", "d": "Options basics", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/options-vocabulary-match/", "desk": false}, {"id": "options-payoff-game", "f": "u7", "unit": "Unit 7", "day": 31, "name": "Payoff Arcade", "big": "+$7", "d": "Option payoffs and strategies", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/options-payoff-game/", "desk": false}, {"id": "hedge-or-not-scenarios", "f": "u7", "unit": "Unit 7", "day": 32, "name": "Hedge or Speculate?", "big": "Hedge?", "d": "Futures and hedging", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/hedge-or-not-scenarios/", "desk": false}, {"id": "food-truck-hedge-desk", "f": "u7", "unit": "Unit 7", "day": 32, "name": "Food Truck Hedge Desk", "big": "Lock it", "d": "Futures and hedging", "modes": ["Desk", "Multi-round decisions"], "url": "/games/food-truck-hedge-desk/", "desk": true}, {"id": "derivatives-review-games", "f": "u7", "unit": "Unit 7", "day": 34, "name": "Derivatives Showdown", "big": "×100", "d": "Derivatives practice lab", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/derivatives-review-games/", "desk": false}, {"id": "build-a-block-activity", "f": "u8", "unit": "Unit 8", "day": 35, "name": "Build-a-Block", "big": "#Block", "d": "Blockchain and Bitcoin", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/build-a-block-activity/", "desk": false}, {"id": "red-flag-detector", "f": "u8", "unit": "Unit 8", "day": 36, "name": "Red-Flag Detector", "big": "10%/wk?", "d": "Crypto as an investment", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/red-flag-detector/", "desk": false}, {"id": "hype-desk", "f": "u8", "unit": "Unit 8", "day": 36, "name": "Hype Desk", "big": "HODL?", "d": "Crypto as an investment", "modes": ["Desk", "Multi-round decisions"], "url": "/games/hype-desk/", "desk": true}, {"id": "reit-vs-rental-showdown", "f": "u8", "unit": "Unit 8", "day": 37, "name": "REIT vs. Rental", "big": "REIT", "d": "Real estate and REITs", "modes": ["Solo", "Duel", "Vault", "Team Showdown"], "url": "/games/reit-vs-rental-showdown/", "desk": false}, {"id": "alternative-asset-auction", "f": "u8", "unit": "Unit 8", "day": 38, "name": "Alternative-Asset Auction", "big": "Gold", "d": "Commodities, collectibles and startups", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/alternative-asset-auction/", "desk": false}, {"id": "final-review-games", "f": "fin", "unit": "Final review", "day": 45, "name": "Final Showdown", "big": "U1–8", "d": "Final exam review", "modes": ["Solo", "Duel", "Vault", "Team Showdown", "Corners"], "url": "/games/final-review-games/", "desk": false}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const UC={"Unit 1":"u1","Unit 2":"u2","Unit 3":"u3","Unit 4":"u4","Unit 5":"u5","Unit 6":"u6","Unit 7":"u7","Unit 8":"u8","Midterm":"mid","Final":"fin"};
+let pass={s:{}};try{pass=JSON.parse(localStorage.getItem("fi-passport"))||{s:{}};}catch(e){}
+function card(g){const p=pass.s&&pass.s[g.id];
+  return `<article class="card" style="--c:var(--${g.f})" data-f="${g.f}"><div class="band"><div class="u">${esc(g.unit)} · Day ${g.day}</div><div class="big" aria-hidden="true">${esc(g.big)}</div>${g.desk?'<span class="flag">DESK</span>':''}</div>
+  <div class="bd"><h3>${esc(g.name)}</h3><p>${esc(g.d)}</p><div class="tags">${g.modes.map(m=>`<span>${esc(m)}</span>`).join("")}</div>
+  ${p?`<div class="played">✓ Played ${p.n}×${p.best!=null&&p.of?` · best ${p.best}/${p.of}`:""}</div>`:""}
+  <a class="play" href="${g.url}" aria-label="Play ${esc(g.name)}">Play →</a></div></article>`;}
+const grid=document.getElementById("games");grid.innerHTML=GAMES.map(card).join("");
+const note=document.getElementById("filterNote");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const f=b.dataset.f;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
+  let n=0;grid.querySelectorAll(".card").forEach(c=>{const on=f==="all"||c.dataset.f===f;c.hidden=!on;if(on)n++;});
+  note.hidden=f==="all";note.textContent=f==="all"?"":`Showing ${n} game${n===1?"":"s"} for ${b.textContent}.`;});
+(()=>{const el=document.getElementById("today");
+  const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4},toD=s=>{const [m,d]=s.split(" ");return new Date(2027,MON[m],+d)};
+  let blk="a";try{const s=localStorage.getItem("fi-agenda-blk");if(s==="a"||s==="b")blk=s;}catch(e){}
+  function draw(){const now=new Date();now.setHours(0,0,0,0);
+    let i=ROWS.findIndex(r=>toD(r[blk==="a"?1:2])>=now);const done=i<0;if(done)i=ROWS.length-1;
+    const r=ROWS[i],d=toD(r[blk==="a"?1:2]),isToday=d.getTime()===now.getTime(),first=i===0&&!isToday;
     const ds=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-    const when=done?"Semester complete · last class":isToday?"Today in class":"Next class · "+ds;
+    const when=done?"Semester complete · last class":isToday?"Today in class":(first?"First day of class · ":"Next class · ")+ds;
+    const uk=UC[(r[3].match(/^(Unit \d|Midterm|Final)/)||[])[0]]||"accent";el.style.setProperty("--tc",`var(--${uk})`);
     el.innerHTML=`<div class="top"><span class="when">${when} · Day ${r[0]} of 45 · ${esc(r[3])}</span>
-      <span class="blk" role="group" aria-label="Your blocks"><button data-b="a" aria-pressed="${blk==="a"}">Blocks 1 &amp; 3</button><button data-b="b" aria-pressed="${blk==="b"}">Blocks 5 &amp; 7</button></span></div>
+      <span class="blk" role="group" aria-label="Your block"><button data-b="a" aria-pressed="${blk==="a"}">Block 1</button><button data-b="b" aria-pressed="${blk==="b"}">Blocks 5 &amp; 6</button></span></div>
       <h2>${esc(r[4])}</h2><p class="tgt"><b>Target:</b> ${esc(r[5])}</p>
-      <div class="acts"><a href="${r[7]}">Today's lesson, slides &amp; notes →</a>${r[6].map(g=>`<a class="g" href="${g[1]}">🎮 ${esc(g[0])}</a>`).join("")}<a href="/daily-agenda/">Daily Agenda</a></div>`;
-    el.querySelectorAll(".blk button").forEach(b=>b.onclick=()=>{ blk=b.dataset.b; try{localStorage.setItem("agenda-blk",blk);}catch(e){} draw(); });
-  }
-  draw(); })();
-(()=>{ const el=document.getElementById("newList"); if(el) el.textContent="Newest: "+NEWEST.map(u=>(GAMES.find(g=>g.url===u)||{}).name).filter(Boolean).join(", "); })();
+      <div class="acts"><a class="main" href="/lessons/day-${r[0]}/">Today's lesson, slides &amp; notes →</a>${r[6].map(g=>`<a href="${esc(g[1])}"${/^https?:/.test(g[1])?' target="_blank" rel="noopener"':''}>🎮 ${esc(g[0])}${/^https?:/.test(g[1])?' ↗':''}</a>`).join("")}<a href="/daily-agenda/">Daily Agenda</a></div>`;
+    el.querySelectorAll(".blk button").forEach(b=>b.onclick=()=>{blk=b.dataset.b;try{localStorage.setItem("fi-agenda-blk",blk);}catch(e){}draw();});}
+  draw();})();
 </script>
-
 <script src="/translate.js" defer></script>
 </body></html>
