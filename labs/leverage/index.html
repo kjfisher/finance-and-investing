@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leverage & Margin Calls · Finance &amp; Investing</title><meta name="description" content="Money Lab: how leverage magnifies gains and losses and triggers margin calls.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--ink:#131C2B;--muted:#556074;--bg:#F3F5F8;--card:#fff;--line:#D9DFE8;--chip:#E8EDF4;--night:#0C1626;--night2:#13233B;--up:#2FB57A;--gold:#F2B33D;--accent:#1D4E89;--a:#1D4E89;--b:#C2410C;
+ --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#E7ECF3;--muted:#9AA6B8;--bg:#0B111B;--card:#141C29;--line:#263142;--chip:#1C2636;--accent:#7FB0F0;--a:#7FB0F0;--b:#F59E5B;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}a{color:var(--accent)}
+.inner{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.top{background:linear-gradient(180deg,var(--night),var(--night2));color:#EEF3FA;padding:26px 0 22px;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+.top .inner{position:relative}.eyebrow{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9FB4CF}
+.top h1{font:800 clamp(30px,5vw,48px)/1.05 var(--display);margin:8px 0 8px}.top h1 .amp{color:#3FCF8E}.top p{margin:0;color:#C9D6E8;max-width:70ch}
+.crumb{font-size:14px;margin-bottom:6px}.crumb a{color:#9FB4CF}
+main{padding:20px 0 40px}
+.lab{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start}
+@media (max-width:820px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.panel h2{font:700 18px var(--display);margin:0 0 10px}
+.ctl{margin:0 0 14px}.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.ctl output{font:700 15px var(--mono);color:var(--accent)}
+.ctl input[type=range]{width:100%;height:34px;accent-color:var(--accent)}
+.ctl .hint{font-size:12px;color:var(--muted)}
+.who{font-weight:700}.who.a{color:var(--a)}.who.b{color:var(--b)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--chip);border-radius:12px;padding:10px 12px}.stat small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.stat b{font:700 clamp(18px,2.4vw,24px) var(--mono)}.stat.a b{color:var(--a)}.stat.b b{color:var(--b)}.stat.big{background:#11221A;color:#E6F6EE}.stat.big small{color:#9DD9BC}.stat.big b{color:#5EE0A3}
+.chart{position:relative;width:100%}.chart svg{display:block;width:100%;height:auto;touch-action:none}
+.tip{position:absolute;pointer-events:none;background:var(--night);color:#EEF3FA;border-radius:8px;padding:6px 9px;font:600 12px var(--mono);white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.legend{display:flex;gap:16px;font-size:13px;margin:4px 0 0}.legend>span:before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.insight{border-left:4px solid var(--gold);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:14px 0 0;font-size:15px}
+.record{margin-top:18px}.hdr{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin:0 0 10px}.hdr span{flex:1;min-width:140px;border-bottom:1px solid var(--muted);padding-bottom:2px}
+.record ol{margin:0;padding-left:22px}.record li{margin:0 0 12px}.record .ans{display:block;border-bottom:1px dashed var(--line);height:28px;margin-top:4px}
+.record .chk{font-size:13px;color:var(--muted)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.btns button{font:600 13px var(--body);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.src{font-size:12px;color:var(--muted);margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.card .band{padding:16px 18px;color:#fff}.card .band .big{font:800 30px var(--display)}.card .band small{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.card .body{padding:12px 18px 16px}.card h3{margin:0 0 4px;font:700 18px var(--display)}.card p{margin:0;color:var(--muted);font-size:14px}
+.pbtn{font:700 14px var(--body);background:var(--gold);color:#1A1405;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:14px}
+.ptitle{display:none}
+@page{size:letter;margin:0.5in}
+@media print{:root,:root:not([data-theme=light]){--ink:#000;--muted:#444;--bg:#fff;--card:#fff;--line:#bbb;--chip:#EEF1F5;--accent:#1D4E89;--a:#1D4E89;--b:#C2410C;--mix:#1F9D63;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.snav,.top,.btns,.no-print,details,.tip,.lab>section.panel:first-child{display:none!important}
+body{background:#fff;color:#000;font-size:11pt}main{padding:0}.inner{max-width:none;padding:0}
+.ptitle{display:block;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}.ptitle .hdr{margin:0 0 8px}.ptitle h1{font:800 22pt/1.1 var(--display);margin:2px 0}.ptitle .eyebrow{color:#444}.ptitle .set{font-size:10pt;margin:4px 0 0}.ptitle .set b{font-family:var(--mono)}
+.lab{display:block}.panel{border:1px solid #bbb;break-inside:avoid;padding:10px 12px}
+.stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.stat{padding:6px 8px;break-inside:avoid}.stat b{font-size:14pt}
+.stat.big{background:#E6F4EC;color:#000}.stat.big small{color:#1F5B3E}.stat.big b{color:#0F6B40}
+.chart svg{max-height:3.2in}.insight{break-inside:avoid;margin-top:8px}
+.years{grid-template-columns:repeat(9,1fr)}
+.record{break-before:page;margin-top:0}.record .ans{height:0.9in}
+.src{margin-top:8px}}
+
+.snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .snav{--sn-bg:#05080D}}
+:root[data-theme="dark"] .snav{--sn-bg:#05080D}
+.snav ul{list-style:none;margin:0 auto;padding:0 max(10px,env(safe-area-inset-left,0px));max-width:1120px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snav ul::-webkit-scrollbar{display:none}
+.snav li{flex:0 0 auto}
+@media (max-width:860px){.snav ul{padding-right:48px;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}}
+.snav a{display:block;padding:11px 10px;color:inherit;text-decoration:none;font:600 14px "Inter",system-ui,sans-serif;white-space:nowrap;border-bottom:3px solid transparent;opacity:.85}
+.snav a:hover{opacity:1;border-bottom-color:rgba(255,255,255,.35)}
+.snav a[aria-current="page"]{opacity:1;border-bottom-color:var(--sn-hi);color:#fff}
+.snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
+.snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#131C2B;padding:8px 12px;border-radius:0 0 8px 0}
+.snav .skip:focus{left:0}</style></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/warm-ups/">Warm-Ups</a></li><li><a href="/exit-tickets/">Exit Tickets</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><div id="main"><header class="top"><div class="inner"><div class="crumb"><a href="/">Home</a> › <a href="/labs/">Money Labs</a></div><div class="eyebrow">Unit 7 · Money Lab · Targets 7.4 · 7.5</div><h1>Leverage &amp; <span class="amp">Margin Calls</span></h1><p>Borrow to buy more stock, then move the market. See how leverage magnifies gains and losses, when the margin call comes, and when your money is gone.</p><button class="pbtn" onclick="window.print()">🖨️ Print / Save as PDF</button></div></header><div class="ptitle"><div class="hdr"><span>Name (First + Last initial):</span><span>Block:</span><span>Caddy #:</span></div><div class="eyebrow">Unit 7 · Money Lab · Targets 7.4 · 7.5</div><h1>Leverage &amp; Margin Calls</h1><p class="set">Settings used: <span class="setv"></span></p></div>
+<main><div class="inner"><div class="lab">
+<section class="panel"><h2>Your position</h2>
+<div class="ctl"><label for="eq"><span>Your own money</span> <output id="eq-o"></output></label><input type="range" id="eq" min="1000" max="50000" step="1000" value="10000"></div>
+<div class="ctl"><label for="lv"><span>Leverage</span> <output id="lv-o"></output></label><input type="range" id="lv" min="1" max="25" step="0.5" value="2"><div class="hint">2× = you borrow as much as you put in. Regular margin accounts usually start at no more than 2×.</div></div>
+<div class="ctl"><label for="mm"><span>Maintenance margin</span> <output id="mm-o"></output></label><input type="range" id="mm" min="25" max="50" step="5" value="25"><div class="hint">FINRA minimum is 25%; many brokers require 30% or more.</div></div>
+<h2 style="margin-top:6px">The market</h2>
+<div class="ctl"><label for="mv"><span>Stock price change</span> <output id="mv-o"></output></label><input type="range" id="mv" min="-60" max="60" step="1" value="-20"></div>
+<div class="btns"><button data-p="1">2×, stock −20%</button><button data-p="2">Archegos-style: 5×, −20%</button><button data-p="3">LTCM-style: 25×, −4%</button><button data-p="4">No leverage</button></div>
+<details><summary>How the lab calculates</summary><p class="chk">Position = your money × leverage; loan = position − your money. After the price change, equity = new position value − loan. A margin call happens when equity ÷ position value falls below the maintenance margin. Interest on the loan is left out to keep the math simple (it would make results worse).</p></details>
+</section>
+<section>
+<div class="stats">
+<div class="stat"><small>You control</small><b id="ps"></b><small id="ps2"></small></div>
+<div class="stat a"><small>Your money now</small><b id="eqv"></b><small id="eq2"></small></div>
+<div class="stat b"><small>Without leverage</small><b id="nl"></b><small id="nl2"></small></div>
+<div class="stat big" id="statbox"><small>Status</small><b id="stt"></b><small id="stt2"></small></div>
+</div>
+<div class="stats"><div class="stat"><small>Margin call if the stock falls</small><b id="mc"></b></div><div class="stat"><small>All your money gone if it falls</small><b id="wo"></b></div><div class="stat"><small>Each 1% stock move changes your money by</small><b id="mult"></b></div></div>
+<div class="panel"><div class="chart" id="ch"></div><div class="legend"><span style="color:var(--a)">With leverage</span><span style="color:var(--b)">No leverage</span></div></div>
+<p class="insight" id="ins"></p>
+</section></div>
+<section class="panel overview"><div class="eyebrow" style="color:var(--muted)">Expert overview · read on the website before or after the lab</div><h2>Leverage, margin and margin calls</h2>
+<div class="ovgrid"><div class="ovtext"><h3>Leverage means borrowed money.</h3><p>Leverage lets you control more investments than your own money could buy. If you have $10,000 and borrow $10,000, you control $20,000 of stock: that is 2× leverage. Every move in the stock now hits your money twice as hard, in both directions.</p><h3>Buying on margin.</h3><p>Brokers lend money to customers through a <b>margin account</b>, and the stocks you buy serve as collateral. Under the Federal Reserve's Regulation T, you can usually borrow up to 50% of the purchase price of a stock, which limits regular investors to about 2× at the start. You also pay interest on the loan, which lowers your return even when nothing goes wrong.</p><h3>The margin call.</h3><p>Your <b>equity</b> is what you would have left if you sold everything and repaid the loan. FINRA rules require equity to stay at least 25% of the account's value (many brokers require more). If a drop pushes you below that <b>maintenance margin</b>, the broker issues a <b>margin call</b>: add cash or stock right away, or the broker can sell your investments for you, often at the worst moment, without asking first.</p><h3>Losses bigger than your money.</h3><p>With enough leverage, a modest drop can wipe out your equity. At 5× leverage, a 20% fall erases everything you put in. A bigger fall means you owe the broker money even after every share is sold.</p><h3>When it happened for real.</h3><p>In March 2021, the family office Archegos Capital Management used swaps (a form of leverage) at several banks to control far more stock than its own money. When some holdings fell, it could not meet the banks' margin calls. The banks' fire sales pushed prices down further, and banks lost about $10 billion in total. In 1998, the hedge fund Long-Term Capital Management lost over 90% of its capital on highly leveraged bets and needed a $3.6 billion rescue organized by the New York Fed.</p><h3>The takeaway.</h3><p>Leverage does not change how good an investment is; it only magnifies the result. It turns normal ups and downs into forced selling. For most investors, the safest amount of leverage is none.</p></div><aside class="terms"><h3>Key terms</h3><dl><dt>Leverage</dt><dd>Using borrowed money to control a bigger position.</dd><dt>Margin account</dt><dd>Brokerage account that lets you borrow against your investments.</dd><dt>Equity</dt><dd>Position value minus the loan; what's really yours.</dd><dt>Maintenance margin</dt><dd>Minimum equity as a percent of the account (at least 25% under FINRA rules).</dd><dt>Margin call</dt><dd>Demand to add money when equity falls too low.</dd><dt>Forced liquidation</dt><dd>The broker selling your holdings to repay the loan.</dd></dl></aside></div><p class="src">Sources: SEC Investor.gov, “Understanding Margin Accounts” (Investor Bulletin); FINRA Rule 4210 and “Purchasing on Margin”; The TRADE, “The collapse of Archegos Capital Management” (2021); U.S. GAO letter on LTCM (GGD-00-67R, 2000).</p></section>
+<section class="panel record"><h2>Lab record</h2><div class="hdr"><span>Name (First + Last initial):</span><span>Block:</span><span>Caddy #:</span></div>
+<p class="chk">Use the sliders to answer. Write answers here, in Notability, or on the printed page. To save a PDF, choose Print, then “Save as PDF” (on iPad: Share › Print, then pinch out on the preview).</p><ol><li>Click <b>2×, stock −20%</b>. What is your return on your own money? Now change the stock move to +20%. Compare both with no leverage.<span class="ans"></span></li><li>At 2× leverage and 25% maintenance margin, how far can the stock fall before a margin call? What happens if you raise the maintenance margin to 40%?<span class="ans"></span></li><li>Click <b>Archegos-style</b>. What happened to your money after a 20% drop? Why did a normal-sized drop cause a disaster?<span class="ans"></span></li><li>Make the Call: “Borrowing to invest doubles your profits, so it's a smart move.” Agree, disagree or partly? Use two numbers from the lab and one fact from the expert overview.<span class="ans"></span></li></ol>
+<div class="btns no-print"><button onclick="window.print()">🖨️ Print / Save as PDF</button></div></section>
+<p class="src">Built for Finance &amp; Investing (D214). All positions are made-up examples; Archegos and LTCM presets only echo the leverage in the Unit 7 cases.</p>
+</div></main>
+<style>.overview{margin-top:18px}.overview h2{font-size:22px}.ovgrid{display:grid;grid-template-columns:1fr 280px;gap:22px}@media (max-width:820px){.ovgrid{grid-template-columns:1fr}}
+.ovtext h3{font:700 16px var(--display);margin:14px 0 4px}.ovtext p{margin:0 0 8px;max-width:68ch}.terms{background:var(--chip);border-radius:12px;padding:12px 14px;align-self:start}.terms h3{margin:0 0 6px;font:700 15px var(--display)}
+.terms dt{font-weight:700;margin-top:8px;font-size:14px}.terms dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
+@media print{.overview{display:none!important}}</style>
+<script>
+const $=s=>document.querySelector(s);
+const money=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)).toLocaleString("en-US");
+const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:1)+"M":v>=1e4?"$"+Math.round(v/1e3)+"K":v>=1e3?"$"+(v/1e3).toFixed(v%1000?1:0)+"K":"$"+Math.round(v);
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,1.2,1.6,2,2.4,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p;}
+function chart(el,xs,series,xlab,opt){opt=opt||{}; // series:[{name,color,ys}]
+  const W=720,H=330,L=58,R=28,T=14,B=40,ymin=opt.ymin||0,ymax=opt.ymax||niceMax(Math.max(...series.flatMap(s=>s.ys))),tf=opt.tick||short,vf=opt.val||money;
+  const x=i=>L+(W-L-R)*(xs.length<2?0:i/(xs.length-1)),y=v=>T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));
+  let g="";for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${tf(v)}</text>`;}
+  const step=Math.max(1,Math.ceil(xs.length/9));xs.forEach((a,i)=>{if(i%step==0||i==xs.length-1)g+=`<text x="${x(i)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--muted)">${a}</text>`;});
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">${xlab}</text>`;
+  series.forEach(s=>{g+=`<polyline fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" points="${s.ys.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;});
+  (opt.hlines||[]).forEach(h=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(h.v)}" y2="${y(h.v)}" stroke="${h.color}" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-R-4}" y="${y(h.v)-5}" text-anchor="end" font-size="12" font-weight="700" fill="${h.color}">${h.label}</text>`;});
+  (opt.pts||[]).forEach(p=>{g+=`<circle cx="${x(p.i)}" cy="${y(p.v)}" r="8" fill="${p.color}" stroke="var(--card)" stroke-width="2"/>`+(p.label?`<text x="${x(p.i)+11}" y="${y(p.v)+4}" font-size="12" font-weight="700" fill="${p.color}">${p.label}</text>`:"");});
+  if(opt.mark!=null&&opt.mark>=0&&opt.mark<xs.length)series.forEach(s=>{g+=`<circle cx="${x(opt.mark)}" cy="${y(s.ys[opt.mark])}" r="6" fill="${s.color}" stroke="var(--card)" stroke-width="2"/>`;});
+  g+=`<line id="cur" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of balances by ${xlab.toLowerCase()}">${g}</svg><div class="tip"></div>`;
+  const svg=el.querySelector("svg"),tip=el.querySelector(".tip"),cur=svg.querySelector("#cur");
+  const move=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let i=Math.round((px-L)/(W-L-R)*(xs.length-1));i=Math.max(0,Math.min(xs.length-1,i));
+    cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));cur.setAttribute("visibility","visible");
+    tip.innerHTML=`${xlab} ${xs[i]}<br>`+series.map(s=>`<span style="color:${s.tip||s.color}">${s.name}: ${vf(s.ys[i])}</span>`).join("<br>");
+    tip.style.display="block";tip.style.left=(x(i)/W*r.width)+"px";tip.style.top=(Math.min(...series.map(s=>y(s.ys[i])))/H*r.height)+"px";};
+  svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);svg.addEventListener("pointerleave",()=>{tip.style.display="none";cur.setAttribute("visibility","hidden");});
+}
+function settings(){const parts=[...document.querySelectorAll(".lab .ctl")].map(c=>{const l=c.querySelector("label span"),o=c.querySelector("output"),p=c.querySelector("[aria-pressed=true]");return l?l.textContent.trim()+": "+(o&&o.textContent?o.textContent:p?p.textContent:""):"";}).filter(Boolean);const e=document.querySelector(".setv");if(e)e.innerHTML=parts.map(t=>{const k=t.lastIndexOf(": ");return t.slice(0,k)+" <b>"+t.slice(k+2)+"</b>";}).join(" · ");}
+window.addEventListener("beforeprint",settings);["input","click"].forEach(t=>document.addEventListener(t,()=>setTimeout(settings,0)));window.addEventListener("load",settings);
+function bind(ids,fmt,run){ids.forEach(id=>{const i=$("#"+id),o=$("#"+id+"-o");const f=()=>{o.textContent=fmt[id](+i.value);run();};i.addEventListener("input",f);o.textContent=fmt[id](+i.value);});run();}
+function preset(vals,run,fmt){for(const k in vals){const i=$("#"+k);i.value=vals[k];$("#"+k+"-o").textContent=fmt[k](+i.value);}run();}
+
+const fmt={eq:v=>money(v),lv:v=>v.toFixed(1)+"×",mm:v=>v+"%",mv:v=>(v>0?"+":"")+v+"%"};
+const sm=v=>(v<0?"−":"")+short(Math.abs(v));
+function run(){const E=+$("#eq").value,L=+$("#lv").value,m=$("#mm").value/100,mv=$("#mv").value/100,P=E*L,D=P-E,V=P*(1+mv),Q=V-D,ret=Q/E-1;
+ $("#ps").textContent=money(P);$("#ps2").textContent=D>0?"borrowed "+money(D):"no loan";
+ $("#eqv").textContent=money(Q);$("#eq2").textContent=(ret>=0?"+":"−")+Math.abs(ret*100).toFixed(1)+"% on your money";
+ $("#nl").textContent=money(E*(1+mv));$("#nl2").textContent=(mv>=0?"+":"−")+Math.abs(mv*100).toFixed(0)+"%";
+ const mcDrop=D>0?1-D/(P*(1-m)):1,woDrop=D>0?1/L:1;
+ $("#mc").textContent=D<=0?"never (no loan)":mcDrop<=0?"right away":"−"+(mcDrop*100).toFixed(1)+"%";$("#wo").textContent=D>0?"−"+(woDrop*100).toFixed(1)+"%":"−100%";$("#mult").textContent=L.toFixed(1)+"%";
+ const box=$("#statbox"),st=$("#stt"),s2=$("#stt2");let ins;
+ if(Q<=0){st.textContent="Wiped out";st.style.color="#FF9A8A";s2.textContent=Q<0?"you owe the broker "+money(-Q):"nothing left";
+  ins=`A ${Math.abs(mv*100).toFixed(0)}% drop on ${L.toFixed(1)}× leverage erased <b>all ${money(E)}</b> of your money${Q<0?` and left you owing <b>${money(-Q)}</b>`:""}. Without leverage you would still have ${money(E*(1+mv))}.`;}
+ else if(D>0&&Q/V<m){const need=m*V-Q;st.textContent="Margin call";st.style.color="#F2C14E";s2.textContent="add "+money(need)+" or be sold out";
+  ins=`Your equity is only ${(Q/V*100).toFixed(1)}% of the account, below the ${(m*100).toFixed(0)}% minimum. The broker demands <b>${money(need)}</b> now. If you can't pay, it sells your shares at today's low price and you lock in the loss.`;}
+ else{st.textContent="OK";st.style.color="";s2.textContent=D>0?"equity "+(Q/V*100).toFixed(1)+"% of account":"no loan, no margin call";
+  ins=D>0?`Leverage multiplied the stock's ${(mv<0?"−":"+")+Math.abs(mv*100).toFixed(0)}% move into <b>${(ret>=0?"+":"−")+Math.abs(ret*100).toFixed(1)}%</b> on your money. A margin call would come if the stock fell ${(mcDrop*100).toFixed(1)}% from where you bought.`+(L>2?" (Regular margin accounts limit you to about 2× when you buy; more leverage takes special accounts or derivatives.)":""):"With no loan, your money moves exactly with the stock, and no one can force you to sell.";}
+ if(D>0&&mcDrop<=0&&Q>0)ins+=" At this much leverage your equity starts below the maintenance margin, so a broker would demand more money right away.";$("#ins").innerHTML=ins;
+ const xs=[],A=[],B=[];for(let k=-60;k<=60;k+=2){xs.push((k>0?"+":k<0?"−":"")+Math.abs(k)+"%");A.push(P*(1+k/100)-D);B.push(E*(1+k/100));}
+ const lo=Math.min(...A,0),hi=Math.max(...A,...B);let ymin=0,ymax=niceMax(hi);{const raw=(hi-lo)/4,p=Math.pow(10,Math.floor(Math.log10(raw)));for(const m of[1,2,2.5,5,10,20,25,50]){const st=m*p,y0=Math.floor(lo/st)*st;if(y0+4*st>=hi){ymin=y0;ymax=y0+4*st;break;}}}
+ const i=Math.round((mv*100+60)/2);
+ chart($("#ch"),xs,[{name:"With leverage",color:"var(--a)",tip:"#9CC3F5",ys:A},{name:"No leverage",color:"var(--b)",tip:"#F8B37D",ys:B}],"Stock price change",{ymin,ymax,tick:sm,val:v=>(v<0?"−":"")+money(Math.abs(v)),mark:i,hlines:[{v:0,color:"var(--muted)",label:"$0: wiped out"}]});}
+bind(["eq","lv","mm","mv"],fmt,run);
+const P={1:{eq:10000,lv:2,mm:25,mv:-20},2:{eq:10000,lv:5,mm:25,mv:-20},3:{eq:10000,lv:25,mm:25,mv:-4},4:{eq:10000,lv:1,mm:25,mv:-20}};
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>preset(P[b.dataset.p],run,fmt));
+</script></div><script src="/translate.js" defer></script>
+</body></html>
