@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order Types: Flash Crash Replay · Finance &amp; Investing</title><meta name="description" content="Money Lab: replay a flash crash and see how market, limit and stop orders fill.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--ink:#131C2B;--muted:#556074;--bg:#F3F5F8;--card:#fff;--line:#D9DFE8;--chip:#E8EDF4;--night:#0C1626;--night2:#13233B;--up:#2FB57A;--gold:#F2B33D;--accent:#1D4E89;--a:#1D4E89;--b:#C2410C;
+ --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#E7ECF3;--muted:#9AA6B8;--bg:#0B111B;--card:#141C29;--line:#263142;--chip:#1C2636;--accent:#7FB0F0;--a:#7FB0F0;--b:#F59E5B;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}a{color:var(--accent)}
+.inner{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.top{background:linear-gradient(180deg,var(--night),var(--night2));color:#EEF3FA;padding:26px 0 22px;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+.top .inner{position:relative}.eyebrow{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9FB4CF}
+.top h1{font:800 clamp(30px,5vw,48px)/1.05 var(--display);margin:8px 0 8px}.top h1 .amp{color:#3FCF8E}.top p{margin:0;color:#C9D6E8;max-width:70ch}
+.crumb{font-size:14px;margin-bottom:6px}.crumb a{color:#9FB4CF}
+main{padding:20px 0 40px}
+.lab{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start}
+@media (max-width:820px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.panel h2{font:700 18px var(--display);margin:0 0 10px}
+.ctl{margin:0 0 14px}.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.ctl output{font:700 15px var(--mono);color:var(--accent)}
+.ctl input[type=range]{width:100%;height:34px;accent-color:var(--accent)}
+.ctl .hint{font-size:12px;color:var(--muted)}
+.who{font-weight:700}.who.a{color:var(--a)}.who.b{color:var(--b)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--chip);border-radius:12px;padding:10px 12px}.stat small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.stat b{font:700 clamp(18px,2.4vw,24px) var(--mono)}.stat.a b{color:var(--a)}.stat.b b{color:var(--b)}.stat.big{background:#11221A;color:#E6F6EE}.stat.big small{color:#9DD9BC}.stat.big b{color:#5EE0A3}
+.chart{position:relative;width:100%}.chart svg{display:block;width:100%;height:auto;touch-action:none}
+.tip{position:absolute;pointer-events:none;background:var(--night);color:#EEF3FA;border-radius:8px;padding:6px 9px;font:600 12px var(--mono);white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.legend{display:flex;gap:16px;font-size:13px;margin:4px 0 0}.legend>span:before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.insight{border-left:4px solid var(--gold);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:14px 0 0;font-size:15px}
+.record{margin-top:18px}.hdr{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin:0 0 10px}.hdr span{flex:1;min-width:140px;border-bottom:1px solid var(--muted);padding-bottom:2px}
+.record ol{margin:0;padding-left:22px}.record li{margin:0 0 12px}.record .ans{display:block;border-bottom:1px dashed var(--line);height:28px;margin-top:4px}
+.record .chk{font-size:13px;color:var(--muted)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.btns button{font:600 13px var(--body);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.src{font-size:12px;color:var(--muted);margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.card .band{padding:16px 18px;color:#fff}.card .band .big{font:800 30px var(--display)}.card .band small{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.card .body{padding:12px 18px 16px}.card h3{margin:0 0 4px;font:700 18px var(--display)}.card p{margin:0;color:var(--muted);font-size:14px}
+.pbtn{font:700 14px var(--body);background:var(--gold);color:#1A1405;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:14px}
+.ptitle{display:none}
+@page{size:letter;margin:0.5in}
+@media print{:root,:root:not([data-theme=light]){--ink:#000;--muted:#444;--bg:#fff;--card:#fff;--line:#bbb;--chip:#EEF1F5;--accent:#1D4E89;--a:#1D4E89;--b:#C2410C;--mix:#1F9D63;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.snav,.top,.btns,.no-print,details,.tip,.lab>section.panel:first-child{display:none!important}
+body{background:#fff;color:#000;font-size:11pt}main{padding:0}.inner{max-width:none;padding:0}
+.ptitle{display:block;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}.ptitle .hdr{margin:0 0 8px}.ptitle h1{font:800 22pt/1.1 var(--display);margin:2px 0}.ptitle .eyebrow{color:#444}.ptitle .set{font-size:10pt;margin:4px 0 0}.ptitle .set b{font-family:var(--mono)}
+.lab{display:block}.panel{border:1px solid #bbb;break-inside:avoid;padding:10px 12px}
+.stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.stat{padding:6px 8px;break-inside:avoid}.stat b{font-size:14pt}
+.stat.big{background:#E6F4EC;color:#000}.stat.big small{color:#1F5B3E}.stat.big b{color:#0F6B40}
+.chart svg{max-height:3.2in}.insight{break-inside:avoid;margin-top:8px}
+.years{grid-template-columns:repeat(9,1fr)}
+.record{break-before:page;margin-top:0}.record .ans{height:0.9in}
+.src{margin-top:8px}}
+
+.snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .snav{--sn-bg:#05080D}}
+:root[data-theme="dark"] .snav{--sn-bg:#05080D}
+.snav ul{list-style:none;margin:0 auto;padding:0 max(10px,env(safe-area-inset-left,0px));max-width:1120px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snav ul::-webkit-scrollbar{display:none}
+.snav li{flex:0 0 auto}
+@media (max-width:860px){.snav ul{padding-right:48px;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}}
+.snav a{display:block;padding:11px 10px;color:inherit;text-decoration:none;font:600 14px "Inter",system-ui,sans-serif;white-space:nowrap;border-bottom:3px solid transparent;opacity:.85}
+.snav a:hover{opacity:1;border-bottom-color:rgba(255,255,255,.35)}
+.snav a[aria-current="page"]{opacity:1;border-bottom-color:var(--sn-hi);color:#fff}
+.snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
+.snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#131C2B;padding:8px 12px;border-radius:0 0 8px 0}
+.snav .skip:focus{left:0}</style></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/warm-ups/">Warm-Ups</a></li><li><a href="/exit-tickets/">Exit Tickets</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><div id="main"><header class="top"><div class="inner"><div class="crumb"><a href="/">Home</a> › <a href="/labs/">Money Labs</a></div><div class="eyebrow">Unit 2 · Money Lab · Targets 2.1 · 2.2</div><h1>Order Types: <span class="amp">Flash Crash</span> Replay</h1><p>Replay a made-up stock minute by minute through a crash shaped like May 6, 2010. Pick an order type, set your prices, and see when (and whether) it fills.</p><button class="pbtn" onclick="window.print()">🖨️ Print / Save as PDF</button></div></header><div class="ptitle"><div class="hdr"><span>Name (First + Last initial):</span><span>Block:</span><span>Caddy #:</span></div><div class="eyebrow">Unit 2 · Money Lab · Targets 2.1 · 2.2</div><h1>Order Types: Flash Crash Replay</h1><p class="set">Settings used: <span class="setv"></span></p></div>
+<main><div class="inner"><div class="lab">
+<section class="panel"><h2>Your order</h2>
+<p class="chk" style="margin-top:0">You own <b>100 shares</b> of made-up stock ACME, worth $60.00 at 2:30 p.m.</p>
+<div class="ctl"><label><span>Order type</span></label><div class="btns" role="group" aria-label="Order type" id="ot">
+<button data-t="hold" aria-pressed="false">No order (hold)</button><button data-t="market" aria-pressed="false">Market sell</button><button data-t="limit" aria-pressed="false">Limit sell</button><button data-t="stop" aria-pressed="true">Stop-loss</button><button data-t="stoplimit" aria-pressed="false">Stop-limit</button></div></div>
+<div id="c-when"><div class="ctl"><label for="tm"><span>You send the order at</span> <output id="tm-o"></output></label><input type="range" id="tm" min="0" max="40" step="1" value="0"><div class="hint">Orders above are sent at this minute.</div></div></div>
+<div id="c-stop"><div class="ctl"><label for="sp"><span>Stop price</span> <output id="sp-o"></output></label><input type="range" id="sp" min="40" max="59.5" step="0.5" value="55"><div class="hint">Triggers when ACME trades at or below this price.</div></div></div>
+<div id="c-lim"><div class="ctl"><label for="lp"><span>Limit price</span> <output id="lp-o"></output></label><input type="range" id="lp" min="36" max="60" step="0.5" value="54"><div class="hint">Sell only at this price or higher.</div></div></div>
+<div class="btns"><button data-p="1">Stop-loss at $55</button><button data-p="2">Panic market sell at 2:46</button><button data-p="3">Stop-limit $55 / $54</button></div>
+<details><summary>How the replay works</summary><p class="chk">Prices are made up, one per minute, shaped like the real May 6, 2010 crash. A market order fills at that minute's price. A stop triggers at the first minute ACME is at or below the stop, then fills at the <b>next</b> minute's price, because in a fast market the next buyer is lower. A limit sell fills at the first minute ACME is at or above the limit. Orders still open at 3:10 do not fill.</p></details>
+</section>
+<section>
+<div class="stats">
+<div class="stat a"><small>Your order</small><b id="st"></b><small id="st2"></small></div>
+<div class="stat"><small>Fill price</small><b id="fp"></b><small id="fp2"></small></div>
+<div class="stat"><small>Value of 100 shares at 3:10</small><b id="hv"></b><small>if you just held</small></div>
+<div class="stat big"><small>Your result vs. holding</small><b id="rv"></b><small id="rv2"></small></div>
+</div>
+<div class="panel"><div class="chart" id="ch"></div><div class="legend"><span style="color:var(--ink)">ACME price</span><span style="color:var(--b)">stop</span><span style="color:var(--a)">limit</span><span style="color:var(--mix)">your fill</span></div></div>
+<p class="insight" id="ins"></p>
+</section></div>
+<section class="panel overview"><div class="eyebrow" style="color:var(--muted)">Expert overview · read on the website before or after the lab</div><h2>Market, limit and stop orders</h2>
+<div class="ovgrid"><div class="ovtext"><h3>An order is an instruction.</h3><p>When you buy or sell a stock, you are not trading with the company. You send an order to a broker, and the broker matches it with another investor on an exchange. The type of order you choose decides two things: <b>what price</b> you get and <b>whether</b> your trade happens at all. No order type guarantees both.</p><h3>Market order: speed first.</h3><p>A market order says, “Trade right now at the best price available.” It almost always fills, but you do not control the price. In a calm market the price is very close to the last trade. In a fast-falling market, the next available buyer may be far below the price you saw on the screen.</p><h3>Limit order: price first.</h3><p>A sell limit order says, “Sell only at this price or higher.” (A buy limit says “this price or lower.”) You will never get a worse price than your limit, but if the stock never reaches it, your order simply sits there and never fills.</p><h3>Stop order: a trigger.</h3><p>A stop-loss order (sell stop) waits until the stock falls to your stop price, then turns into a <b>market order</b>. It is meant to limit losses, but once it triggers it sells at whatever price is available next, which can be well below the stop. A <b>stop-limit</b> order turns into a limit order instead: it protects your price, but it may not sell at all.</p><h3>May 6, 2010: the Flash Crash.</h3><p>At about 2:41 p.m. Eastern time, U.S. stock prices began falling extremely fast. Within minutes, major stock indexes were down about 5–6% on top of earlier losses, and some individual stocks traded for as little as a penny while others traded as high as $100,000. By about 3:00 p.m., most prices had recovered. More than 20,000 trades at extreme prices were later canceled. Investors whose stop orders triggered during those minutes often sold near the bottom, just before prices bounced back.</p><h3>What changed afterward.</h3><p>Regulators studied the crash and added new safeguards, including rules that briefly pause trading in a single stock when its price moves too far, too fast. These pauses work like circuit breakers for one stock and give buyers time to return. The lesson for investors still stands: choose your order type on purpose, and know what it can and cannot promise.</p></div><aside class="terms"><h3>Key terms</h3><dl><dt>Market order</dt><dd>Fills right away at the best available price; price not guaranteed.</dd><dt>Limit order</dt><dd>Fills only at your price or better; fill not guaranteed.</dd><dt>Stop-loss (stop) order</dt><dd>Becomes a market order when the stop price is reached.</dd><dt>Stop-limit order</dt><dd>Becomes a limit order when the stop price is reached.</dd><dt>Slippage</dt><dd>The gap between the price you expected and the price you got.</dd><dt>Liquidity</dt><dd>How easily you can trade without moving the price; it disappears in a panic.</dd><dt>Circuit breaker</dt><dd>An automatic trading pause after a big, fast move.</dd></dl></aside></div><p class="src">Sources: CFTC and SEC, “Findings Regarding the Market Events of May 6, 2010” (Sept. 30, 2010); SEC Investor.gov, “Types of Orders.”</p></section>
+<section class="panel record"><h2>Lab record</h2><div class="hdr"><span>Name (First + Last initial):</span><span>Block:</span><span>Caddy #:</span></div>
+<p class="chk">Use the sliders to answer. Write answers here, in Notability, or on the printed page. To save a PDF, choose Print, then “Save as PDF” (on iPad: Share › Print, then pinch out on the preview).</p><ol><li>Click <b>Stop-loss at $55</b>. When did the stop trigger, and what price did the shares actually sell for? Why is that lower than $55?<span class="ans"></span></li><li>Click <b>Panic market sell at 2:46</b>. How much less did you get than if you had just held until 3:10?<span class="ans"></span></li><li>Click <b>Stop-limit $55 / $54</b>. When did it sell, and at what price? What is the risk of a stop-limit if the price never comes back?<span class="ans"></span></li><li>Make the Call: a friend says, “Always put a stop-loss on every stock. It protects you.” Agree, disagree or partly? Use two numbers from the replay and one fact from the expert overview on the lab page.<span class="ans"></span></li></ol>
+<div class="btns no-print"><button onclick="window.print()">🖨️ Print / Save as PDF</button></div></section>
+<p class="src">Built for Finance &amp; Investing (D214). ACME and its prices are made up; the timing (2:41 to about 3:00 p.m.) follows the CFTC/SEC report on May 6, 2010.</p>
+</div></main>
+<style>.overview{margin-top:18px}.overview h2{font-size:22px}.ovgrid{display:grid;grid-template-columns:1fr 280px;gap:22px}@media (max-width:820px){.ovgrid{grid-template-columns:1fr}}
+.ovtext h3{font:700 16px var(--display);margin:14px 0 4px}.ovtext p{margin:0 0 8px;max-width:68ch}.terms{background:var(--chip);border-radius:12px;padding:12px 14px;align-self:start}.terms h3{margin:0 0 6px;font:700 15px var(--display)}
+.terms dt{font-weight:700;margin-top:8px;font-size:14px}.terms dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
+@media print{.overview{display:none!important}}</style>
+<style>:root{--mix:#1F9D63}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mix:#4ADE9A}}.btns button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}</style>
+<script>
+const $=s=>document.querySelector(s);
+const money=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)).toLocaleString("en-US");
+const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:1)+"M":v>=1e4?"$"+Math.round(v/1e3)+"K":v>=1e3?"$"+(v/1e3).toFixed(v%1000?1:0)+"K":"$"+Math.round(v);
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,1.2,1.6,2,2.4,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p;}
+function chart(el,xs,series,xlab,opt){opt=opt||{}; // series:[{name,color,ys}]
+  const W=720,H=330,L=58,R=28,T=14,B=40,ymin=opt.ymin||0,ymax=opt.ymax||niceMax(Math.max(...series.flatMap(s=>s.ys))),tf=opt.tick||short,vf=opt.val||money;
+  const x=i=>L+(W-L-R)*(xs.length<2?0:i/(xs.length-1)),y=v=>T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));
+  let g="";for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${tf(v)}</text>`;}
+  const step=Math.max(1,Math.ceil(xs.length/9));xs.forEach((a,i)=>{if(i%step==0||i==xs.length-1)g+=`<text x="${x(i)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--muted)">${a}</text>`;});
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">${xlab}</text>`;
+  series.forEach(s=>{g+=`<polyline fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" points="${s.ys.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;});
+  (opt.hlines||[]).forEach(h=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(h.v)}" y2="${y(h.v)}" stroke="${h.color}" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-R-4}" y="${y(h.v)-5}" text-anchor="end" font-size="12" font-weight="700" fill="${h.color}">${h.label}</text>`;});
+  (opt.pts||[]).forEach(p=>{g+=`<circle cx="${x(p.i)}" cy="${y(p.v)}" r="8" fill="${p.color}" stroke="var(--card)" stroke-width="2"/>`+(p.label?`<text x="${x(p.i)+11}" y="${y(p.v)+4}" font-size="12" font-weight="700" fill="${p.color}">${p.label}</text>`:"");});
+  if(opt.mark!=null&&opt.mark>=0&&opt.mark<xs.length)series.forEach(s=>{g+=`<circle cx="${x(opt.mark)}" cy="${y(s.ys[opt.mark])}" r="6" fill="${s.color}" stroke="var(--card)" stroke-width="2"/>`;});
+  g+=`<line id="cur" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of balances by ${xlab.toLowerCase()}">${g}</svg><div class="tip"></div>`;
+  const svg=el.querySelector("svg"),tip=el.querySelector(".tip"),cur=svg.querySelector("#cur");
+  const move=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let i=Math.round((px-L)/(W-L-R)*(xs.length-1));i=Math.max(0,Math.min(xs.length-1,i));
+    cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));cur.setAttribute("visibility","visible");
+    tip.innerHTML=`${xlab} ${xs[i]}<br>`+series.map(s=>`<span style="color:${s.tip||s.color}">${s.name}: ${vf(s.ys[i])}</span>`).join("<br>");
+    tip.style.display="block";tip.style.left=(x(i)/W*r.width)+"px";tip.style.top=(Math.min(...series.map(s=>y(s.ys[i])))/H*r.height)+"px";};
+  svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);svg.addEventListener("pointerleave",()=>{tip.style.display="none";cur.setAttribute("visibility","hidden");});
+}
+function settings(){const parts=[...document.querySelectorAll(".lab .ctl")].map(c=>{const l=c.querySelector("label span"),o=c.querySelector("output"),p=c.querySelector("[aria-pressed=true]");return l?l.textContent.trim()+": "+(o&&o.textContent?o.textContent:p?p.textContent:""):"";}).filter(Boolean);const e=document.querySelector(".setv");if(e)e.innerHTML=parts.map(t=>{const k=t.lastIndexOf(": ");return t.slice(0,k)+" <b>"+t.slice(k+2)+"</b>";}).join(" · ");}
+window.addEventListener("beforeprint",settings);["input","click"].forEach(t=>document.addEventListener(t,()=>setTimeout(settings,0)));window.addEventListener("load",settings);
+function bind(ids,fmt,run){ids.forEach(id=>{const i=$("#"+id),o=$("#"+id+"-o");const f=()=>{o.textContent=fmt[id](+i.value);run();};i.addEventListener("input",f);o.textContent=fmt[id](+i.value);});run();}
+function preset(vals,run,fmt){for(const k in vals){const i=$("#"+k);i.value=vals[k];$("#"+k+"-o").textContent=fmt[k](+i.value);}run();}
+
+const PX=[60.00,59.85,59.90,59.70,59.60,59.45,59.30,59.20,59.05,58.95,58.90,57.80,55.90,53.20,49.60,44.10,39.50,38.00,41.20,46.50,50.80,53.40,55.00,56.10,56.90,57.50,57.90,58.20,58.40,58.60,58.80,58.85,58.95,59.00,59.05,59.10,59.05,59.15,59.20,59.25,59.30];
+const T=i=>{const m=30+i;return (m<60?"2:"+String(m).padStart(2,"0"):"3:"+String(m-60).padStart(2,"0"));};
+const usd=v=>"$"+v.toFixed(2);let typ="stop";
+const fmt={tm:v=>T(v)+" p.m.",sp:v=>usd(v),lp:v=>usd(v)};
+function show(){$("#c-when").style.display=(typ=="market"||typ=="limit")?"":"none";$("#c-stop").style.display=(typ=="stop"||typ=="stoplimit")?"":"none";$("#c-lim").style.display=(typ=="limit"||typ=="stoplimit")?"":"none";
+ document.querySelectorAll("#ot button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==typ));}
+function run(){const tm=+$("#tm").value,sp=+$("#sp").value,lp=+$("#lp").value,n=PX.length,end=PX[n-1];let fill=null,trig=null,desc="";
+ if(typ=="market"){fill=tm;desc="Market sell sent at "+T(tm);}
+ if(typ=="limit"){for(let i=tm;i<n;i++)if(PX[i]>=lp){fill=i;break;}desc="Limit sell at "+usd(lp)+", sent "+T(tm);}
+ if(typ=="stop"||typ=="stoplimit"){for(let i=0;i<n;i++)if(PX[i]<=sp){trig=i;break;}
+  if(trig!=null){if(typ=="stop")fill=Math.min(trig+1,n-1);else for(let i=trig+1;i<n;i++)if(PX[i]>=lp){fill=i;break;}}
+  desc=(typ=="stop"?"Stop-loss at ":"Stop-limit: stop ")+usd(sp)+(typ=="stoplimit"?", limit "+usd(lp):"");}
+ if(typ=="hold")desc="No order: you hold";
+ const first=(typ=="market"||typ=="limit")?tm:(trig!=null?trig+1:-1);const fpx=fill!=null?(typ=="stop"||typ=="market"||fill==first?PX[fill]:lp):null,val=fill!=null?100*fpx:100*end,diff=val-100*end;
+ $("#st").textContent=typ=="hold"?"Hold":typ=="market"?"Market":typ=="limit"?"Limit":typ=="stop"?"Stop-loss":"Stop-limit";$("#st2").textContent=desc;
+ $("#fp").textContent=fpx!=null?usd(fpx):"—";$("#fp2").textContent=fpx!=null?"sold at "+T(fill)+(trig!=null?" · triggered "+T(trig):""):(trig!=null?"triggered "+T(trig)+", never filled":typ=="hold"?"you never sold":"never filled");
+ $("#hv").textContent=money(100*end);
+ $("#rv").style.color=diff<-0.5?"#FF9A8A":"";$("#rv").textContent=Math.abs(diff)<0.5?"$0":(diff>0?"+":"−")+"$"+Math.round(Math.abs(diff)).toLocaleString("en-US");
+ $("#rv2").textContent=fpx!=null?"you got "+money(val)+" for 100 shares":"you still own the shares";
+ let ins="";
+ if(typ=="stop"&&trig!=null)ins=`ACME fell to ${usd(PX[trig])} at ${T(trig)}, so your stop at ${usd(sp)} turned into a market order. The next trade was <b>${usd(fpx)}</b>: that's ${usd(sp-fpx)} a share of <b>slippage</b>. By 3:10 ACME was back at ${usd(end)}.`;
+ else if(typ=="stoplimit"&&trig!=null)ins=fpx!=null?`Your stop triggered at ${T(trig)}, but the limit kept you from selling during the drop. ACME climbed back up through your ${usd(lp)} limit at ${T(fill)}, and your resting order sold at ${usd(fpx)}.`:`Your stop triggered at ${T(trig)}, but ACME never got back to your ${usd(lp)} limit before 3:10, so you still own the shares. If the price had kept falling, you would have had no protection.`;
+ else if((typ=="stop"||typ=="stoplimit"))ins="ACME never fell to your stop price, so nothing happened.";
+ else if(typ=="market")ins=`Market orders fill at once. At ${T(tm)} the best price was <b>${usd(fpx)}</b>${tm>=13&&tm<=20?", near the bottom of the crash":""}.`;
+ else if(typ=="limit")ins=fpx!=null?`Your limit sell filled at ${T(fill)} at ${usd(fpx)}, never below your ${usd(lp)} limit.`:`ACME never traded at ${usd(lp)} or higher after ${T(tm)}, so your limit order never filled. Limit orders protect your price, not your trade.`;
+ else ins=`Holding through the crash, your 100 shares fell as low as $3,800 at 2:47, then recovered to ${money(100*end)} by 3:10.`;
+ $("#ins").innerHTML=ins;
+ const hl=[];if(typ=="stop"||typ=="stoplimit")hl.push({v:sp,color:"var(--b)",label:"stop "+usd(sp)});if(typ=="limit"||typ=="stoplimit")hl.push({v:lp,color:"var(--a)",label:"limit "+usd(lp)});
+ const pts=fill!=null?[{i:fill,v:fpx,color:"var(--mix)",label:"sold "+usd(fpx)}]:[];
+ chart($("#ch"),PX.map((v,i)=>T(i)),[{name:"ACME",color:"var(--ink)",tip:"#EEF3FA",ys:PX}],"Time (p.m.)",{ymin:30,ymax:62,tick:v=>"$"+v.toFixed(0),val:usd,hlines:hl,pts});}
+document.querySelectorAll("#ot button").forEach(b=>b.onclick=()=>{typ=b.dataset.t;show();run();});
+show();bind(["tm","sp","lp"],fmt,run);
+const P={1:["stop",{sp:55,lp:54,tm:0}],2:["market",{tm:16,sp:55,lp:54}],3:["stoplimit",{sp:55,lp:54,tm:0}]};
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{typ=P[b.dataset.p][0];show();preset(P[b.dataset.p][1],run,fmt);});
+</script></div><script src="/translate.js" defer></script>
+</body></html>
