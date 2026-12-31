@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Head Start Lab · Money Labs</title><meta name="description" content="Two people save for age 65. One starts early and one starts later. Change the amounts and the ages, then see who ends up ahead.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap"><link rel="stylesheet" href="/fm-nav.css"><link rel="stylesheet" href="/labs/lab.css"></head>
+<body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/study-like-a-pro/">Study Like a Pro</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/review/">Final Review</a></li><li><a href="/resources/">Resources</a></li></ul></nav>
+<header class="hero"><div class="in"><a href="/">Home</a> › <a href="/labs/">Money Labs</a><div class="eyebrow">Unit 1 · Compounding · Money Lab · 20 to 25 min</div><h1>Head Start <span>Lab</span></h1><p>Two people save for age 65. One starts early and one starts later. Change the amounts and the ages, then see who ends up ahead.</p></div></header>
+<main id="main" class="in"><div id="lab" style="display:grid;gap:18px;min-width:0"></div></main>
+<script src="/fm-report.js"></script><script src="/labs/lab.js"></script>
+<script>
+const END=65;
+function grow(v){
+  const r=(v.r-(v.fee||0))/1200,ages=[];for(let a=Math.min(v.a1,v.a2);a<=END;a++)ages.push(a);
+  const one=(m,a0,brk)=>{let b=0,put=0;const ys=[];for(const a of ages){ys.push(b);if(a===END)break;for(let k=0;k<12;k++){b*=1+r;if(a>=a0&&!(brk&&a>=30&&a<35)){b+=m;put+=m;}}if(v.crash&&a===59)b*=.7;}return {ys,put,end:b};};
+  const e=one(v.m1,v.a1,v.brk),l=one(v.m2,v.a2,false),unit=one(1,v.a2,false).end;
+  return {v,ages,e,l,gap:e.end-l.end,need:e.end/unit};
+}
+Lab({slug:"head-start",title:"Head Start Lab",unit:"Unit 1 · Compounding",setTitle:"Set up the two savers",chartTitle:"Who has more?",
+ controls:[
+  {id:"a1",label:"Early saver starts at",min:14,max:40,step:1,val:18,fmt:v=>"age "+v},
+  {id:"m1",label:"Early saver invests",min:25,max:500,step:25,val:75,fmt:v=>$m(v)+"/mo"},
+  {id:"a2",label:"Later saver starts at",min:15,max:55,step:1,val:30,fmt:v=>"age "+v},
+  {id:"m2",label:"Later saver invests",min:25,max:1000,step:25,val:75,fmt:v=>$m(v)+"/mo"},
+  {id:"r",label:"Yearly return",min:2,max:12,step:.5,val:8,fmt:v=>v+"%",hint:"Made-up steady rate. Real returns go up and down."}],
+ fix:(v,id)=>{if(v.a2<=v.a1){if(id==="a2")v.a1=v.a2-1;else v.a2=v.a1+1;}},
+ compute:grow,
+ stats:r=>[["Early saver at 65",$m(r.e.end),`put in ${$m(r.e.put)}`,"good"],["Later saver at 65",$m(r.l.end),`put in ${$m(r.l.put)}`],[r.gap>=0?"Head start is worth":"Later saver is ahead by",$m(Math.abs(r.gap)),`${r.v.a2-r.v.a1} more ${r.v.a2-r.v.a1===1?"year":"years"} to grow`],["Growth on growth",$m(r.e.end-r.e.put),"early saver: has − put in"]],
+ chart:r=>{const n=r.ages.length,st=n>40?10:5,t=[];r.ages.forEach((a,i)=>{if(a%st===0||(i===0&&a%st<st-2&&a%st>0))t.push(i);});return {xs:r.ages,ticks:t,xlab:"Age",tipx:i=>"Age "+r.ages[i],alt:"Balances of the early and later saver by age",series:[{name:"Early saver",color:"var(--a)",ys:r.e.ys},{name:"Later saver",color:"var(--b)",ys:r.l.ys}]};},
+ insight:(r,b,on)=>(on?"<b>With your surprise cards:</b> ":"")+`To match the early saver by 65, the later saver would need about <b>${$m(r.need)} a month</b>, starting at ${r.v.a2}. The early saver pays ${$m(r.v.m1)}.`,
+ cards:[
+  {id:"brk",t:"The early saver stops for 5 years",d:"No deposits from age 30 to 34. The money stays invested.",apply:v=>({...v,brk:1}),effect:(b,r)=>`Early saver ends with ${$m(b.e.end-r.e.end)} less${r.gap>0?", and is still ahead":""}`},
+  {id:"fee",t:"A 1% yearly fee",d:"Both savers pick a fund that charges 1% a year.",apply:v=>({...v,fee:1}),effect:(b,r)=>`The fee costs the early saver ${$m(b.e.end-r.e.end)}`},
+  {id:"crash",t:"The market drops 30% at 60",d:"Both savers stay invested and keep going.",apply:v=>({...v,crash:1}),effect:(b,r)=>`Early saver still ends with ${$m(r.e.end)}, after putting in ${$m(r.e.put)}`}],
+ missions:[
+  {t:"Keep the early saver at age 18 and $75 a month or more. Help a later saver who starts at 30 or older catch up.",ok:(r,v)=>v.a1<=18&&v.m1>=75&&v.a2>=30&&r.gap<=0},
+  {t:"Get the early saver to $1,000,000 while putting in less than $100,000. Keep the return at 8% or less.",ok:(r,v)=>v.r<=8&&r.e.end>=1e6&&r.e.put<1e5},
+  {t:"Save Plan A and Plan B with only the early saver's starting age changed. What is each year of waiting worth?",ok:(r,v,p)=>!!(p.A&&p.B&&p.A.a1!==p.B.a1&&p.A.m1===p.B.m1&&p.A.r===p.B.r)}],
+ plan:(r,v)=>[["Yearly return",v.r+"%"],["Early saver",`starts at ${v.a1}, ${$m(v.m1)} a month`],["Early saver at 65",`${$m(r.e.end)} (put in ${$m(r.e.put)})`],["Later saver",`starts at ${v.a2}, ${$m(v.m2)} a month`],["Later saver at 65",`${$m(r.l.end)} (put in ${$m(r.l.put)})`],["Monthly amount the later saver needs to catch up",$m(r.need)]],
+ prompt:"A friend says: “A small amount every month won't matter. I'll start investing at 30 when I make real money.” Is your friend right? Use your numbers from this lab.",
+ words:["compounding","time","return","invest","growth","early"],
+ frames:{claim:"My friend is ___. What's smart: ___. What's not: ___.",calc:"$___ (has) − $___ (put in) = $___ growth",evid:"This number shows ___. Another fact from the lab: ___.",adv:"My friend should ___ because ___."},
+ how:`<p>Deposits go in at the end of each month and the balance grows by the yearly return ÷ 12 every month until age 65. The return is steady to keep the math clear. Real markets rise and fall, and no return is guaranteed.</p>`});
+</script>
+<script src="/translate.js" defer></script>
+</body></html>

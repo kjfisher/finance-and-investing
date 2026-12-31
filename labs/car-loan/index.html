@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Car Loan Lab · Money Labs</title><meta name="description" content="The monthly payment is only part of the price. Build a car loan, stretch it, then find out when you owe more than the car is worth.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap"><link rel="stylesheet" href="/fm-nav.css"><link rel="stylesheet" href="/labs/lab.css"></head>
+<body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/study-like-a-pro/">Study Like a Pro</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/review/">Final Review</a></li><li><a href="/resources/">Resources</a></li></ul></nav>
+<header class="hero"><div class="in"><a href="/">Home</a> › <a href="/labs/">Money Labs</a><div class="eyebrow">Unit 7 · Big Purchases · Money Lab · 20 to 25 min</div><h1>Car Loan <span>Lab</span></h1><p>The monthly payment is only part of the price. Build a car loan, stretch it, then find out when you owe more than the car is worth.</p></div></header>
+<main id="main" class="in"><div id="lab" style="display:grid;gap:18px;min-width:0"></div></main>
+<script src="/fm-report.js"></script><script src="/labs/lab.js"></script>
+<script>
+const KEEP=[1,.8,Math.sqrt(.8*.6),.6,Math.sqrt(.6*.45),.45]; // share of a new car's price left after each year (Day 27: 80%, 60% at 3 yrs, 45% at 5 yrs)
+const keep=y=>{if(y>=5)return .45*Math.pow(.75,(y-5)/2);const i=Math.floor(y);return KEEP[i]*Math.pow(KEEP[i+1]/KEEP[i],y-i);};
+const worth=(price,kind,mo)=>price*(kind==="new"?keep(mo/12):keep(3+mo/12)/keep(3));
+function loan(v){
+  const total=cents(v.price*1.1),fin=cents(Math.max(0,total-v.down+(v.roll||0))),apr=v.apr+(v.mark||0),r=apr/1200,pay=fin?cents(fin*r/(1-Math.pow(1+r,-v.n))):0;
+  const bal=[fin];let b=fin,paid=0,k=0;
+  while(b>0&&k<v.n){const it=b*r,p=Math.min(b+it,pay+(v.extra||0));b=b+it-p;paid+=p;k++;if(b<1&&(k===v.n||v.extra))b=0;bal.push(b);}
+  if(!v.extra){paid=cents(pay*v.n);k=fin?v.n:0;}
+  const val=Array.from({length:v.n+1},(_,i)=>worth(v.price,v.kind,i));while(bal.length<val.length)bal.push(0);
+  let under=0;bal.forEach((x,i)=>{if(x>val[i]+.5)under=i;});const ever=bal.some((x,i)=>x>val[i]+.5);
+  return {v,total,fin,apr,pay,paid,int:cents(paid-fin),k,bal,val,under:ever?under+1:0};
+}
+const uw=r=>{const n=Math.min(r.under,r.v.n);return n?n+(n===1?" month":" months"):"Never";};
+Lab({slug:"car-loan",title:"Car Loan Lab",unit:"Unit 7 · Big Purchases",setTitle:"Build the loan",chartTitle:"What you owe vs. what the car is worth",
+ controls:[
+  {id:"kind",label:"Kind of car",val:"new",opts:[["new","New"],["used","3 years old"]]},
+  {id:"price",label:"Car price",min:5000,max:45000,step:500,val:18500,fmt:$m},
+  {id:"down",label:"Down payment",min:0,max:15000,step:250,val:1500,fmt:$m},
+  {id:"apr",label:"Loan rate (APR)",min:3,max:27,step:.5,val:7.5,fmt:v=>v+"%",hint:"Your credit score changes this number."},
+  {id:"n",label:"Loan length (months)",val:60,opts:[[36,"36"],[48,"48"],[60,"60"],[72,"72"],[84,"84"]]},
+  {id:"sal",label:"My yearly salary",min:20000,max:100000,step:1000,val:45000,fmt:$m,hint:"Use the career you picked in Unit 2."}],
+ compute:loan,
+ stats:r=>[["Monthly payment",$c(r.pay),`${$m(r.fin)} financed`],["Total interest",$m(r.int),"payments − amount financed",r.int>4000?"bad":""],["You owe more than it's worth",r.under?"for "+uw(r):"Never",r.under?"called being underwater":"nice cushion",r.under?"bad":"good"],["10% guideline",$m(r.v.sal/120)+"/mo","for ALL car costs: payment, insurance, gas",r.pay>r.v.sal/120?"bad":""]],
+ chart:r=>({xs:r.bal.map((_,i)=>i),ticks:Array.from({length:r.v.n/12+1},(_,i)=>i*12),xlab:"Months since you bought it",tipx:i=>"Month "+i,shade:"Underwater",alt:`You owe more than the car is worth: ${uw(r)}`,series:[{name:"What you owe",color:"var(--b)",ys:r.bal},{name:"What the car is worth",color:"var(--a)",ys:r.val}]}),
+ insight:(r,b,on)=>{if(!r.fin)return "<b>No loan.</b> You paid cash, so there's no interest at all.";const t=(on?"<b>With your surprise cards:</b> ":"")+`You finance <b>${$m(r.fin)}</b> and pay back <b>${$m(r.paid)}</b>. The car really costs <b>${$m(r.paid+r.v.down)}</b>, not ${$m(r.v.price)}.`;return t+(r.v.n>=72?` ${r.v.n} months looks cheap each month, but compare the interest with 48 months.`:"");},
+ cards:[
+  {id:"mark",t:"The dealer's rate is higher",d:"You didn't get pre-approved. The dealer's loan is 3 points higher.",apply:v=>({...v,mark:3}),effect:(b,r)=>`+${$c(r.pay-b.pay)} a month, +${$m(r.int-b.int)} interest`},
+  {id:"roll",t:"You still owe on your old car",d:"$1,800 from your old loan gets added to this one.",apply:v=>({...v,roll:1800}),effect:(b,r)=>`+${$c(r.pay-b.pay)} a month. Underwater: ${uw(b)} → ${uw(r)}`},
+  {id:"wreck",t:"Totaled in month 15",d:"A crash destroys the car. Your insurance pays what it was worth that day.",effect:(b)=>{const o=b.bal[15]-b.val[15];return `You owed ${$m(b.bal[15])}. The car was worth ${$m(b.val[15])}. ${o>0?`You still owe ${$m(o)} before your deductible, with no car.`:`${$m(-o)} is left over before your deductible.`}`;}},
+  {id:"extra",t:"You cancel subscriptions",d:"You put $40 more toward the loan every month.",apply:v=>({...v,extra:40}),effect:(b,r)=>b.fin?`Paid off ${b.k-r.k} months early, ${$m(b.int-r.int)} less interest`:"No loan to pay down"}],
+ missions:[
+  {t:"Buy a car that costs $18,500 or more and pay less than $2,000 in total interest.",ok:(r,v)=>v.price>=18500&&r.fin>0&&r.int<2000},
+  {t:"Buy a NEW car that costs $18,500 or more with a loan, and never be underwater.",ok:(r,v)=>v.price>=18500&&v.kind==="new"&&r.fin>0&&!r.under},
+  {t:"Save Plan A and Plan B for the same car, down payment and rate with different loan lengths. Which costs more in total?",ok:(r,v,p)=>!!(p.A&&p.B&&["price","down","apr","kind"].every(k=>p.A[k]===p.B[k])&&p.A.n!==p.B.n)}],
+ plan:(r,v)=>[["Car",`${v.kind==="new"?"New":"3 years old"}, ${$m(v.price)}`],["Down payment",$m(v.down)],["Amount financed (price + 10% − down)",$c(r.fin)],["Rate and length",`${v.apr}% for ${v.n} months`],["Monthly payment",$c(r.pay)],["Total interest",$c(r.int)],["Underwater",uw(r)]],
+ prompt:"A friend says: “The dealer got my payment way down by stretching the loan to 72 months. Best deal ever!” Is your friend right? Use your numbers from this lab.",
+ words:["down payment","interest","APR","underwater","pre-approved","total cost"],
+ frames:{claim:"My friend is ___. What's smart: ___. What's not: ___.",calc:"$___ × ___ months − $___ financed = $___ interest",evid:"This number shows ___. Another fact from the lab: ___.",adv:"My friend should ___ because ___."},
+ how:`<p>Tax, title and registration add about 10% to the price, the same class rule you use in your notes. Total interest = monthly payment × months − amount financed.</p><p>A new car keeps about 80% of its price after 1 year, 60% after 3 years and 45% after 5 years (the Day 27 example). Real cars lose value faster or slower. The rates are for practice; real rates depend on your credit score, the car and the lender.</p>`});
+</script>
+<script src="/translate.js" defer></script>
+</body></html>

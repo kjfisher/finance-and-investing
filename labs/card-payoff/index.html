@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Card Payoff Lab · Money Labs</title><meta name="description" content="A credit card balance can last for months or for years. Change the payment and watch the debt, the interest and your utilization move.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap"><link rel="stylesheet" href="/fm-nav.css"><link rel="stylesheet" href="/labs/lab.css"></head>
+<body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/study-like-a-pro/">Study Like a Pro</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/review/">Final Review</a></li><li><a href="/resources/">Resources</a></li></ul></nav>
+<header class="hero"><div class="in"><a href="/">Home</a> › <a href="/labs/">Money Labs</a><div class="eyebrow">Unit 6 · Credit · Money Lab · 20 to 25 min</div><h1>Card Payoff <span>Lab</span></h1><p>A credit card balance can last for months or for years. Change the payment and watch the debt, the interest and your utilization move.</p></div></header>
+<main id="main" class="in"><div id="lab" style="display:grid;gap:18px;min-width:0"></div></main>
+<script src="/fm-report.js"></script><script src="/labs/lab.js"></script>
+<script>
+function payoff(v){
+  const apr=v.pen||v.apr,r=apr/1200,go=(min)=>{let b=v.bal+(min?0:(v.fee||0)),it=0,k=0;const ys=[b];let first=null;
+    while(b>0&&k<480){const i=cents(b*r);let p=min?Math.max(35,cents(b*.01)+i):v.pay+(v.more||0);p=Math.min(p,cents(b+i));it+=i;b=cents(b+i-p);if(b>0&&!min)b=cents(b+(v.chg||0));k++;ys.push(b);if(k===1)first=i;if(!min&&b>=ys[k-1])return {never:true,it,k,ys,first};}
+    return {never:b>0,it:cents(it),k,ys,first};};
+  const me=go(false),mn=go(true),u=me.ys.findIndex(b=>b<=v.lim*.3);
+  return {v,apr,...me,mn,util:Math.round(v.bal/v.lim*100),u:me.never&&u<0?null:u};
+}
+const months=r=>r.never?"Never":yrs(r.k);
+Lab({slug:"card-payoff",title:"Card Payoff Lab",unit:"Unit 6 · Credit",setTitle:"Your card",chartTitle:"Your balance, month by month",
+ controls:[
+  {id:"bal",label:"Balance you owe",min:200,max:8000,step:100,val:1700,fmt:$m},
+  {id:"lim",label:"Credit limit",min:300,max:10000,step:100,val:2500,fmt:$m},
+  {id:"apr",label:"APR",min:12,max:30,step:.5,val:23,fmt:v=>v+"%",hint:"Many cards charge 20% or more."},
+  {id:"pay",label:"You pay each month",min:20,max:600,step:5,val:50,fmt:$m,hint:"No new charges on the card."}],
+ fix:(v,id)=>{if(v.bal>v.lim){if(id==="lim")v.bal=v.lim;else v.lim=Math.ceil(v.bal/100)*100;}},
+ compute:payoff,
+ stats:r=>[["Debt-free in",months(r),r.never?"the balance keeps growing":"",r.never||r.k>36?"bad":r.k<=12?"good":""],["Total interest",r.never?"No end":$m(r.it),r.never?"":`on top of the ${$m(r.v.bal)} you owe`,r.never||r.it>r.v.bal*.3?"bad":""],["First month's interest",$c(r.first),"balance × APR ÷ 12"],["Utilization today",r.util+"%",r.util<=30?"at or under the 30% goal":r.u==null?"never gets under 30%":`under 30% in ${yrs(r.u)}`,r.util>30?"bad":"good"]],
+ chart:r=>{const end=Math.min(r.never?60:Math.max(r.k,Math.min(r.mn.k,r.k*2,120)),120),pad=(a,z)=>Array.from({length:end+1},(_,i)=>i<a.length?a[i]:z),st=end<=12?2:end<=24?4:end<=60?12:24;
+   let mine=r.never?(()=>{const a=r.ys.slice(),d=a[a.length-1];while(a.length<=end){const b=a[a.length-1],i=b*r.apr/1200;a.push(b+i-(r.v.pay+(r.v.more||0))+(r.v.chg||0));}return a;})():pad(r.ys,0);
+   return {xs:Array.from({length:end+1},(_,i)=>i),ticks:Array.from({length:Math.floor(end/st)+1},(_,i)=>i*st),xlab:"Months from now",tipx:i=>"Month "+i,alt:"Card balance with your payment and with minimum payments",series:[{name:"Your payment",color:"var(--a)",ys:mine.slice(0,end+1)},{name:"Minimum only",color:"var(--b)",dash:1,ys:pad(r.mn.ys,0)}]};},
+ insight:(r,b,on)=>(on?"<b>With your surprise cards:</b> ":"")+(r.never?"Your payment doesn't cover the interest and new charges. The balance never reaches $0.":`You pay back <b>${$m(r.v.bal+(r.v.fee||0)+r.it)}</b>${r.v.chg?" plus your new charges":" in all"}. Paying only the minimum would take <b>${yrs(r.mn.k)}</b> and cost <b>${$m(r.mn.it)}</b> in interest.`),
+ cards:[
+  {id:"late",t:"You miss a due date",d:"A $35 late fee, and your APR jumps to 29.99%.",apply:v=>({...v,fee:35,pen:Math.max(v.apr,29.99)}),effect:(b,r)=>r.never?"Now the debt never ends":b.never?"The debt still never ends":`${yrs(b.k)} → ${yrs(r.k)}, +${$m(r.it-b.it)} interest`},
+  {id:"chg",t:"You keep using the card",d:"You charge $30 of food each month while paying it off.",apply:v=>({...v,chg:30}),effect:(b,r)=>r.never?"Now the debt never ends":`${yrs(b.k)} → ${yrs(r.k)}, +${$m(r.it-b.it)} interest`},
+  {id:"more",t:"You pick up a shift",d:"You pay $45 more each month.",apply:v=>({...v,more:45}),effect:(b,r)=>r.never?"Still not enough":b.never?`Now it ends: ${yrs(r.k)}`:`${yrs(b.k)} → ${yrs(r.k)}, ${$m(b.it-r.it)} less interest`}],
+ missions:[
+  {t:"Owe $1,700 or more at 23% APR or higher. Be debt-free in 12 months or less.",ok:(r,v)=>v.bal>=1700&&v.apr>=23&&!r.never&&r.k<=12},
+  {t:"Owe $1,700 or more on a $2,500 limit or less. Get under 30% utilization within 6 months.",ok:(r,v)=>v.bal>=1700&&v.lim<=2500&&r.u!=null&&r.u<=6},
+  {t:"Save Plan A and Plan B for the same card with different monthly payments. How much interest does the bigger payment save?",ok:(r,v,p)=>!!(p.A&&p.B&&["bal","lim","apr"].every(k=>p.A[k]===p.B[k])&&p.A.pay!==p.B.pay)}],
+ plan:(r,v)=>[["Balance and limit",`${$m(v.bal)} on a ${$m(v.lim)} limit (${r.util}%)`],["APR",v.apr+"%"],["Monthly payment",$m(v.pay)],["Debt-free in",months(r)],["Total interest",r.never?"No end":$c(r.it)],["Minimum payments only",`${yrs(r.mn.k)}, ${$m(r.mn.it)} interest`]],
+ prompt:"A friend says: “I always pay the minimum on time, so my card isn't really costing me anything.” Is your friend right? Use your numbers from this lab.",
+ words:["minimum payment","interest","APR","balance","utilization","on time"],
+ frames:{claim:"My friend is ___. What's smart: ___. What's not: ___.",calc:"$___ balance × ___% ÷ 12 = $___ interest in one month",evid:"This number shows ___. Another fact from the lab: ___.",adv:"My friend should ___ because ___."},
+ how:`<p>Each month: interest = balance × APR ÷ 12, then your payment comes off. Interest is rounded to the cent. A real card adds interest daily, so a real bill will differ a little.</p><p>“Minimum only” uses 1% of the balance plus that month's interest, at least $35. Many cards work this way, but every card sets its own rule. The Minimum Payment Trap game uses a simpler rule, so its numbers are different.</p>`});
+</script>
+<script src="/translate.js" defer></script>
+</body></html>
