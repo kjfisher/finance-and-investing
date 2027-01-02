@@ -84,6 +84,7 @@ main{padding:26px 0 40px}
 @media (max-width:600px){.hero .spark{display:none}.modes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.modes span{flex:none}.hero{padding-top:30px}.agenda-btn{min-width:0;flex:1 1 100%}.tools{min-width:0}.grid{grid-template-columns:1fr 1fr;gap:10px}.card .band .big{font-size:26px}.card h3{font-size:16px}.card p{font-size:13px}.today{padding:16px}}
 @media (max-width:380px){.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.tools.lite{margin:10px 0 26px}.tools.lite a{background:var(--card);border:1px solid var(--line);color:var(--ink)}.tools.lite a:hover{background:var(--chip)}.tools.lite a small{color:var(--muted)}.tools-h{font:800 22px var(--display);margin:22px 0 0}
 </style>
 <style>
 .snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
@@ -99,7 +100,7 @@ main{padding:26px 0 40px}
 .snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
 .snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#131C2B;padding:8px 12px;border-radius:0 0 8px 0}
 .snav .skip:focus{left:0}
-</style><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/start/">Start Here</a></li><li><a href="/readings/">Readings</a></li><li><a href="/cases/">Case Studies</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/warm-ups/">Warm-Ups</a></li><li><a href="/exit-tickets/">Exit Tickets</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script>
+</style><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/practice/">Practice</a></li><li><a href="/readings/">Readings</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/start/">Start Here</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script>
 <header class="hero"><div class="inner">
   <svg class="spark" viewBox="0 0 520 160" aria-hidden="true"><polyline fill="none" stroke="#3FCF8E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="0,140 40,128 70,134 105,110 140,118 175,92 205,100 240,70 270,82 300,60 335,66 365,40 400,52 430,30 465,36 520,8"/></svg>
   <div class="eyebrow">Elk Grove High School · D214 · Semester 2 · 2026–27</div>
@@ -107,15 +108,7 @@ main{padding:26px 0 40px}
   <p class="lede">How markets work, how to weigh risk against reward, and how to build wealth that lasts. Check today's plan, then practice on your iPad in the F&amp;I Arcade.</p>
   <div class="cta">
     <a class="agenda-btn" href="/daily-agenda/"><span class="lbl">Today in class</span><b>Daily Agenda</b><span class="go">Target, plan, games &amp; due dates →</span></a>
-    <div class="tools">
-      <a href="https://d214-stock-sim.vercel.app/" target="_blank" rel="noopener">📈<span>Investing Competition ↗<small>Our D214 league</small></span></a>
-      <a href="https://stock-simulator-teal.vercel.app/sign-in" target="_blank" rel="noopener">⏳<span>Stock Simulator ↗<small>Historical rounds</small></span></a>
-      <a href="https://www.investopedia.com/markets-news-4427704" target="_blank" rel="noopener">📰<span>5 Things to Know ↗<small>Market Monday reading</small></span></a>
-      <a href="/labs/">🎚️<span>Money Labs<small>Slider simulations</small></span></a>
-      <a href="/target-match/">🎯<span>Target Match<small>All 40 targets</small></span></a>
-      <a href="/warm-ups/">☀️<span>Warm-Ups<small>Bell ringers</small></span></a>
-      <a href="/exit-tickets/">🎟️<span>Exit Tickets<small>End of class</small></span></a>
-    </div>
+    
   </div>
   <div class="ticker" aria-label="Numbers to know">
     <span>Rule of 72 <b>years ≈ 72 ÷ rate</b></span><span>Bear market <b>−20%</b></span><span>Large cap <b>&gt; $10B</b></span><span>Investment grade <b>BBB or higher</b></span><span>1 option contract <b>= 100 shares</b></span><span>Real return <b>= return − inflation</b></span><span>FDIC insured <b>$250,000</b></span>
@@ -124,6 +117,15 @@ main{padding:26px 0 40px}
 
 <main id="main"><div class="inner">
   <section class="today" id="today" aria-label="Today in class" aria-live="polite"></section>
+<h2 class="tools-h">Tools &amp; simulations</h2><div class="tools lite">
+      <a href="https://d214-stock-sim.vercel.app/" target="_blank" rel="noopener">📈<span>Investing Competition ↗<small>Our D214 league</small></span></a>
+      <a href="https://stock-simulator-teal.vercel.app/sign-in" target="_blank" rel="noopener">⏳<span>Stock Simulator ↗<small>Historical rounds</small></span></a>
+      <a href="https://www.investopedia.com/markets-news-4427704" target="_blank" rel="noopener">📰<span>5 Things to Know ↗<small>Market Monday reading</small></span></a>
+      <a href="/labs/">🎚️<span>Money Labs<small>Slider simulations</small></span></a>
+      <a href="/target-match/">🎯<span>Target Match<small>All 40 targets</small></span></a>
+      <a href="/warm-ups/">☀️<span>Warm-Ups<small>Bell ringers</small></span></a>
+      <a href="/exit-tickets/">🎟️<span>Exit Tickets<small>End of class</small></span></a>
+    </div>
 
   <div class="shelf-h"><h2>The F&amp;I Arcade</h2><p>26 practice games for Units 1–8, the midterm and the final. A ✓ marks games you've played on this iPad.</p></div>
   <div class="modes" aria-label="Ways to play"><span><b>Solo</b> on your own</span><span><b>Duel</b> one iPad, two players</span><span><b>Vault</b> crack it with your group</span><span><b>Team Showdown</b> as a class</span><span><b>Corners</b> get up and move</span><span><b>Desk</b> multi-round decisions</span></div>
