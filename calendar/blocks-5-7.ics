@@ -351,14 +351,30 @@ UID:a03de97385854a392764371fd3171323@214-finance-and-investing
 DTSTAMP:20261124T000000Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
-SUMMARY:F&I Final Exam (Units 1–8)
-DESCRIPTION:Block 5: 9:55–11:20 · Block 7: 11:30–12:55. Projected tim
- es (check with your teacher). Bring a calculator. Study guide due Day 45.
+SUMMARY:F&I Final Exam: Block 5
+DESCRIPTION:Block 5: 9:55–11:20. Date projected (check with your teach
+ er). Bring a calculator. Study guide due Day 45.
 URL:https://214-finance-and-investing.vercel.app/units/unit-fin/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:F&I Final Exam (Units 1–8)
+DESCRIPTION:F&I Final Exam: Block 5
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b6f1a0e2c4d94e7fa5b6c3d2e1f00627@214-finance-and-investing
+DTSTAMP:20261124T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:F&I Final Exam: Block 6
+DESCRIPTION:Block 6: 8:20–9:45. Date projected (check with your teach
+ er). Bring a calculator. Study guide due Day 45.
+URL:https://214-finance-and-investing.vercel.app/units/unit-fin/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:F&I Final Exam: Block 6
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
