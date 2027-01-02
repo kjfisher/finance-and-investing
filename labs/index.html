@@ -30,7 +30,7 @@ main{padding:20px 0 40px}
 .legend{display:flex;gap:16px;font-size:13px;margin:4px 0 0}.legend>span:before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
 .insight{border-left:4px solid var(--gold);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:14px 0 0;font-size:15px}
 .record{margin-top:18px}.hdr{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin:0 0 10px}.hdr span{flex:1;min-width:140px;border-bottom:1px solid var(--muted);padding-bottom:2px}
-.record ol{margin:0;padding-left:22px}.record li{margin:0 0 12px}.record .ans{display:block;border-bottom:1px dashed var(--line);height:28px;margin-top:4px}
+.record ol{margin:0;padding-left:22px}.hdr.who{flex-wrap:nowrap;gap:14px}.who label{display:flex;gap:6px;align-items:baseline;font-size:14px;white-space:nowrap;min-width:0}.who label:first-child{flex:1 1 auto}.who label:not(:first-child){flex:0 0 auto}.who label:not(:first-child) input{flex:none;width:3.2em}.who input{flex:1;min-width:40px;border:0;border-bottom:1px solid var(--muted);background:transparent;color:var(--ink);font:600 15px var(--body);padding:2px 0}.ansbox{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.4 var(--body);background:var(--card);color:var(--ink);resize:vertical}.ansprint{display:none}.ckb{margin-top:6px;font:600 13px var(--body);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}.ckm{font-size:13px;font-weight:600;margin-left:8px;color:var(--muted)}.record li{margin:0 0 12px}.record .ans{display:block;border-bottom:1px dashed var(--line);height:28px;margin-top:4px}
 .record .chk{font-size:13px;color:var(--muted)}
 details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.btns button{font:600 13px var(--body);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
@@ -42,17 +42,18 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
 .pbtn{font:700 14px var(--body);background:var(--gold);color:#1A1405;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:14px}
 .ptitle{display:none}
 @page{size:letter;margin:0.5in}
+@media (max-width:520px){.who label{font-size:12px}.hdr.who{gap:8px}.who label:not(:first-child) input{width:2.4em}}
 @media print{:root,:root:not([data-theme=light]){--ink:#000;--muted:#444;--bg:#fff;--card:#fff;--line:#bbb;--chip:#EEF1F5;--accent:#1D4E89;--a:#1D4E89;--b:#C2410C;--mix:#1F9D63;color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .snav,.top,.btns,.no-print,details,.tip,.lab>section.panel:first-child{display:none!important}
 body{background:#fff;color:#000;font-size:11pt}main{padding:0}.inner{max-width:none;padding:0}
-.ptitle{display:block;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}.ptitle .hdr{margin:0 0 8px}.ptitle h1{font:800 22pt/1.1 var(--display);margin:2px 0}.ptitle .eyebrow{color:#444}.ptitle .set{font-size:10pt;margin:4px 0 0}.ptitle .set b{font-family:var(--mono)}
+.ptitle{display:block;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}.ptitle .hdr{margin:0 0 8px;flex-wrap:nowrap}.ptitle .hdr span{min-width:0;white-space:nowrap;overflow:hidden}.ptitle .hdr span:first-child{flex:1 1 auto}.ptitle .hdr span:not(:first-child){flex:0 0 1.25in}.ptitle h1{font:800 22pt/1.1 var(--display);margin:2px 0}.ptitle .eyebrow{color:#444}.ptitle .set{font-size:10pt;margin:4px 0 0}.ptitle .set b{font-family:var(--mono)}
 .lab{display:block}.panel{border:1px solid #bbb;break-inside:avoid;padding:10px 12px}
 .stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.stat{padding:6px 8px;break-inside:avoid}.stat b{font-size:14pt}
 .stat.big{background:#E6F4EC;color:#000}.stat.big small{color:#1F5B3E}.stat.big b{color:#0F6B40}
 .chart svg{max-height:3.2in}.insight{break-inside:avoid;margin-top:8px}
 .years{grid-template-columns:repeat(9,1fr)}
-.record{break-before:page;margin-top:0}.record .ans{height:0.9in}
+.record{break-before:page;margin-top:0}.ansbox{display:none!important}.ansprint{display:block;min-height:0.9in;border-bottom:1px dashed #999;white-space:pre-wrap;font-size:11pt;padding:4px 0}.ansprint.filled{min-height:0;border:1px solid #ccc;border-radius:6px;padding:6px 8px;margin-top:4px}.who input{border-bottom:1px solid #000;color:#000}
 .src{margin-top:8px}}
 
 .snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
@@ -67,7 +68,7 @@ body{background:#fff;color:#000;font-size:11pt}main{padding:0}.inner{max-width:n
 .snav a[aria-current="page"]{opacity:1;border-bottom-color:var(--sn-hi);color:#fff}
 .snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
 .snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#131C2B;padding:8px 12px;border-radius:0 0 8px 0}
-.snav .skip:focus{left:0}</style></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/practice/" aria-current="page">Practice</a></li><li><a href="/readings/">Readings</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/start/">Start Here</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><div id="main"><header class="top"><div class="inner"><div class="crumb"><a href="/">Home</a></div><div class="eyebrow">Finance &amp; Investing · Interactive</div><h1>Money <span class="amp">Labs</span></h1><p>Move the sliders, watch the money change, then record what you found. Each lab has a printable lab record.</p></div></header>
+.snav .skip:focus{left:0}</style></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/practice/">Practice</a></li><li><a href="/readings/">Readings</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/start/">Start Here</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><div id="main"><header class="top"><div class="inner"><div class="crumb"><a href="/">Home</a></div><div class="eyebrow">Finance &amp; Investing · Interactive</div><h1>Money <span class="amp">Labs</span></h1><p>Move the sliders, watch the money change, then record what you found. Each lab has a printable lab record.</p></div></header>
 <main><div class="inner"><div class="cards">
 <a class="card" href="/labs/cost-of-waiting/"><div class="band" style="background:#2F7D46"><small>Unit 1</small><div class="big">Start early</div></div><div class="body"><h3>The Cost of Waiting</h3><p>Early saver vs. late saver, plus the Rule of 72.</p></div></a>
 <a class="card" href="/labs/order-types/"><div class="band" style="background:#0E7490"><small>Unit 2</small><div class="big">2:41 p.m.</div></div><div class="body"><h3>Order Types: Flash Crash Replay</h3><p>Market, limit and stop orders in a crash.</p></div></a>
