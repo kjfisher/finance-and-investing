@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dividends: Reinvest or Spend? · Finance &amp; Investing</title><meta name="description" content="Money Lab: how reinvesting dividends compounds compared with spending them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--ink:#131C2B;--muted:#556074;--bg:#F3F5F8;--card:#fff;--line:#D9DFE8;--chip:#E8EDF4;--night:#0C1626;--night2:#13233B;--up:#2FB57A;--gold:#F2B33D;--accent:#1D4E89;--a:#1D4E89;--b:#C2410C;
+ --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#E7ECF3;--muted:#9AA6B8;--bg:#0B111B;--card:#141C29;--line:#263142;--chip:#1C2636;--accent:#7FB0F0;--a:#7FB0F0;--b:#F59E5B;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}a{color:var(--accent)}
+.inner{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.top{background:linear-gradient(180deg,var(--night),var(--night2));color:#EEF3FA;padding:26px 0 22px;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+.top .inner{position:relative}.eyebrow{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9FB4CF}
+.top h1{font:800 clamp(30px,5vw,48px)/1.05 var(--display);margin:8px 0 8px}.top h1 .amp{color:#3FCF8E}.top p{margin:0;color:#C9D6E8;max-width:70ch}
+.crumb{font-size:14px;margin-bottom:6px}.crumb a{color:#9FB4CF}
+main{padding:20px 0 40px}
+.lab{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start}
+@media (max-width:820px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.panel h2{font:700 18px var(--display);margin:0 0 10px}
+.ctl{margin:0 0 14px}.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.ctl output{font:700 15px var(--mono);color:var(--accent)}
+.ctl input[type=range]{width:100%;height:34px;accent-color:var(--accent)}
+.ctl .hint{font-size:12px;color:var(--muted)}
+.who{font-weight:700}.who.a{color:var(--a)}.who.b{color:var(--b)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--chip);border-radius:12px;padding:10px 12px}.stat small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.stat b{font:700 clamp(18px,2.4vw,24px) var(--mono)}.stat.a b{color:var(--a)}.stat.b b{color:var(--b)}.stat.big{background:#11221A;color:#E6F6EE}.stat.big small{color:#9DD9BC}.stat.big b{color:#5EE0A3}
+.chart{position:relative;width:100%}.chart svg{display:block;width:100%;height:auto;touch-action:none}
+.tip{position:absolute;pointer-events:none;background:var(--night);color:#EEF3FA;border-radius:8px;padding:6px 9px;font:600 12px var(--mono);white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.legend{display:flex;gap:16px;font-size:13px;margin:4px 0 0}.legend>span:before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.insight{border-left:4px solid var(--gold);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:14px 0 0;font-size:15px}
+.record{margin-top:18px}.hdr{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin:0 0 10px}.hdr span{flex:1;min-width:140px;border-bottom:1px solid var(--muted);padding-bottom:2px}
+.record ol{margin:0;padding-left:22px}.hdr.who{flex-wrap:nowrap;gap:14px}.who label{display:flex;gap:6px;align-items:baseline;font-size:14px;white-space:nowrap;min-width:0}.who label:first-child{flex:1 1 auto}.who label:not(:first-child){flex:0 0 auto}.who label:not(:first-child) input{flex:none;width:3.2em}.who input{flex:1;min-width:40px;border:0;border-bottom:1px solid var(--muted);background:transparent;color:var(--ink);font:600 15px var(--body);padding:2px 0}.ansbox{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.4 var(--body);background:var(--card);color:var(--ink);resize:vertical}.ansprint{display:none}.ckb{margin-top:6px;font:600 13px var(--body);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}.ckm{font-size:13px;font-weight:600;margin-left:8px;color:var(--muted)}.record li{margin:0 0 12px}.record .ans{display:block;border-bottom:1px dashed var(--line);height:28px;margin-top:4px}
+.record .chk{font-size:13px;color:var(--muted)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.btns button{font:600 13px var(--body);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.src{font-size:12px;color:var(--muted);margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.card .band{padding:16px 18px;color:#fff}.card .band .big{font:800 28px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .band small{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.card .body{padding:12px 18px 16px}.card h3{margin:0 0 4px;font:700 18px var(--display)}.card p{margin:0;color:var(--muted);font-size:14px}
+.pbtn{font:700 14px var(--body);background:var(--gold);color:#1A1405;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:14px}
+.ptitle{display:none}
+@page{size:letter;margin:0.5in}
+@media (max-width:520px){.who label{font-size:12px}.hdr.who{gap:8px}.who label:not(:first-child) input{width:2.4em}}
+@media print{:root,:root:not([data-theme=light]){--ink:#000;--muted:#444;--bg:#fff;--card:#fff;--line:#bbb;--chip:#EEF1F5;--accent:#1D4E89;--a:#1D4E89;--b:#C2410C;--mix:#1F9D63;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.snav,.top,.btns,.no-print,details,.tip,.lab>section.panel:first-child{display:none!important}
+body{background:#fff;color:#000;font-size:11pt}main{padding:0}.inner{max-width:none;padding:0}
+.ptitle{display:block;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}.ptitle .hdr{margin:0 0 8px;flex-wrap:nowrap}.ptitle .hdr span{min-width:0;white-space:nowrap;overflow:hidden}.ptitle .hdr span:first-child{flex:1 1 auto}.ptitle .hdr span:not(:first-child){flex:0 0 1.25in}.ptitle h1{font:800 22pt/1.1 var(--display);margin:2px 0}.ptitle .eyebrow{color:#444}.ptitle .set{font-size:10pt;margin:4px 0 0}.ptitle .set b{font-family:var(--mono)}
+.lab{display:block}.panel{border:1px solid #bbb;break-inside:avoid;padding:10px 12px}
+.stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.stat{padding:6px 8px;break-inside:avoid}.stat b{font-size:14pt}
+.stat.big{background:#E6F4EC;color:#000}.stat.big small{color:#1F5B3E}.stat.big b{color:#0F6B40}
+.chart svg{max-height:3.2in}.insight{break-inside:avoid;margin-top:8px}
+.years{grid-template-columns:repeat(9,1fr)}
+.record{break-before:page;margin-top:0}.ansbox{display:none!important}.ansprint{display:block;min-height:0.9in;border-bottom:1px dashed #999;white-space:pre-wrap;font-size:11pt;padding:4px 0}.ansprint.filled{min-height:0;border:1px solid #ccc;border-radius:6px;padding:6px 8px;margin-top:4px}.who input{border-bottom:1px solid #000;color:#000}
+.src{margin-top:8px}}
+
+.snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .snav{--sn-bg:#05080D}}
+:root[data-theme="dark"] .snav{--sn-bg:#05080D}
+.snav ul{list-style:none;margin:0 auto;padding:0 max(10px,env(safe-area-inset-left,0px));max-width:1120px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snav ul::-webkit-scrollbar{display:none}
+.snav li{flex:0 0 auto}
+@media (max-width:860px){.snav ul{padding-right:48px;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}}
+.snav a{display:block;padding:11px 10px;color:inherit;text-decoration:none;font:600 14px "Inter",system-ui,sans-serif;white-space:nowrap;border-bottom:3px solid transparent;opacity:.85}
+.snav a:hover{opacity:1;border-bottom-color:rgba(255,255,255,.35)}
+.snav a[aria-current="page"]{opacity:1;border-bottom-color:var(--sn-hi);color:#fff}
+.snav a:focus-visible{outline:3px solid var(--sn-hi);outline-offset:-3px}
+.snav .skip{position:absolute;left:-999px;top:0;background:var(--sn-hi);color:#131C2B;padding:8px 12px;border-radius:0 0 8px 0}
+.snav .skip:focus{left:0}</style></head><body><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/practice/">Practice</a></li><li><a href="/readings/">Readings</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/start/">Start Here</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><div id="main"><header class="top"><div class="inner"><div class="crumb"><a href="/">Home</a> › <a href="/labs/">Money Labs</a></div><div class="eyebrow">Unit 3 · Money Lab · Targets 3.5</div><h1>Dividends: <span class="amp">Reinvest</span> or Spend?</h1><p>Two investors buy the same stock. One reinvests every dividend; the other spends it. Move the sliders and watch the gap grow.</p><button class="pbtn" onclick="window.print()">🖨️ Print / Save as PDF</button></div></header><div class="ptitle"><div class="hdr"><span>Name (First + Last initial):</span><span>Block:</span><span>Caddy #:</span></div><div class="eyebrow">Unit 3 · Money Lab · Targets 3.5</div><h1>Dividends: Reinvest or Spend?</h1><p class="set">Settings used: <span class="setv"></span></p></div>
+<main><div class="inner"><div class="lab">
+<section class="panel"><h2>The stock</h2>
+<p class="chk" style="margin-top:0">Made-up stock with steady yearly growth.</p>
+<div class="ctl"><label for="amt"><span>Amount invested</span> <output id="amt-o"></output></label><input type="range" id="amt" min="1000" max="50000" step="500" value="10000"></div>
+<div class="ctl"><label for="y"><span>Dividend yield</span> <output id="y-o"></output></label><input type="range" id="y" min="0" max="8" step="0.25" value="3"></div>
+<div class="ctl"><label for="g"><span>Stock price growth per year</span> <output id="g-o"></output></label><input type="range" id="g" min="-5" max="15" step="0.5" value="5"></div>
+<div class="ctl"><label for="n"><span>Years held</span> <output id="n-o"></output></label><input type="range" id="n" min="1" max="40" step="1" value="30"></div>
+<div class="btns"><button data-p="1">Steady dividend stock</button><button data-p="2">High yield, no growth</button><button data-p="3">Growth stock, tiny dividend</button></div>
+<details><summary>How the lab calculates</summary><p class="chk">Each year the price grows by the growth rate and the stock pays its yield in dividends. The reinvestor uses each dividend to buy more shares; the spender takes the cash. Taxes and fees are left out.</p></details>
+</section>
+<section>
+<div class="stats">
+<div class="stat big"><small>Reinvested: value after <span class="yv"></span> years</small><b id="ri"></b><small id="ri2"></small></div>
+<div class="stat b"><small>Spent: stock value</small><b id="sv"></b><small id="sv2"></small></div>
+<div class="stat a"><small>Spent: dividends collected</small><b id="dc"></b><small>cash taken over the years</small></div>
+</div>
+<div class="panel"><div class="chart" id="ch"></div><div class="legend"><span style="color:var(--mix)">Reinvested</span><span style="color:var(--b)">Spent (stock only)</span><span style="color:var(--a)">Spent (stock + cash collected)</span></div></div>
+<p class="insight" id="ins"></p>
+</section></div>
+<section class="panel overview"><div class="eyebrow" style="color:var(--muted)">Expert overview · read on the website before or after the lab</div><h2>Dividends and the power of reinvesting</h2>
+<div class="ovgrid"><div class="ovtext"><h3>What a dividend is.</h3><p>Many established companies pay part of their profits to shareholders as cash dividends, usually every quarter. The dividend yield is the yearly dividend divided by the stock price: a $50 stock paying $1.50 a year yields 3%.</p><h3>Spend it or reinvest it.</h3><p>You can take dividends as cash, or reinvest them to buy more shares automatically (often called a DRIP). Reinvested dividends buy more shares, which pay more dividends, which buy more shares: compounding again.</p><h3>Total return.</h3><p>A stock's total return is its price change plus its dividends. Over long periods, reinvested dividends have made up a large share of the stock market's total return, which is why index returns are usually quoted with dividends reinvested.</p><h3>Yield isn't everything.</h3><p>A very high yield can be a warning sign: the price may have fallen because the business is in trouble, and the dividend may be cut. Growth companies often pay little or nothing and reinvest profits in the business instead.</p><h3>The takeaway.</h3><p>For long-term investors, reinvesting dividends is one of the simplest ways to let compounding work. Spending them can make sense later, when you need the income.</p></div><aside class="terms"><h3>Key terms</h3><dl><dt>Dividend</dt><dd>Cash a company pays shareholders from profits.</dd><dt>Dividend yield</dt><dd>Yearly dividend ÷ stock price.</dd><dt>DRIP</dt><dd>Dividend reinvestment plan: dividends automatically buy more shares.</dd><dt>Total return</dt><dd>Price change + dividends.</dd><dt>Dividend cut</dt><dd>When a company lowers or stops its dividend.</dd></dl></aside></div><p class="src">Sources: SEC Investor.gov, “Dividend” and “Total return” glossary entries; Aswath Damodaran, NYU Stern (S&P 500 returns with dividends).</p></section>
+<section class="panel record"><h2>Lab record</h2><div class="hdr who"><label>Name (First + Last initial): <input id="rn" autocomplete="off"></label><label>Block: <input id="rb" autocomplete="off"></label><label>Caddy #: <input id="rc" autocomplete="off"></label></div>
+<p class="chk no-print">Type your answers in the boxes (they save on this iPad), or leave them blank and write on the printed page or in Notability. Then use the gold <b>Print / Save as PDF</b> button at the top, or <b>Copy my report</b> to paste into an assignment.</p><ol><li><span class="qtext">At the reset settings ($10,000, 3% yield, 5% growth, 30 years), what is the reinvested value? What is the spender's stock worth?</span><textarea class="ansbox" id="a0" rows="3" aria-label="Answer 1" data-lo="100500" data-hi="100750"></textarea><div class="ansprint" id="p0"></div><button type="button" class="ckb no-print" data-i="0">Check</button><span class="ckm no-print" id="ckm0" aria-live="polite"></span></li><li><span class="qtext">How much cash did the spender collect in dividends over the 30 years?</span><textarea class="ansbox" id="a1" rows="3" aria-label="Answer 2" data-lo="19800" data-hi="20050"></textarea><div class="ansprint" id="p1"></div><button type="button" class="ckb no-print" data-i="1">Check</button><span class="ckm no-print" id="ckm1" aria-live="polite"></span></li><li><span class="qtext">Click <b>Steady dividend stock</b>, then <b>High yield, no growth</b>. Which grows more for the reinvestor? Why isn't the highest yield always best?</span><textarea class="ansbox" id="a2" rows="3" aria-label="Answer 3"></textarea><div class="ansprint" id="p2"></div></li><li><span class="qtext">Make the Call: “I'll take my dividends as cash. It's free money, so it doesn't matter.” Agree, disagree or partly? Use two numbers from the lab and one fact from the expert overview.</span><textarea class="ansbox" id="a3" rows="3" aria-label="Answer 4"></textarea><div class="ansprint" id="p3"></div></li></ol>
+<div class="btns no-print"><button type="button" id="copyrep">📋 Copy my report</button><button type="button" id="clearrep">Clear my answers</button><span class="ckm" id="copymsg" aria-live="polite"></span></div></section>
+<script>(function(){const K="fi-lab:"+location.pathname,$=s=>document.querySelector(s),ids=["rn","rb","rc",...[...document.querySelectorAll(".ansbox")].map(t=>t.id)];
+let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+ids.forEach(id=>{const el=document.getElementById(id);if(st[id])el.value=st[id];el.addEventListener("input",()=>{st[id]=el.value;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}sync()})});
+function sync(){document.querySelectorAll(".ansbox").forEach(t=>{const p=document.getElementById("p"+t.id.slice(1));p.textContent=t.value;p.classList.toggle("filled",!!t.value.trim())});
+ const h=document.querySelectorAll(".ptitle .hdr span");if(h.length==3)[["Name (First + Last initial): ","rn"],["Block: ","rb"],["Caddy #: ","rc"]].forEach(([l,id],i)=>h[i].textContent=l+(document.getElementById(id).value||""))}
+sync();window.addEventListener("beforeprint",sync);
+document.querySelectorAll(".ckb").forEach(b=>b.onclick=()=>{const t=$("#a"+b.dataset.i),m=$("#ckm"+b.dataset.i),lo=+t.dataset.lo,hi=+t.dataset.hi;
+ const nums=(t.value.replace(/,/g,"").match(/\d+(\.\d+)?/g)||[]).map(Number);
+ if(!nums.length){m.textContent="Type a number first.";return}
+ m.textContent=nums.some(n=>n>=lo&&n<=hi)?"✓ On track":"Not yet: check the preset and your math, then try again."});
+$("#copyrep").onclick=async()=>{if(typeof settings==="function")settings();
+ const L=[document.querySelector(".ptitle h1")?.textContent||document.title,"Name: "+$("#rn").value+"   Block: "+$("#rb").value+"   Caddy #: "+$("#rc").value,"Settings used: "+(document.querySelector(".setv")?.textContent||""),"Results: "+[...document.querySelectorAll(".lab .stat")].map(x=>x.innerText.replace(/\s*\n\s*/g," ")).join(" | "),""];
+ document.querySelectorAll(".record li").forEach((li,i)=>{L.push((i+1)+". "+li.querySelector(".qtext").innerText);L.push("   "+(li.querySelector(".ansbox").value||"(no answer)"))});
+ const txt=L.join("\n");try{await navigator.clipboard.writeText(txt);$("#copymsg").textContent="Copied. Paste it into your assignment."}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("#copymsg").textContent="Copied."}catch(e2){$("#copymsg").textContent="Copy didn't work: select and copy your answers instead."}ta.remove()}};
+$("#clearrep").onclick=()=>{if(!confirm("Clear your answers for this lab?"))return;st={};try{localStorage.removeItem(K)}catch(e){}ids.forEach(id=>document.getElementById(id).value="");sync()};
+})();</script>
+<p class="src">Built for Finance &amp; Investing (D214). The stock and its returns are made up; real dividends and prices change every year.</p>
+</div></main>
+<style>.overview{margin-top:18px}.overview h2{font-size:22px}.ovgrid{display:grid;grid-template-columns:1fr 280px;gap:22px}@media (max-width:820px){.ovgrid{grid-template-columns:1fr}}
+.ovtext h3{font:700 16px var(--display);margin:14px 0 4px}.ovtext p{margin:0 0 8px;max-width:68ch}.terms{background:var(--chip);border-radius:12px;padding:12px 14px;align-self:start}.terms h3{margin:0 0 6px;font:700 15px var(--display)}
+.terms dt{font-weight:700;margin-top:8px;font-size:14px}.terms dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
+@media print{.overview{display:none!important}}</style><style>:root{{--mix:#1F9D63}}.btns button[aria-pressed=true]{{background:var(--accent);color:#fff;border-color:var(--accent)}}</style>
+<script>
+const $=s=>document.querySelector(s);
+const money=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)).toLocaleString("en-US");
+const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7||v%1e6==0?0:1)+"M":v>=1e4?"$"+Math.round(v/1e3)+"K":v>=1e3?"$"+(v/1e3).toFixed(v%1000?1:0)+"K":"$"+Math.round(v);
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,1.2,1.6,2,2.4,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p;}
+function chart(el,xs,series,xlab,opt){opt=opt||{}; // series:[{name,color,ys}]
+  const W=720,H=330,L=58,R=28,T=14,B=40,ymin=opt.ymin||0,ymax=opt.ymax||niceMax(Math.max(...series.flatMap(s=>s.ys))),tf=opt.tick||short,vf=opt.val||money;const LG=!!opt.log;let lo10=0,hi10=1;if(LG){const all=series.flatMap(s=>s.ys).filter(v=>v>0);lo10=Math.floor(Math.log10(Math.min(...all)));hi10=Math.ceil(Math.log10(Math.max(...all)));if(hi10==lo10)hi10++;}
+  const x=i=>L+(W-L-R)*(xs.length<2?0:i/(xs.length-1)),y=v=>LG?T+(H-T-B)*(1-(Math.log10(Math.max(v,Math.pow(10,lo10)))-lo10)/(hi10-lo10)):T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));
+  let g="";const tks=LG?Array.from({length:hi10-lo10+1},(_,k)=>Math.pow(10,lo10+k)):[0,1,2,3,4].map(k=>ymin+(ymax-ymin)*k/4);for(const v of tks){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${tf(v)}</text>`;}
+  const step=Math.max(1,Math.ceil(xs.length/9));xs.forEach((a,i)=>{if(i%step==0||i==xs.length-1)g+=`<text x="${x(i)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--muted)">${a}</text>`;});
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">${xlab}</text>`;
+  series.forEach(s=>{g+=`<polyline fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" points="${s.ys.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;});
+  (opt.hlines||[]).forEach(h=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(h.v)}" y2="${y(h.v)}" stroke="${h.color}" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-R-4}" y="${y(h.v)-5}" text-anchor="end" font-size="12" font-weight="700" fill="${h.color}">${h.label}</text>`;});
+  (opt.pts||[]).forEach(p=>{g+=`<circle cx="${x(p.i)}" cy="${y(p.v)}" r="8" fill="${p.color}" stroke="var(--card)" stroke-width="2"/>`+(p.label?`<text x="${x(p.i)+11}" y="${y(p.v)+4}" font-size="12" font-weight="700" fill="${p.color}">${p.label}</text>`:"");});
+  if(opt.mark!=null&&opt.mark>=0&&opt.mark<xs.length)series.forEach(s=>{g+=`<circle cx="${x(opt.mark)}" cy="${y(s.ys[opt.mark])}" r="6" fill="${s.color}" stroke="var(--card)" stroke-width="2"/>`;});
+  g+=`<line id="cur" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of balances by ${xlab.toLowerCase()}">${g}</svg><div class="tip"></div>`;
+  const svg=el.querySelector("svg"),tip=el.querySelector(".tip"),cur=svg.querySelector("#cur");
+  const move=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let i=Math.round((px-L)/(W-L-R)*(xs.length-1));i=Math.max(0,Math.min(xs.length-1,i));
+    cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));cur.setAttribute("visibility","visible");
+    tip.innerHTML=`${xlab} ${xs[i]}<br>`+series.map(s=>`<span style="color:${s.tip||s.color}">${s.name}: ${vf(s.ys[i])}</span>`).join("<br>");
+    tip.style.display="block";tip.style.left=(x(i)/W*r.width)+"px";tip.style.top=(Math.min(...series.map(s=>y(s.ys[i])))/H*r.height)+"px";};
+  svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);svg.addEventListener("pointerleave",()=>{tip.style.display="none";cur.setAttribute("visibility","hidden");});
+}
+function settings(){const parts=[...document.querySelectorAll(".lab .ctl")].map(c=>{const l=c.querySelector("label span"),o=c.querySelector("output"),p=c.querySelector("[aria-pressed=true]");return l?l.textContent.trim()+": "+(o&&o.textContent?o.textContent:p?p.textContent:""):"";}).filter(Boolean);const e=document.querySelector(".setv");if(e)e.innerHTML=parts.map(t=>{const k=t.lastIndexOf(": ");return t.slice(0,k)+" <b>"+t.slice(k+2)+"</b>";}).join(" · ");}
+window.addEventListener("beforeprint",settings);["input","click"].forEach(t=>document.addEventListener(t,()=>setTimeout(settings,0)));window.addEventListener("load",settings);
+function bind(ids,fmt,run){ids.forEach(id=>{const i=$("#"+id),o=$("#"+id+"-o");const f=()=>{o.textContent=fmt[id](+i.value);run();};i.addEventListener("input",f);o.textContent=fmt[id](+i.value);});run();}
+function preset(vals,run,fmt){for(const k in vals){const i=$("#"+k);i.value=vals[k];$("#"+k+"-o").textContent=fmt[k](+i.value);}run();}
+
+const fmt={amt:v=>money(v),y:v=>v.toFixed(2)+"%",g:v=>(v>0?"+":"")+v+"%",n:v=>v};
+function run(){const A=+$("#amt").value,y=$("#y").value/100,g=$("#g").value/100,n=+$("#n").value;
+ const R=[A],S=[A],T=[A];let cash=0,sv=A;for(let t=1;t<=n;t++){cash+=y*sv;sv*=1+g;R.push(A*Math.pow(1+g+y,t));S.push(sv);T.push(sv+cash);}
+ document.querySelectorAll(".yv").forEach(e=>e.textContent=n);
+ $("#ri").textContent=money(R[n]);$("#ri2").textContent=(R[n]/A).toFixed(1)+"× your money";
+ $("#sv").textContent=money(S[n]);$("#sv2").textContent="total with cash: "+money(T[n]);$("#dc").textContent=money(cash);
+ $("#ins").innerHTML=`Reinvesting ends <b>${money(R[n]-T[n])}</b> ahead of spending, even counting all ${money(cash)} of cash the spender collected. Reinvested dividends bought more shares, and those shares paid dividends too.`;
+ const xs=[];for(let t=0;t<=n;t++)xs.push(t);
+ chart($("#ch"),xs,[{name:"Reinvested",color:"var(--mix)",tip:"#6EE7B0",ys:R},{name:"Spent: stock",color:"var(--b)",tip:"#F8B37D",ys:S},{name:"Spent: stock + cash",color:"var(--a)",tip:"#9CC3F5",ys:T}],"Year",{});}
+bind(["amt","y","g","n"],fmt,run);
+const P={1:{amt:10000,y:3,g:5,n:30},2:{amt:10000,y:7,g:0,n:30},3:{amt:10000,y:0.5,g:10,n:30}};
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>preset(P[b.dataset.p],run,fmt));
+</script></div><script src="/translate.js" defer></script>
+</body></html>
