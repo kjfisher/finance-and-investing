@@ -140,7 +140,7 @@ function render(){
   fl.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f; try{localStorage.setItem("fi-"+MODE+"-filter",filter);}catch(e){} render();});
   main.innerHTML=`<div class="list">${DATA.filter(x=>filter==="all"||x.u===filter).map(x=>`<a class="li" style="--uc:var(--${x.u})" href="#d${x.d}"><b>Day ${x.d}: ${esc(x.l)}</b><span>${x.p.length+(x.sp?1:0)} question${x.p.length+(x.sp?1:0)>1?"s":""}</span></a>`).join("")}</div>`;
 }
-const FORMS={"1":"https://docs.google.com/forms/d/e/1FAIpQLSeHm9__DgRWfUW99stdQmCdgp_atFS1OsS3C5f3yw2DU4JQKw/viewform?usp=pp_url","6":"https://docs.google.com/forms/d/e/1FAIpQLScPBnVuOcLMAzpVaKBNuxhkYD5U4Cp_FenNpWKN1tf9kfZRAA/viewform?usp=pp_url"};
+const FORMS={"5":"https://docs.google.com/forms/d/e/1FAIpQLSf5BMHGiKjQLww37sZU9OaXIK9Jd_gpy7BhDKFbpYDIyQHBkg/viewform?usp=pp_url","1":"https://docs.google.com/forms/d/e/1FAIpQLSeHm9__DgRWfUW99stdQmCdgp_atFS1OsS3C5f3yw2DU4JQKw/viewform?usp=pp_url","6":"https://docs.google.com/forms/d/e/1FAIpQLScPBnVuOcLMAzpVaKBNuxhkYD5U4Cp_FenNpWKN1tf9kfZRAA/viewform?usp=pp_url"};
 const FIDS={name:"1606223805",block:"226344319",day:"1013101672",result:"924600082",sure:"1868601202"};
 const BLOCKS=["1","5","6"];
 function me(){try{return JSON.parse(localStorage.getItem("fi-exit-me")||"{}")}catch(e){return{}}}
