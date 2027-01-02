@@ -56,6 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .li b{font-weight:600}.li span{font:500 13px var(--mono);color:var(--muted);white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:520px){.li{flex-direction:column;gap:2px}}
+.send{margin-top:14px;padding:14px;border:1px dashed var(--line);border-radius:14px;display:grid;gap:10px}.send label{display:grid;gap:4px;font-weight:600;font-size:14px}.send input{font:16px var(--body,inherit);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit}.send .blk{display:flex;gap:8px;flex-wrap:wrap}.sendbtn{justify-self:start}
 </style></head>
 <body><style>
 .snav{--sn-bg:#131C2B;--sn-ink:#E7ECF3;--sn-hi:#F2C14E;background:var(--sn-bg);color:var(--sn-ink);position:relative;z-index:5}
@@ -73,7 +74,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .snav .skip:focus{left:0}
 </style><nav class="snav" aria-label="Course menu"><a class="skip" href="#main">Skip to content</a><ul><li><a href="/">Home</a></li><li><a href="/daily-agenda/">Daily Agenda</a></li><li><a href="/practice/" aria-current="page">Practice</a></li><li><a href="/readings/">Readings</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/targets/">My Targets</a></li><li><a href="/start/">Start Here</a></li></ul></nav><script>(function(){var a=document.querySelector(".snav [aria-current]");if(a)a.parentNode.parentNode.scrollLeft=Math.max(0,a.offsetLeft-60)})()</script><div class="wrap">
 <div class="top"><span>F&amp;I · Daily Exit Tickets</span><nav><a href="/warm-ups/">Warm-Ups →</a></nav></div>
-<div id="intro"><h1>Daily Exit Tickets</h1><p class="intro">Answer today's check, say how sure you feel, then show your result screen to your teacher on the way out. Nothing is graded or saved.</p></div>
+<div id="intro"><h1>Daily Exit Tickets</h1><p class="intro">Answer today's check, say how sure you feel, then show your result screen to your teacher on the way out. Nothing is graded. When you finish, tap <b>Send to my teacher</b> (or show your screen on the way out).</p></div>
 <div class="filters" id="filters" role="group" aria-label="Filter by unit"></div>
 <main id="main"></main>
 </div>
@@ -84,7 +85,8 @@ const CONF=["I've got it","Pretty sure","Not sure yet","I need help"];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let filter="all"; try{const f=localStorage.getItem("fi-"+MODE+"-filter"); if(f&&UNITS.some(u=>u[0]===f)) filter=f;}catch(e){}
 const state={};
-function st(d){return state[d]||(state[d]={first:{},conf:null,done:{}});}
+function st(d){return state[d]||(state[d]={first:{},conf:null,done:{},log:{}});}
+const lg=(s,k,v)=>{(s.log[k]=s.log[k]||[]).push(String(v).slice(0,300));};
 function fmtA(p){ if(p.t==="c") return p.opts[p.a]; const neg=p.a<0,v=Math.abs(p.a),dec=(Math.round(v*100)%100!==0)?2:0;
   const s=v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:2}); return (neg?"−":"")+(p.u==="$"?"$"+s:p.u==="%"?s+"%":s); }
 function parseNum(str){ let s=String(str||"").trim().replace(/[−–—]/g,"-").replace(/[$,%\s]/g,"").replace(/(years?|billion|million|pp|points?)$/i,"");
@@ -110,12 +112,12 @@ function wire(it){
   const first=(k,ok)=>{ if(!(k in s.first)) s.first[k]=ok; s.done[k]=true; maybeResult(it); };
   card.querySelectorAll("button.check").forEach(b=>b.onclick=()=>{ const k=b.dataset.k,p=P(k);
     if(p.t==="n"){ const inp=card.querySelector(`input[data-k="${k}"]`), v=parseNum(inp.value); if(isNaN(v)){fb(k,"info","Type a number (like 1250 or 4.5).");return;}
-      const ok=Math.abs(v-p.a)<=tol(p); first(k,ok);
+      const ok=Math.abs(v-p.a)<=tol(p); lg(s,k,inp.value.trim()); first(k,ok);
       fb(k,ok?"ok":"no",ok?`<b>Correct: ${esc(fmtA(p))}.</b> ${esc(p.why||"")}`:`<b>Not yet.</b> Try again${(s.first[k]===false)?`, or <button class="btn" data-show="${k}">show the steps</button>`:""}.`);
       const sb=card.querySelector(`[data-show="${k}"]`); if(sb) sb.onclick=()=>fb(k,"info",`<b>Answer: ${esc(fmtA(p))}.</b> ${esc(p.why||"")}`); }
     else { const ta=card.querySelector(`textarea[data-k="${k}"]`); if(!ta.value.trim()){fb(k,"info","Write your answer first, then compare.");return;}
-      s.done[k]=true; fb(k,"info",`<b>Sample answer:</b> ${esc(p.s)}<br><span style="color:var(--muted)">Did yours have the big idea? If not, add to it.</span>`); maybeResult(it); } });
-  card.querySelectorAll(".opt[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k,p=P(k),i=+b.dataset.i,ok=i===p.a; first(k,ok);
+      lg(s,k,ta.value.trim()); s.done[k]=true; fb(k,"info",`<b>Sample answer:</b> ${esc(p.s)}<br><span style="color:var(--muted)">Did yours have the big idea? If not, add to it.</span>`); maybeResult(it); } });
+  card.querySelectorAll(".opt[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k,p=P(k),i=+b.dataset.i,ok=i===p.a; lg(s,k,p.opts[i]); first(k,ok);
     if(ok){ card.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.disabled=true); b.classList.add("ok"); fb(k,"ok",`<b>Correct.</b> ${esc(p.why||"")}`); }
     else { b.classList.add("no"); b.disabled=true; fb(k,"no","<b>Not yet.</b> Try another answer."); } });
   card.querySelectorAll("[data-conf]").forEach(b=>b.onclick=()=>{ s.conf=+b.dataset.conf; card.querySelectorAll("[data-conf]").forEach(x=>x.classList.toggle("ok",x===b)); maybeResult(it); });
@@ -125,7 +127,8 @@ function maybeResult(it){
   if(MODE==="warm") return; const s=st(it.d), ps=allParts(it), keys=ps.map((p,i)=>`${it.d}-${i}`);
   if(!keys.every(k=>s.done[k])||(MODE==="exit"&&s.conf==null)) return;
   const scored=keys.filter((k,i)=>ps[i].t!=="o"), right=scored.filter(k=>s.first[k]).length;
-  document.getElementById("res-"+it.d).innerHTML=`<div class="result"><div class="tag">${MODE==="read"?"Reading check":"Show your teacher on the way out"} · Day ${it.d}</div>${scored.length?`<p class="big">${right}/${scored.length}</p><div>right on the first try</div>`:`<p class="big">✓</p><div>Done</div>`}${MODE==="exit"?`<div class="c">${esc(CONF[s.conf])}</div>`:`<div class="c">${right>=4?"Ready for class":"Reread the parts you missed"}</div>`}</div>`;
+  document.getElementById("res-"+it.d).innerHTML=`<div class="result"><div class="tag">${MODE==="read"?"Reading check":"Show your teacher on the way out"} · Day ${it.d}</div>${scored.length?`<p class="big">${right}/${scored.length}</p><div>right on the first try</div>`:`<p class="big">✓</p><div>Done</div>`}${MODE==="exit"?`<div class="c">${esc(CONF[s.conf])}</div>`:`<div class="c">${right>=4?"Ready for class":"Reread the parts you missed"}</div>`}</div>`+(MODE==="exit"?sendHTML(it):"");
+  if(MODE==="exit")wireSend(it,ps,keys,scored,right);
 }
 function render(){
   const main=document.getElementById("main"), m=/^#d(\d+)$/.exec(location.hash), intro=document.getElementById("intro"), fl=document.getElementById("filters");
@@ -136,6 +139,29 @@ function render(){
   fl.innerHTML=UNITS.filter(u=>u[0]==="all"||DATA.some(x=>x.u===u[0])).map(u=>`<button aria-pressed="${filter===u[0]}" data-f="${u[0]}">${u[1]}</button>`).join("");
   fl.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f; try{localStorage.setItem("fi-"+MODE+"-filter",filter);}catch(e){} render();});
   main.innerHTML=`<div class="list">${DATA.filter(x=>filter==="all"||x.u===filter).map(x=>`<a class="li" style="--uc:var(--${x.u})" href="#d${x.d}"><b>Day ${x.d}: ${esc(x.l)}</b><span>${x.p.length+(x.sp?1:0)} question${x.p.length+(x.sp?1:0)>1?"s":""}</span></a>`).join("")}</div>`;
+}
+const FORMS={"1":"https://docs.google.com/forms/d/e/1FAIpQLSeHm9__DgRWfUW99stdQmCdgp_atFS1OsS3C5f3yw2DU4JQKw/viewform?usp=pp_url","6":"https://docs.google.com/forms/d/e/1FAIpQLScPBnVuOcLMAzpVaKBNuxhkYD5U4Cp_FenNpWKN1tf9kfZRAA/viewform?usp=pp_url"};
+const FIDS={name:"1606223805",block:"226344319",day:"1013101672",result:"924600082",sure:"1868601202"};
+const BLOCKS=["1","5","6"];
+function me(){try{return JSON.parse(localStorage.getItem("fi-exit-me")||"{}")}catch(e){return{}}}
+function sendHTML(it){const m=me();return `<div class="send"><div class="tag">Send it to your teacher</div>
+<label>Name (First + Last initial) <input id="sn-${it.d}" value="${esc(m.n||"")}" autocomplete="off"></label>
+<div class="blk" role="group" aria-label="Your block">${BLOCKS.map(b=>`<button class="opt${m.b===b?" ok":""}" data-b="${b}">Block ${b}</button>`).join("")}</div>
+<button class="check sendbtn" id="sb-${it.d}">📨 Send to my teacher</button><div class="fb info" id="sm-${it.d}">This opens your teacher's Google Form with your results filled in. Tap <b>Submit</b> there.</div></div>`;}
+function wireSend(it,ps,keys,scored,right){const s=st(it.d),box=document.getElementById("res-"+it.d);let m=me();
+ const save=()=>{try{localStorage.setItem("fi-exit-me",JSON.stringify(m))}catch(e){}};
+ box.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{m.b=b.dataset.b;save();box.querySelectorAll("[data-b]").forEach(x=>x.classList.toggle("ok",x===b));});
+ const nm=document.getElementById("sn-"+it.d);nm.oninput=()=>{m.n=nm.value.trim();save();};
+ document.getElementById("sb-"+it.d).onclick=()=>{const msg=document.getElementById("sm-"+it.d);m=me();
+  if(!m.n){msg.className="fb no";msg.innerHTML="Type your name first.";nm.focus();return;}
+  if(!m.b){msg.className="fb no";msg.innerHTML="Tap your block first.";return;}
+  const base=FORMS[m.b];if(!base){msg.className="fb info";msg.innerHTML="Your teacher isn't collecting exit tickets online yet. Show this screen on the way out.";return;}
+  const lines=ps.map((p,i)=>{const k=keys[i],a=s.log[k]||[],lab=k.endsWith("-s")?"Spiral":"Q"+(i+1);
+   if(p.t==="o")return `${lab} (written): ${a[a.length-1]||""}`;
+   return `${lab} ${s.first[k]?"✓":"✗"} ${a.length>1?"first "+a[0]+", then "+a.slice(1).join(", "):a[0]||""}`;});
+  const result=(scored.length?`${right} of ${scored.length} right on the first try. `:"")+lines.join(" · ");
+  const u=base+"&entry."+FIDS.name+"="+encodeURIComponent(m.n)+"&entry."+FIDS.block+"="+encodeURIComponent(m.b)+"&entry."+FIDS.day+"="+encodeURIComponent(it.d)+"&entry."+FIDS.result+"="+encodeURIComponent(result)+"&entry."+FIDS.sure+"="+encodeURIComponent(CONF[s.conf]);
+  const w=window.open(u,"_blank");msg.className="fb ok";msg.innerHTML=w?"Your teacher's form opened in a new tab. Check it and tap <b>Submit</b>.":`<a href="${u}" target="_blank" rel="noopener">Tap here to open your teacher's form</a>, then tap <b>Submit</b>.`;};
 }
 addEventListener("hashchange",render); render();
 </script><script src="/translate.js" defer></script>
